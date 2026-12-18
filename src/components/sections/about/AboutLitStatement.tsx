@@ -24,15 +24,15 @@ type AboutLitStatementProps = {
 };
 
 const AboutLitStatement = ({
-  tag = "About",
-  title = "We build models that read your data the way a good analyst would, and answer in plain words",
+  tag = "ABOUT THE DEAN CONSULTING GROUP",
+  title = "Built to Help Businesses Run Better.",
   items = [
-    { title: "Since 2019", description: "A small team of engineers and researchers working on one question: how to make data answer back." },
-    { title: "Built in the open", description: "Every model we ship comes with its sources, its limits and the numbers it was tested on." },
+    { title: "Strategy + Hands-On Execution", description: "The Dean Consulting Group was built around a simple idea: growing businesses need more than advice—they need experienced people who can execute." },
+    { title: "Operational Structure & Systems", description: "We bring strategy, operational support, and hands-on implementation together to create structure, solve problems, and keep businesses moving forward." },
   ],
-  imageSrc,
-  imageAlt = "",
-  imageCaption,
+  imageSrc = "https://img.b2bpic.net/free-photo/silhouette-two-business-people-leaning-against-each-other_23-2147626359.jpg",
+  imageAlt = "Silhouette of DCG executive leaders",
+  imageCaption = "dcg strategy hub",
   ariaLabel,
   className,
 }: AboutLitStatementProps) => {

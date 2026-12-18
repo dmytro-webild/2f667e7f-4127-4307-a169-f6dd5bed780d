@@ -58,6 +58,74 @@ export const rectangularSculpture: DriftBuild = (n) =>
     }
   });
 
+// Precise 3D DCG Monogram & Compass Rose template for hero particle sculpture
+export const dcgMonogramTemplate: DriftBuild = (n) =>
+  fill(n, () => {
+    const pick = rnd();
+
+    // 1. Monogram 'D' (Left architectural element: x ∈ [-2.2, -0.8]) - 24%
+    if (pick < 0.24) {
+      if (rnd() < 0.45) {
+        // Vertical stem of D
+        const y = (rnd() - 0.5) * 2.8;
+        const x = -2.0 + (rnd() - 0.5) * 0.18;
+        const z = (rnd() - 0.5) * 0.25;
+        return [x, y, z];
+      } else {
+        // Curved arch of D
+        const a = (rnd() - 0.5) * Math.PI; // -PI/2 to PI/2
+        const r = 1.35 + (rnd() - 0.5) * 0.16;
+        const x = -2.0 + Math.cos(a) * r;
+        const y = Math.sin(a) * r;
+        const z = (rnd() - 0.5) * 0.25;
+        return [x, y, z];
+      }
+    }
+
+    // 2. Monogram 'C' (Center architectural element: x ∈ [-0.7, 0.7]) - 24%
+    if (pick < 0.48) {
+      const a = (rnd() * 1.5 + 0.35) * Math.PI; // 0.35PI to 1.85PI
+      const r = 1.3 + (rnd() - 0.5) * 0.16;
+      const x = Math.cos(a) * r;
+      const y = Math.sin(a) * r;
+      const z = (rnd() - 0.5) * 0.25;
+      return [x, y, z];
+    }
+
+    // 3. Monogram 'G' (Right architectural element: x ∈ [0.8, 2.2]) - 24%
+    if (pick < 0.72) {
+      if (rnd() < 0.75) {
+        // Outer arc of G
+        const a = (rnd() * 1.6 + 0.25) * Math.PI;
+        const r = 1.3 + (rnd() - 0.5) * 0.16;
+        const x = 1.8 + Math.cos(a) * r;
+        const y = Math.sin(a) * r;
+        const z = (rnd() - 0.5) * 0.25;
+        return [x, y, z];
+      } else {
+        // Horizontal bar of G
+        const x = 1.2 + rnd() * 0.7;
+        const y = (rnd() - 0.5) * 0.18;
+        const z = (rnd() - 0.5) * 0.22;
+        return [x, y, z];
+      }
+    }
+
+    // 4. Surrounding 3D Compass Bezel & Architectural Ring - 28%
+    if (rnd() < 0.6) {
+      const a = rnd() * TAU;
+      const r = 2.75 + (rnd() - 0.5) * 0.12;
+      return [Math.cos(a) * r, Math.sin(a) * r, (rnd() - 0.5) * 0.3];
+    } else {
+      const arm = Math.floor(rnd() * 4);
+      const angle = arm * (Math.PI / 2);
+      const dist = 2.6 + rnd() * 0.8;
+      const x = Math.cos(angle) * dist + (rnd() - 0.5) * 0.1;
+      const y = Math.sin(angle) * dist + (rnd() - 0.5) * 0.1;
+      return [x, y, (rnd() - 0.5) * 0.2];
+    }
+  });
+
 // Precise, symmetrical 3D compass rose template for cursor transformation
 export const compassRoseTemplate: DriftBuild = (n) =>
   fill(n, () => {
