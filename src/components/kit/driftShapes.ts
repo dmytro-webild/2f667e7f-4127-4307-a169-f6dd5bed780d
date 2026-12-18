@@ -29,10 +29,76 @@ const scaled = (positions: Float32Array, s: number) => positions.map((v) => v * 
 
 const gauss = () => (rnd() + rnd() + rnd() - 1.5) / 1.5;
 
-const torus: DriftBuild = (n) =>
+const compassRose: DriftBuild = (n) =>
   fill(n, () => {
-    const u = rnd() * TAU, v = rnd() * TAU, R = 1.6, r = 0.78;
-    return [(R + r * Math.cos(v)) * Math.cos(u), (R + r * Math.cos(v)) * Math.sin(u), r * Math.sin(v)];
+    const pick = rnd();
+    if (pick < 0.3) {
+      if (rnd() < 0.6) {
+        const R = rnd() < 0.5 ? 2.4 : 1.75;
+        const a = rnd() * TAU;
+        const thickness = (rnd() - 0.5) * 0.05;
+        const z = (rnd() - 0.5) * 0.06;
+        return [(R + thickness) * Math.cos(a), (R + thickness) * Math.sin(a), z];
+      } else {
+        const step = Math.floor(rnd() * 24) * (TAU / 24);
+        const t = rnd();
+        const r = 1.75 + t * (2.4 - 1.75);
+        const thickness = (rnd() - 0.5) * 0.02;
+        return [r * Math.cos(step) + thickness, r * Math.sin(step) + thickness, (rnd() - 0.5) * 0.04];
+      }
+    }
+
+    if (pick < 0.72) {
+      const isMajor = rnd() < 0.65;
+      const angleOffset = isMajor ? Math.floor(rnd() * 4) * (TAU / 4) : Math.floor(rnd() * 4) * (TAU / 4) + Math.PI / 4;
+      const tipR = isMajor ? 3.1 : 2.1;
+      const baseW = isMajor ? 0.45 : 0.28;
+      const depthZ = isMajor ? 0.38 : 0.22;
+
+      const t = Math.pow(rnd(), 0.7);
+      const baseT = (rnd() - 0.5) * 2 * baseW * (1 - t);
+      const zVal = (rnd() - 0.5) * 2 * depthZ * (1 - t);
+
+      const lx = tipR * t;
+      const ly = baseT;
+      const lz = zVal;
+
+      const cosA = Math.cos(angleOffset);
+      const sinA = Math.sin(angleOffset);
+      const rx = lx * cosA - ly * sinA;
+      const ry = lx * sinA + ly * cosA;
+      return [rx, ry, lz];
+    }
+
+    const part = rnd();
+    if (part < 0.4) {
+      const a = (45 * Math.PI / 180) + rnd() * (270 * Math.PI / 180);
+      const r = 1.15 + (rnd() - 0.5) * 0.08;
+      const z = (rnd() - 0.5) * 0.12;
+      return [Math.cos(a) * r, Math.sin(a) * r, z];
+    } else if (part < 0.7) {
+      const t = rnd() * 2 - 1;
+      if (rnd() < 0.4) {
+        return [-0.5 + (rnd() - 0.5) * 0.04, t * 0.85, (rnd() - 0.5) * 0.1];
+      } else {
+        const a = (-Math.PI / 2) + rnd() * Math.PI;
+        const r = 0.85 + (rnd() - 0.5) * 0.05;
+        return [-0.5 + Math.cos(a) * r, Math.sin(a) * r, (rnd() - 0.5) * 0.1];
+      }
+    } else {
+      const u = rnd();
+      if (u < 0.6) {
+        const theta = rnd() * TAU;
+        const phi = Math.acos(2 * rnd() - 1);
+        const r = 0.42 * Math.cbrt(rnd());
+        return [r * Math.sin(phi) * Math.cos(theta), r * Math.sin(phi) * Math.sin(theta), r * Math.cos(phi)];
+      } else {
+        const z = (rnd() - 0.5) * 1.6;
+        const r = (1 - Math.abs(z) / 0.8) * 0.12;
+        const a = rnd() * TAU;
+        return [r * Math.cos(a), r * Math.sin(a), z];
+      }
+    }
   });
 
 const galaxy: DriftBuild = (n) =>
@@ -207,7 +273,7 @@ const lattice3: DriftBuild = (n) =>
   );
 
 export const DRIFT_SETS: Record<string, DriftSet> = {
-  drift: { id: "drift", label: "Drift: torus, galaxy, stars, knot", heroRing: 1.6, hero: torus, galaxy, stars, model: knot, close: stars },
+  drift: { id: "drift", label: "DCG Compass: 3D compass rose & monogram, galaxy, stars, knot", heroRing: 0, hero: compassRose, galaxy, stars, model: knot, close: stars },
   orbit: { id: "orbit", label: "Orbit: sphere, rings, nebula, planet", heroRing: 0, hero: ball, galaxy: rings, stars: nebula, model: planet, close: nebula },
   wave: { id: "wave", label: "Wave: field, helix, grid, ribbon", heroRing: 0, hero: waveField, galaxy: helix, stars: grid, model: ribbon, close: grid },
   prism: { id: "prism", label: "Prism: icosahedron, lattice, crystal, cluster", heroRing: 0, hero: ico, galaxy: lattice, stars: shards, model: crystals, close: shards },

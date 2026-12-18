@@ -12,7 +12,7 @@ export default function HomePage() {
   return (
     <>
       <ParticleDriftStage
-        variant="wave"
+        variant="drift"
       />
 
       <LoaderParticleCount
@@ -24,15 +24,20 @@ export default function HomePage() {
       <div id="home" data-webild-section="HeroDrift" data-webild-section-id="HeroDrift-1" data-section="home">
         <HeroDrift
           title="Your Business. Elevated."
-          description="The Dean Consulting Group empowers businesses through strategic consulting, marketing intelligence, professional administrative support, operational optimization and innovative technology solutions."
+          subtitle="STRATEGY | OPERATIONS | GROWTH"
+          description="The Dean Consulting Group provides businesses with direction, clarity, strategic intelligence and sustainable growth."
           tags={[
-            "Strategic Intelligence",
-            "Operational Scale",
-            "Tech Solutions"
+            "STRATEGY",
+            "OPERATIONS",
+            "GROWTH"
           ]}
           primaryButton={{
             text: "Schedule a Private Consultation",
             href: "#contact"
+          }}
+          secondaryButton={{
+            text: "Let's Build What's Next Together",
+            href: "#about"
           }}
           introDelay={1.4}
         />
@@ -41,12 +46,12 @@ export default function HomePage() {
       <div id="model" data-webild-section="AboutParticleShape" data-webild-section-id="AboutParticleShape-1" data-section="model">
         <AboutParticleShape
           title="Unified Business Ecosystem"
-          description="Connecting the dots between strategy and execution to deliver organizational clarity and high-impact growth."
-          note="Structured strategy for sustainable growth."
-          hint="Interact to explore"
-          touchHint="Drag to inspect"
+          description="Connecting strategy, operations, and technology to deliver organizational clarity and high-impact enterprise growth."
+          note="STRATEGY | OPERATIONS | GROWTH"
+          hint="Move cursor to interact with compass sculpture"
+          touchHint="Touch & drag to inspect 3D compass rose"
           primaryButton={{
-            text: "Explore Services",
+            text: "Explore Advisory Capabilities",
             href: "#services"
           }}
         />
@@ -54,97 +59,84 @@ export default function HomePage() {
 
       <div id="services" data-webild-section="ServicesTiltCards" data-webild-section-id="ServicesTiltCards-1" data-section="services">
         <ServicesTiltCards
-          tag="Intelligence"
-          title="Data-Driven Execution"
+          tag="EXECUTIVE CAPABILITIES"
+          title="Strategic Intelligence & Execution"
+          description="Empowering enterprise leaders through targeted consulting, workflow architecture, marketing intelligence, and intelligent technology integration."
           items={[
             {
-              title: "Performance Tracking",
-              description: "Real-time metrics for actionable insight.",
+              title: "Strategic Consulting",
+              description: "[Custom Executive Strategy & Roadmap Placeholder - Awaiting Verified Client Details]",
               imageSrc: "https://img.b2bpic.net/free-photo/abstract-technology-background-concept_1194-617406.jpg",
               imageAlt: "abstract technology background concept",
-              href: "#model",
-              linkText: "Learn more"
+              href: "#contact",
+              linkText: "Request Briefing"
             },
             {
-              title: "Strategic Security",
-              description: "Protecting your growth at every stage.",
+              title: "Operations & Scale",
+              description: "[Enterprise Workflow Architecture Placeholder - Awaiting Verified Client Details]",
               imageSrc: "https://img.b2bpic.net/free-photo/close-up-adult-male-holding-tablet_23-2148673417.jpg",
               imageAlt: "Close-up adult male holding tablet",
-              href: "#model",
-              linkText: "Learn more"
+              href: "#contact",
+              linkText: "Request Briefing"
             },
             {
-              title: "Market Dominance",
-              description: "Capturing opportunities ahead of competition.",
+              title: "Technology Solutions",
+              description: "[Intelligent Digital Infrastructure Placeholder - Awaiting Verified Client Details]",
               imageSrc: "https://img.b2bpic.net/free-photo/silhouette-successful-male-standing-window-overlooking-island-manhattan_181624-2826.jpg",
-              imageAlt: "Silhouette of a successful male standing of a window overlooking the island of Manhattan",
-              href: "#model",
-              linkText: "Learn more"
+              imageAlt: "Silhouette of a successful male standing of a window overlooking Manhattan",
+              href: "#contact",
+              linkText: "Request Briefing"
             }
           ]}
-          linkText="Learn more"
+          linkText="Request Briefing"
         />
       </div>
 
       <div id="about" data-webild-section="AboutLitStatement" data-webild-section-id="AboutLitStatement-1" data-section="about">
         <AboutLitStatement
-          tag="Strategic Impact"
-          title="We orchestrate operational intelligence, modern market strategy, and custom technology solutions to accelerate sustainable enterprise growth."
+          tag="BRAND PHILOSOPHY"
+          title="We orchestrate operational intelligence, modern market strategy, and custom technology solutions to accelerate enterprise growth."
           items={[
             {
-              title: "150+ Enterprises",
-              description: "Transforming operations and driving scalable performance across forward-thinking corporate leaders worldwide."
+              title: "[Enterprise Advisory Partner]",
+              description: "[Authentic Client Performance Metrics & Achievements Placeholder - Subject to Client Authorization]"
             },
             {
-              title: "35% Efficiency Gain",
-              description: "Average operational improvement delivered through targeted workflow architecture, strategic alignment, and marketing intelligence."
+              title: "[Operations Alignment]",
+              description: "[Customized Workflow Improvement & Administrative Support Framework Placeholder]"
             }
           ]}
           imageSrc="https://img.b2bpic.net/free-photo/silhouette-two-business-people-leaning-against-each-other_23-2147626359.jpg"
-          imageAlt="Silhouette of two business people leaning against each other"
+          imageAlt="Silhouette of two business executive leaders standing in reflection"
           imageCaption="dcg global strategy room"
         />
       </div>
 
       <div id="testimonial" data-webild-section="TestimonialPaperCarousel" data-webild-section-id="TestimonialPaperCarousel-1" data-section="testimonial">
         <TestimonialPaperCarousel
-          tag="Partnerships"
-          title="Client Success"
+          tag="CLIENT PARTNERSHIPS"
+          title="Executive Advisory Testimonials"
           items={[
             {
-              quote: "The Dean Consulting Group completely streamlined our operational architecture, allowing us to scale across three continents within a single year.",
-              name: "Sarah J.",
-              role: "Director, TechStream",
+              quote: "[Authentic Executive Testimonial Placeholder - Awaiting Verification]",
+              name: "[Executive Partner Placeholder]",
+              role: "[Enterprise Advisory Client]",
               imageSrc: "https://img.b2bpic.net/free-photo/manager-very-big-company_329181-10299.jpg",
-              imageAlt: "Manager of a very big company"
+              imageAlt: "Manager of a company"
             },
             {
-              quote: "DCG provided the strategic market intelligence we needed to secure our enterprise funding and launch our next-generation product roadmap.",
-              name: "David Wu",
-              role: "Founder, Innovate Lab",
+              quote: "[Authentic Market Intelligence Testimonial Placeholder - Awaiting Verification]",
+              name: "[Founder & CEO Placeholder]",
+              role: "[Technology Client Partner]",
               imageSrc: "https://img.b2bpic.net/free-photo/confident-african-american-businessman-black-classic-jacket-thinking-about-business-while-holding-hand-chin-isolated-dark-background_613910-6615.jpg",
-              imageAlt: "Confident African-American businessman in a black classic jacket, thinking about business while holding hand on chin. Isolated on a dark background."
+              imageAlt: "Executive leader"
             },
             {
-              quote: "Their administrative and workflow optimization eliminated our internal bottlenecks, improving our overall team output by 35%.",
-              name: "Elena R.",
-              role: "VP Operations, Global Solutions",
+              quote: "[Authentic Workflow Optimization Testimonial Placeholder - Awaiting Verification]",
+              name: "[VP of Operations Placeholder]",
+              role: "[Global Enterprise Client]",
               imageSrc: "https://img.b2bpic.net/free-photo/vertical-picture-pensive-curly-female-manager_171337-16780.jpg",
-              imageAlt: "Vertical picture of Pensive curly female manager"
-            },
-            {
-              quote: "Working with DCG gave our executive leadership clarity, direction, and precision execution on our key strategic growth initiatives.",
-              name: "James M.",
-              role: "CEO, Growth Partners",
-              imageSrc: "https://img.b2bpic.net/free-photo/portrait-brutal-bearded-macho-male-dressed-suit-dark-grey-background_613910-1524.jpg",
-              imageAlt: "Portrait of brutal bearded macho male dressed in a suit over dark grey background."
-            },
-            {
-              quote: "DCG transformed our marketing intelligence framework, directly aligning our brand positioning with tier-one enterprise accounts.",
-              name: "Sophia L.",
-              role: "Head of Marketing, Visionary Brands",
-              imageSrc: "https://img.b2bpic.net/free-photo/portrait-smiling-blonde-businesswoman-formal-dressed-isolated-dark-textured-background_613910-5399.jpg",
-              imageAlt: "Portrait of a smiling blonde businesswoman formal dressed. Isolated on a dark textured background."
+              imageAlt: "Executive manager"
             }
           ]}
         />
@@ -152,27 +144,27 @@ export default function HomePage() {
 
       <div id="faq" data-webild-section="FaqPaperAccordion" data-webild-section-id="FaqPaperAccordion-1" data-section="faq">
         <FaqPaperAccordion
-          title="Frequently Asked Questions"
+          title="Strategic Advisory FAQ"
           items={[
             {
-              title: "What is our approach?",
-              description: "We combine strategic rigor with agile execution."
+              title: "What is The Dean Consulting Group's advisory methodology?",
+              description: "We integrate strategic rigor, operational workflow refinement, and modern technology solutions to deliver organizational clarity and sustainable enterprise growth."
             },
             {
-              title: "How do we start?",
-              description: "Private consultation to assess your unique needs."
+              title: "How do client engagements begin?",
+              description: "We initiate every client partnership with a private executive consultation to evaluate organizational architecture, market position, and core growth objectives."
             },
             {
-              title: "Who do we serve?",
-              description: "Forward-thinking enterprises and ambitious startups."
+              title: "What core industries and organizations do you serve?",
+              description: "We serve forward-thinking enterprise leaders, high-growth mid-market organizations, executive teams, and ambitious technology ventures."
             },
             {
-              title: "What services do you provide?",
-              description: "We provide strategic consulting, marketing intelligence, administrative support, operations, and technology solutions."
+              title: "What services fall under Strategy, Operations, and Growth?",
+              description: "Our comprehensive capabilities encompass strategic consulting, marketing intelligence, executive administrative support, operational optimization, and bespoke technology integration."
             },
             {
-              title: "How are engagements structured?",
-              description: "We design tailored engagements spanning targeted advisory sprints to comprehensive enterprise operations transformations."
+              title: "How are performance statistics and achievements verified?",
+              description: "In accordance with DCG corporate standards, all client case studies, performance figures, and operational metrics are verified directly with partner executive teams."
             }
           ]}
         />
@@ -180,13 +172,13 @@ export default function HomePage() {
 
       <div id="contact" data-webild-section="ContactInlineField" data-webild-section-id="ContactInlineField-1" data-section="contact">
         <ContactInlineField
-          title="Elevate Your Enterprise"
+          title="Let's Build What's Next Together."
           namePlaceholder="Full Name"
           emailPlaceholder="Work Email"
-          buttonText="Book Consultation"
-          successText="Thank you. Our advisors will reach out within 24 hours."
+          buttonText="Schedule Private Consultation"
+          successText="Thank you. A DCG senior advisor will reach out within 24 hours."
           errorText="Please provide a valid work email address."
-          sendingText="Sending..."
+          sendingText="Initializing..."
           sendErrorText="Submission failed. Please try again."
         />
       </div>
