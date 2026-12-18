@@ -10,6 +10,7 @@ export type DriftSet = {
   label: string;
   heroRing: number;
   hero: DriftBuild;
+  compass?: DriftBuild;
   galaxy: DriftBuild;
   stars: DriftBuild;
   model: DriftBuild;
@@ -29,95 +30,113 @@ const scaled = (positions: Float32Array, s: number) => positions.map((v) => v * 
 
 const gauss = () => (rnd() + rnd() + rnd() - 1.5) / 1.5;
 
-const compassRose: DriftBuild = (n) =>
+// Dense 3D rectangular gold particle sculpture
+export const rectangularSculpture: DriftBuild = (n) =>
+  fill(n, () => {
+    const pick = rnd();
+    if (pick < 0.72) {
+      // Main rectangular volume: Width X [-2.8, 2.8], Height Y [-1.6, 1.6], Depth Z [-0.35, 0.35]
+      const x = (rnd() - 0.5) * 5.6;
+      const y = (rnd() - 0.5) * 3.2;
+      const z = (rnd() - 0.5) * 0.7;
+      return [x, y, z];
+    } else if (pick < 0.90) {
+      // Structured internal grid lattice for defined density
+      const gx = (Math.floor(rnd() * 40) / 39 - 0.5) * 5.6;
+      const gy = (Math.floor(rnd() * 24) / 23 - 0.5) * 3.2;
+      const gz = (rnd() - 0.5) * 0.5;
+      return [gx + gauss() * 0.02, gy + gauss() * 0.02, gz];
+    } else {
+      // Boundary frame motes for clean rectangular perimeter definition
+      const edge = Math.floor(rnd() * 4);
+      let x = (rnd() - 0.5) * 5.6;
+      let y = (rnd() - 0.5) * 3.2;
+      if (edge === 0) x = 2.8 * (rnd() < 0.5 ? 1 : -1) + gauss() * 0.04;
+      else if (edge === 1) y = 1.6 * (rnd() < 0.5 ? 1 : -1) + gauss() * 0.04;
+      const z = (rnd() - 0.5) * 0.6;
+      return [x, y, z];
+    }
+  });
+
+// Precise, symmetrical 3D compass rose template for cursor transformation
+export const compassRoseTemplate: DriftBuild = (n) =>
   fill(n, () => {
     const pick = rnd();
 
-    // 1. Central 3D DCG Monogram (18% of particles)
-    if (pick < 0.18) {
-      const charPick = rnd();
-      if (charPick < 0.33) {
-        // Letter 'D'
-        const t = rnd();
-        if (rnd() < 0.35) {
-          return [-0.55 + (rnd() - 0.5) * 0.04, (t - 0.5) * 0.75, (rnd() - 0.5) * 0.12];
-        } else {
-          const a = (-Math.PI / 2) + t * Math.PI;
-          const r = 0.38 + (rnd() - 0.5) * 0.04;
-          return [-0.55 + Math.cos(a) * r, Math.sin(a) * r, (rnd() - 0.5) * 0.12];
-        }
-      } else if (charPick < 0.66) {
-        // Letter 'C'
-        const a = (40 * Math.PI / 180) + rnd() * (280 * Math.PI / 180);
-        const r = 0.38 + (rnd() - 0.5) * 0.04;
-        return [(rnd() - 0.5) * 0.03 + Math.cos(a) * r * 0.95, Math.sin(a) * r, (rnd() - 0.5) * 0.12];
-      } else {
-        // Letter 'G'
-        const sub = rnd();
-        if (sub < 0.7) {
-          const a = (30 * Math.PI / 180) + rnd() * (290 * Math.PI / 180);
-          const r = 0.38 + (rnd() - 0.5) * 0.04;
-          return [0.55 + Math.cos(a) * r, Math.sin(a) * r, (rnd() - 0.5) * 0.12];
-        } else {
-          const t = rnd();
-          return [0.55 + t * 0.32, -0.05 + (rnd() - 0.5) * 0.04, (rnd() - 0.5) * 0.12];
-        }
-      }
-    }
+    // 1. 4 Cardinal Points (N, E, S, W) - 40% of particles
+    if (pick < 0.40) {
+      const arm = Math.floor(rnd() * 4); // 0=North, 1=East, 2=South, 3=West
+      const angle = arm * (Math.PI / 2);
 
-    // 2. Concentric Navigational Bezel & Radial Graduation Ticks (34% of particles)
-    if (pick < 0.52) {
-      const ringChoice = rnd();
-      let R = 1.65;
-      if (ringChoice < 0.3) R = 1.35;
-      else if (ringChoice < 0.75) R = 2.25;
-      else R = 2.85;
+      const t = Math.pow(rnd(), 0.75); // base (0.24) to tip (1.05)
+      const r = 0.24 + t * 0.81;
 
-      if (rnd() < 0.72) {
-        const a = rnd() * TAU;
-        const thickness = (rnd() - 0.5) * 0.04;
-        const z = (rnd() - 0.5) * 0.1;
-        return [(R + thickness) * Math.cos(a), (R + thickness) * Math.sin(a), z];
-      } else {
-        const step = Math.floor(rnd() * 36) * (TAU / 36);
-        const t = rnd();
-        const rVal = R + t * 0.22;
-        return [rVal * Math.cos(step), rVal * Math.sin(step), (rnd() - 0.5) * 0.06];
-      }
-    }
+      const maxW = 0.22 * (1 - t);
+      const s = rnd() - 0.5;
+      const side = s * maxW;
 
-    // 3. 3D Compass Star Points - 4 Cardinal + 4 Ordinal (42% of particles)
-    if (pick < 0.94) {
-      const isMajor = rnd() < 0.62;
-      const angleOffset = isMajor
-        ? Math.floor(rnd() * 4) * (TAU / 4)
-        : Math.floor(rnd() * 4) * (TAU / 4) + Math.PI / 4;
+      const spineFactor = 1 - Math.abs(s * 2);
+      const zVal = spineFactor * (1 - t) * (arm % 2 === 0 ? 0.15 : 0.1) * (rnd() < 0.5 ? 1 : -0.3);
 
-      const tipR = isMajor ? 3.4 : 2.25;
-      const baseW = isMajor ? 0.44 : 0.26;
-      const depthZ = isMajor ? 0.48 : 0.24;
+      const lx = side;
+      const ly = r;
 
-      const t = Math.pow(rnd(), 0.65);
-      const side = rnd() < 0.5 ? 1 : -1;
-      const baseT = side * Math.pow(rnd(), 1.1) * baseW * (1 - t);
-      const zVal = (side > 0 ? 1 : -0.3) * (1 - t) * depthZ + (rnd() - 0.5) * 0.04;
-
-      const lx = tipR * t;
-      const ly = baseT;
-      const lz = zVal;
-
-      const cosA = Math.cos(angleOffset);
-      const sinA = Math.sin(angleOffset);
+      const cosA = Math.cos(angle);
+      const sinA = Math.sin(angle);
       const rx = lx * cosA - ly * sinA;
       const ry = lx * sinA + ly * cosA;
-      return [rx, ry, lz];
+      return [rx, ry, zVal];
     }
 
-    // 4. Central Pivot Sphere (6%)
-    const theta = rnd() * TAU;
-    const phi = Math.acos(2 * rnd() - 1);
-    const r = 0.48 * Math.cbrt(rnd());
-    return [r * Math.sin(phi) * Math.cos(theta), r * Math.sin(phi) * Math.sin(theta), r * Math.cos(phi) * 0.4];
+    // 2. 4 Ordinal Points (NE, SE, SW, NW) - 22% of particles
+    if (pick < 0.62) {
+      const arm = Math.floor(rnd() * 4);
+      const angle = arm * (Math.PI / 2) + Math.PI / 4;
+
+      const t = Math.pow(rnd(), 0.75);
+      const r = 0.22 + t * 0.50;
+      const maxW = 0.14 * (1 - t);
+      const s = rnd() - 0.5;
+      const side = s * maxW;
+
+      const spineFactor = 1 - Math.abs(s * 2);
+      const zVal = spineFactor * (1 - t) * 0.08 * (rnd() < 0.5 ? 1 : -0.3);
+
+      const lx = side;
+      const ly = r;
+
+      const cosA = Math.cos(angle);
+      const sinA = Math.sin(angle);
+      const rx = lx * cosA - ly * sinA;
+      const ry = lx * sinA + ly * cosA;
+      return [rx, ry, zVal];
+    }
+
+    // 3. Outer Bezel Ring & Graduation Ticks - 24% of particles
+    if (pick < 0.86) {
+      if (rnd() < 0.35) {
+        const step = Math.floor(rnd() * 24) * (Math.PI / 12);
+        const t = rnd();
+        const rVal = 0.82 + t * 0.08;
+        return [rVal * Math.sin(step), rVal * Math.cos(step), (rnd() - 0.5) * 0.02];
+      } else {
+        const a = rnd() * TAU;
+        const rVal = 0.82 + (rnd() - 0.5) * 0.035;
+        return [rVal * Math.cos(a), rVal * Math.sin(a), (rnd() - 0.5) * 0.03];
+      }
+    }
+
+    // 4. Inner Bezel Ring - 8% of particles
+    if (pick < 0.94) {
+      const a = rnd() * TAU;
+      const rVal = 0.50 + (rnd() - 0.5) * 0.025;
+      return [rVal * Math.cos(a), rVal * Math.sin(a), (rnd() - 0.5) * 0.03];
+    }
+
+    // 5. Center Pivot Gem / Ring - 6% of particles
+    const a = rnd() * TAU;
+    const rVal = rnd() * 0.16;
+    return [rVal * Math.cos(a), rVal * Math.sin(a), (rnd() - 0.5) * 0.05];
   });
 
 const galaxy: DriftBuild = (n) =>
@@ -292,7 +311,7 @@ const lattice3: DriftBuild = (n) =>
   );
 
 export const DRIFT_SETS: Record<string, DriftSet> = {
-  drift: { id: "drift", label: "DCG Compass: 3D compass rose & monogram, galaxy, stars, knot", heroRing: 0, hero: compassRose, galaxy, stars, model: knot, close: stars },
+  drift: { id: "drift", label: "DCG Compass: 3D rectangular particle sculpture & compass rose interaction", heroRing: 0, hero: rectangularSculpture, compass: compassRoseTemplate, galaxy, stars, model: knot, close: stars },
   orbit: { id: "orbit", label: "Orbit: sphere, rings, nebula, planet", heroRing: 0, hero: ball, galaxy: rings, stars: nebula, model: planet, close: nebula },
   wave: { id: "wave", label: "Wave: field, helix, grid, ribbon", heroRing: 0, hero: waveField, galaxy: helix, stars: grid, model: ribbon, close: grid },
   prism: { id: "prism", label: "Prism: icosahedron, lattice, crystal, cluster", heroRing: 0, hero: ico, galaxy: lattice, stars: shards, model: crystals, close: shards },

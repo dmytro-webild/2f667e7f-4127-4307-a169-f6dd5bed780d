@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useRef } from "react";
 import BlurReveal from "@/components/kit/BlurReveal";
 import StarButton from "@/components/kit/StarButton";
 
@@ -24,50 +24,13 @@ export default function HeroDrift({
   className,
 }: HeroDriftProps) {
   const heroRef = useRef<HTMLDivElement>(null);
-  const [cursorPos, setCursorPos] = useState({ x: -100, y: -100 });
-  const [isHovering, setIsHovering] = useState(false);
-  const [needleAngle, setNeedleAngle] = useState(0);
-  const [isTouch, setIsTouch] = useState(false);
-  const lastPos = useRef({ x: 0, y: 0 });
-
-  useEffect(() => {
-    const touchDevice = matchMedia("(hover: none)").matches;
-    setIsTouch(touchDevice);
-  }, []);
-
-  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (isTouch) return;
-    const x = e.clientX;
-    const y = e.clientY;
-    setCursorPos({ x, y });
-    if (!isHovering) setIsHovering(true);
-
-    const dx = x - lastPos.current.x;
-    const dy = y - lastPos.current.y;
-    if (Math.hypot(dx, dy) > 2) {
-      const angle = Math.atan2(dy, dx) * (180 / Math.PI) + 90;
-      setNeedleAngle((prev) => {
-        let diff = (angle - prev) % 360;
-        if (diff < -180) diff += 360;
-        if (diff > 180) diff -= 360;
-        return prev + diff * 0.25;
-      });
-      lastPos.current = { x, y };
-    }
-  };
-
-  const handlePointerLeave = () => {
-    setIsHovering(false);
-  };
 
   return (
     <section
       ref={heroRef}
       aria-label="Introduction"
       data-drift="hero"
-      onPointerMove={handlePointerMove}
-      onPointerLeave={handlePointerLeave}
-      className={`relative h-svh min-h-[42rem] overflow-x-clip ${isHovering && !isTouch ? "cursor-none" : ""} ${className ?? ""}`}
+      className={`relative h-svh min-h-[42rem] overflow-x-clip ${className ?? ""}`}
     >
       {/* Subtle Oversized Compass Markings & Architectural Geometry */}
       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden opacity-30 select-none">
@@ -106,36 +69,6 @@ export default function HeroDrift({
           <text x="500" y="475" textAnchor="middle" fill="#F5F3EF" fontSize="9" fontFamily="monospace" letterSpacing="0.3em" opacity="0.3">38° 53' N · 77° 02' W</text>
         </svg>
       </div>
-
-      {/* Interactive Custom Metallic Gold Compass Cursor */}
-      {isHovering && !isTouch && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none fixed z-50 transition-opacity duration-200"
-          style={{
-            transform: `translate3d(${cursorPos.x - 22}px, ${cursorPos.y - 22}px, 0)`,
-          }}
-        >
-          <div className="relative flex size-11 items-center justify-center rounded-full border border-[#C5A46D] bg-[#071322]/85 backdrop-blur-md shadow-[0_0_20px_rgba(197,164,109,0.4)]">
-            {/* Outer Compass Housing Details */}
-            <div className="absolute inset-0.5 rounded-full border border-[#C5A46D]/30" />
-            <span className="absolute top-[3px] font-mono text-[7px] font-semibold leading-none text-[#C5A46D]">N</span>
-
-            {/* Directional Needle */}
-            <div
-              className="relative flex h-7 w-2 items-center justify-center transition-transform duration-100 ease-out"
-              style={{ transform: `rotate(${needleAngle}deg)` }}
-            >
-              {/* North Pointer (Brushed Metallic Gold) */}
-              <div className="h-3.5 w-full bg-gradient-to-t from-[#C5A46D] to-[#F5F3EF]" style={{ clipPath: "polygon(50% 0%, 0% 100%, 100% 100%)" }} />
-              {/* South Pointer (Dark Ocean Navy) */}
-              <div className="h-3.5 w-full bg-gradient-to-b from-[#041C2C] to-[#192C42]" style={{ clipPath: "polygon(0% 0%, 100% 0%, 50% 100%)" }} />
-              {/* Center Pivot Gem */}
-              <div className="absolute size-1.5 rounded-full bg-[#C5A46D] shadow-[0_0_6px_#C5A46D]" />
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* Hero Content */}
       <div className="relative z-10 mx-auto flex h-full w-[var(--container)] flex-col pb-7 pt-24 lg:pb-[1.625rem] lg:pt-[15svh]">
