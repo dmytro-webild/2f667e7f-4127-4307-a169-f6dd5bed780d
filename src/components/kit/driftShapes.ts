@@ -32,32 +32,75 @@ const gauss = () => (rnd() + rnd() + rnd() - 1.5) / 1.5;
 const compassRose: DriftBuild = (n) =>
   fill(n, () => {
     const pick = rnd();
-    if (pick < 0.3) {
-      if (rnd() < 0.6) {
-        const R = rnd() < 0.5 ? 2.4 : 1.75;
-        const a = rnd() * TAU;
-        const thickness = (rnd() - 0.5) * 0.05;
-        const z = (rnd() - 0.5) * 0.06;
-        return [(R + thickness) * Math.cos(a), (R + thickness) * Math.sin(a), z];
-      } else {
-        const step = Math.floor(rnd() * 24) * (TAU / 24);
+
+    // 1. Central 3D DCG Monogram (18% of particles)
+    if (pick < 0.18) {
+      const charPick = rnd();
+      if (charPick < 0.33) {
+        // Letter 'D'
         const t = rnd();
-        const r = 1.75 + t * (2.4 - 1.75);
-        const thickness = (rnd() - 0.5) * 0.02;
-        return [r * Math.cos(step) + thickness, r * Math.sin(step) + thickness, (rnd() - 0.5) * 0.04];
+        if (rnd() < 0.35) {
+          return [-0.55 + (rnd() - 0.5) * 0.04, (t - 0.5) * 0.75, (rnd() - 0.5) * 0.12];
+        } else {
+          const a = (-Math.PI / 2) + t * Math.PI;
+          const r = 0.38 + (rnd() - 0.5) * 0.04;
+          return [-0.55 + Math.cos(a) * r, Math.sin(a) * r, (rnd() - 0.5) * 0.12];
+        }
+      } else if (charPick < 0.66) {
+        // Letter 'C'
+        const a = (40 * Math.PI / 180) + rnd() * (280 * Math.PI / 180);
+        const r = 0.38 + (rnd() - 0.5) * 0.04;
+        return [(rnd() - 0.5) * 0.03 + Math.cos(a) * r * 0.95, Math.sin(a) * r, (rnd() - 0.5) * 0.12];
+      } else {
+        // Letter 'G'
+        const sub = rnd();
+        if (sub < 0.7) {
+          const a = (30 * Math.PI / 180) + rnd() * (290 * Math.PI / 180);
+          const r = 0.38 + (rnd() - 0.5) * 0.04;
+          return [0.55 + Math.cos(a) * r, Math.sin(a) * r, (rnd() - 0.5) * 0.12];
+        } else {
+          const t = rnd();
+          return [0.55 + t * 0.32, -0.05 + (rnd() - 0.5) * 0.04, (rnd() - 0.5) * 0.12];
+        }
       }
     }
 
-    if (pick < 0.72) {
-      const isMajor = rnd() < 0.65;
-      const angleOffset = isMajor ? Math.floor(rnd() * 4) * (TAU / 4) : Math.floor(rnd() * 4) * (TAU / 4) + Math.PI / 4;
-      const tipR = isMajor ? 3.1 : 2.1;
-      const baseW = isMajor ? 0.45 : 0.28;
-      const depthZ = isMajor ? 0.38 : 0.22;
+    // 2. Concentric Navigational Bezel & Radial Graduation Ticks (34% of particles)
+    if (pick < 0.52) {
+      const ringChoice = rnd();
+      let R = 1.65;
+      if (ringChoice < 0.3) R = 1.35;
+      else if (ringChoice < 0.75) R = 2.25;
+      else R = 2.85;
 
-      const t = Math.pow(rnd(), 0.7);
-      const baseT = (rnd() - 0.5) * 2 * baseW * (1 - t);
-      const zVal = (rnd() - 0.5) * 2 * depthZ * (1 - t);
+      if (rnd() < 0.72) {
+        const a = rnd() * TAU;
+        const thickness = (rnd() - 0.5) * 0.04;
+        const z = (rnd() - 0.5) * 0.1;
+        return [(R + thickness) * Math.cos(a), (R + thickness) * Math.sin(a), z];
+      } else {
+        const step = Math.floor(rnd() * 36) * (TAU / 36);
+        const t = rnd();
+        const rVal = R + t * 0.22;
+        return [rVal * Math.cos(step), rVal * Math.sin(step), (rnd() - 0.5) * 0.06];
+      }
+    }
+
+    // 3. 3D Compass Star Points - 4 Cardinal + 4 Ordinal (42% of particles)
+    if (pick < 0.94) {
+      const isMajor = rnd() < 0.62;
+      const angleOffset = isMajor
+        ? Math.floor(rnd() * 4) * (TAU / 4)
+        : Math.floor(rnd() * 4) * (TAU / 4) + Math.PI / 4;
+
+      const tipR = isMajor ? 3.4 : 2.25;
+      const baseW = isMajor ? 0.44 : 0.26;
+      const depthZ = isMajor ? 0.48 : 0.24;
+
+      const t = Math.pow(rnd(), 0.65);
+      const side = rnd() < 0.5 ? 1 : -1;
+      const baseT = side * Math.pow(rnd(), 1.1) * baseW * (1 - t);
+      const zVal = (side > 0 ? 1 : -0.3) * (1 - t) * depthZ + (rnd() - 0.5) * 0.04;
 
       const lx = tipR * t;
       const ly = baseT;
@@ -70,35 +113,11 @@ const compassRose: DriftBuild = (n) =>
       return [rx, ry, lz];
     }
 
-    const part = rnd();
-    if (part < 0.4) {
-      const a = (45 * Math.PI / 180) + rnd() * (270 * Math.PI / 180);
-      const r = 1.15 + (rnd() - 0.5) * 0.08;
-      const z = (rnd() - 0.5) * 0.12;
-      return [Math.cos(a) * r, Math.sin(a) * r, z];
-    } else if (part < 0.7) {
-      const t = rnd() * 2 - 1;
-      if (rnd() < 0.4) {
-        return [-0.5 + (rnd() - 0.5) * 0.04, t * 0.85, (rnd() - 0.5) * 0.1];
-      } else {
-        const a = (-Math.PI / 2) + rnd() * Math.PI;
-        const r = 0.85 + (rnd() - 0.5) * 0.05;
-        return [-0.5 + Math.cos(a) * r, Math.sin(a) * r, (rnd() - 0.5) * 0.1];
-      }
-    } else {
-      const u = rnd();
-      if (u < 0.6) {
-        const theta = rnd() * TAU;
-        const phi = Math.acos(2 * rnd() - 1);
-        const r = 0.42 * Math.cbrt(rnd());
-        return [r * Math.sin(phi) * Math.cos(theta), r * Math.sin(phi) * Math.sin(theta), r * Math.cos(phi)];
-      } else {
-        const z = (rnd() - 0.5) * 1.6;
-        const r = (1 - Math.abs(z) / 0.8) * 0.12;
-        const a = rnd() * TAU;
-        return [r * Math.cos(a), r * Math.sin(a), z];
-      }
-    }
+    // 4. Central Pivot Sphere (6%)
+    const theta = rnd() * TAU;
+    const phi = Math.acos(2 * rnd() - 1);
+    const r = 0.48 * Math.cbrt(rnd());
+    return [r * Math.sin(phi) * Math.cos(theta), r * Math.sin(phi) * Math.sin(theta), r * Math.cos(phi) * 0.4];
   });
 
 const galaxy: DriftBuild = (n) =>
