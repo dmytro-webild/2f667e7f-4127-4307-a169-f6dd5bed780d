@@ -111,27 +111,27 @@ export default function HeroDrift({
       {isHovering && !isTouch && (
         <div
           aria-hidden="true"
-          className="pointer-events-none fixed z-50"
+          className="pointer-events-none fixed z-50 transition-opacity duration-200"
           style={{
-            transform: `translate3d(${cursorPos.x - 20}px, ${cursorPos.y - 20}px, 0)`,
+            transform: `translate3d(${cursorPos.x - 22}px, ${cursorPos.y - 22}px, 0)`,
           }}
         >
-          <div className="relative flex size-10 items-center justify-center rounded-full border border-[#C5A46D] bg-[#071322]/80 backdrop-blur-md shadow-[0_0_15px_rgba(197,164,109,0.35)]">
-            {/* Outer Compass Ring Ticks */}
-            <div className="absolute inset-0 rounded-full border border-[#C5A46D]/30" />
-            <span className="absolute top-[2px] text-[7px] font-mono text-[#C5A46D] leading-none">N</span>
+          <div className="relative flex size-11 items-center justify-center rounded-full border border-[#C5A46D] bg-[#071322]/85 backdrop-blur-md shadow-[0_0_20px_rgba(197,164,109,0.4)]">
+            {/* Outer Compass Housing Details */}
+            <div className="absolute inset-0.5 rounded-full border border-[#C5A46D]/30" />
+            <span className="absolute top-[3px] font-mono text-[7px] font-semibold leading-none text-[#C5A46D]">N</span>
 
-            {/* Rotatable Needle */}
+            {/* Directional Needle */}
             <div
-              className="relative flex h-7 w-1.5 items-center justify-center transition-transform duration-100 ease-out"
+              className="relative flex h-7 w-2 items-center justify-center transition-transform duration-100 ease-out"
               style={{ transform: `rotate(${needleAngle}deg)` }}
             >
-              {/* North Pointer (Gold) */}
-              <div className="h-3.5 w-full bg-gradient-to-t from-[#C5A46D] to-[#F5F3EF] clip-triangle" style={{ clipPath: "polygon(50% 0%, 0% 100%, 100% 100%)" }} />
+              {/* North Pointer (Brushed Metallic Gold) */}
+              <div className="h-3.5 w-full bg-gradient-to-t from-[#C5A46D] to-[#F5F3EF]" style={{ clipPath: "polygon(50% 0%, 0% 100%, 100% 100%)" }} />
               {/* South Pointer (Dark Ocean Navy) */}
-              <div className="h-3.5 w-full bg-gradient-to-b from-[#041C2C] to-[#192C42] clip-triangle-down" style={{ clipPath: "polygon(0% 0%, 100% 0%, 50% 100%)" }} />
-              {/* Center Pivot */}
-              <div className="absolute size-1 rounded-full bg-[#C5A46D] shadow-sm" />
+              <div className="h-3.5 w-full bg-gradient-to-b from-[#041C2C] to-[#192C42]" style={{ clipPath: "polygon(0% 0%, 100% 0%, 50% 100%)" }} />
+              {/* Center Pivot Gem */}
+              <div className="absolute size-1.5 rounded-full bg-[#C5A46D] shadow-[0_0_6px_#C5A46D]" />
             </div>
           </div>
         </div>
