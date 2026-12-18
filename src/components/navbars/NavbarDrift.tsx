@@ -12,15 +12,15 @@ type NavbarDriftProps = {
 };
 
 export default function NavbarDrift({
-  brand = "Drift",
+  brand = "The Dean Consulting Group",
   logoSrc,
   navItems = [
-    { name: "Home", href: "#home" },
-    { name: "Engine", href: "#engine" },
-    { name: "Work", href: "#work" },
-    { name: "About", href: "#about" },
+    { name: "Overview", href: "#home" },
+    { name: "Capabilities", href: "#services" },
+    { name: "Philosophy", href: "#about" },
+    { name: "FAQ", href: "#faq" },
   ],
-  primaryButton = { text: "Contact", href: "#contact" },
+  primaryButton = { text: "Consultation", href: "#contact" },
   className,
 }: NavbarDriftProps) {
   const [open, setOpen] = useState(false);
@@ -28,28 +28,22 @@ export default function NavbarDrift({
   useMenuDialog(open, panelRef, () => setOpen(false));
 
   return (
-    <header className={`fixed left-1/2 top-3.5 z-50 w-[min(41.25rem,100%-2*var(--gutter))] -translate-x-1/2 ${className ?? ""}`}>
-      <div ref={panelRef} className="relative border border-border bg-[color-mix(in_srgb,var(--background)_72%,transparent)] text-foreground backdrop-blur-[14px]">
+    <header className={`fixed left-1/2 top-3.5 z-50 w-[min(42.5rem,100%-2*var(--gutter))] -translate-x-1/2 ${className ?? ""}`}>
+      <div ref={panelRef} className="relative border border-border bg-[color-mix(in_srgb,var(--background)_82%,transparent)] text-foreground backdrop-blur-[14px]">
         <div className="flex h-[2.875rem] items-center justify-between gap-4 py-[7px] pl-4 pr-[7px]">
-          <a href="#home" className="flex items-center gap-2.5 text-[length:var(--text-body)]">
+          <a href="#home" className="flex items-center gap-2.5 text-[length:var(--text-body)] font-medium tracking-tight text-foreground">
             {logoSrc ? (
               <img src={logoSrc} alt={brand} loading="eager" decoding="async" className="h-[1.5rem] w-auto max-w-[9rem] object-contain" />
             ) : (
               <>
-                <svg viewBox="0 0 18 18" aria-hidden="true" className="size-[18px]">
-                  <g fill="currentColor">
-                    <circle cx="9" cy="2.2" r="1.3" />
-                    <circle cx="15.8" cy="9" r="1.3" />
-                    <circle cx="9" cy="15.8" r="1.3" />
-                    <circle cx="2.2" cy="9" r="1.3" />
-                    <circle cx="13.8" cy="4.2" r=".9" />
-                    <circle cx="13.8" cy="13.8" r=".9" />
-                    <circle cx="4.2" cy="13.8" r=".9" />
-                    <circle cx="4.2" cy="4.2" r=".9" />
-                    <circle cx="9" cy="9" r="1.6" />
-                  </g>
+                <svg viewBox="0 0 24 24" aria-hidden="true" className="size-[20px] text-[#C5A46D]">
+                  <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="1.2" strokeDasharray="1 3" opacity="0.6" />
+                  <path d="M12 3v18M3 12h18" stroke="currentColor" strokeWidth="1" opacity="0.4" />
+                  <polygon points="12,5 14,12 12,19 10,12" fill="currentColor" opacity="0.9" />
+                  <polygon points="5,12 12,14 19,12 12,10" fill="currentColor" opacity="0.6" />
+                  <circle cx="12" cy="12" r="1.8" fill="#F5F3EF" />
                 </svg>
-                <p className="whitespace-nowrap">{brand}</p>
+                <p className="whitespace-nowrap font-sans font-semibold tracking-wide">{brand}</p>
               </>
             )}
           </a>

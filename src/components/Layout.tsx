@@ -14,7 +14,7 @@ export default function Layout() {
               href: "#home"
             },
             {
-              name: "Solutions",
+              name: "Ecosystem",
               href: "#model"
             },
             {
@@ -22,8 +22,12 @@ export default function Layout() {
               href: "#services"
             },
             {
-              name: "About",
+              name: "Philosophy",
               href: "#about"
+            },
+            {
+              name: "FAQ",
+              href: "#faq"
             }
           ]}
           primaryButton={{
@@ -38,7 +42,7 @@ export default function Layout() {
       <footer data-webild-section="Footer" data-section="footer">
         <FooterDrift
           brand="The Dean Consulting Group"
-          note="Strategic intelligence, premium marketing, and operational performance for forward-thinking enterprises."
+          note="Strategic intelligence, marketing, administrative support, operations, and technology solutions for forward-thinking enterprises."
           columns={[
             {
               title: "Capabilities",
@@ -48,16 +52,12 @@ export default function Layout() {
                   href: "#services"
                 },
                 {
-                  text: "Business Solutions",
-                  href: "#model"
-                },
-                {
-                  text: "Data Analytics",
+                  text: "Operations & Scale",
                   href: "#services"
                 },
                 {
-                  text: "Operations Strategy",
-                  href: "#model"
+                  text: "Technology Solutions",
+                  href: "#services"
                 }
               ]
             },
@@ -65,15 +65,15 @@ export default function Layout() {
               title: "Company",
               links: [
                 {
-                  text: "About DCG",
+                  text: "Philosophy",
                   href: "#about"
                 },
                 {
-                  text: "Client Success",
-                  href: "#testimonial"
+                  text: "Ecosystem",
+                  href: "#model"
                 },
                 {
-                  text: "Key Questions",
+                  text: "Advisory FAQ",
                   href: "#faq"
                 }
               ]
