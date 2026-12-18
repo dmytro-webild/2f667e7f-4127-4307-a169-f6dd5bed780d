@@ -14,12 +14,12 @@ type HeroDriftProps = {
 };
 
 export default function HeroDrift({
-  title = "Your Business.\nElevated.",
-  subtitle = "STRATEGY | OPERATIONS | GROWTH",
-  description = "The Dean Consulting Group provides businesses with direction, clarity, strategic intelligence and sustainable growth.",
-  tags = ["STRATEGY", "OPERATIONS", "GROWTH"],
+  title = "Your Business. Elevated.",
+  subtitle = "Strategic intelligence. Exceptional execution. Sustainable growth.",
+  description = "The Dean Consulting Group empowers businesses through strategic consulting, marketing intelligence, professional administrative support, operational optimization and innovative technology solutions.",
+  tags = ["STRATEGY", "OPERATIONS", "TECHNOLOGY", "GROWTH"],
   primaryButton = { text: "Schedule a Private Consultation", href: "#contact" },
-  secondaryButton = { text: "Let's Build What's Next Together", href: "#about" },
+  secondaryButton = { text: "Discover Our Capabilities", href: "#capabilities" },
   introDelay = 0,
   className,
 }: HeroDriftProps) {

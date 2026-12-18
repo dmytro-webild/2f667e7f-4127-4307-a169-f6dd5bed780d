@@ -1,40 +1,10 @@
 import { useState, type FormEvent } from "react";
-import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
 import BlurReveal from "@/components/kit/BlurReveal";
 import { useSiteForm } from "@/components/kit/submitForm";
 
-const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
-
-type ContactInlineFieldProps = {
-  title?: string;
-  namePlaceholder?: string;
-  emailPlaceholder?: string;
-  buttonText?: string;
-  successText?: string;
-  errorText?: string;
-  sendingText?: string;
-  sendErrorText?: string;
-  onSubmit?: (data: { name: string; email: string }) => void;
-  ariaLabel?: string;
-  className?: string;
-};
-
-const ContactInlineField = ({
-  title = "Let's talk.",
-  namePlaceholder = "Name",
-  emailPlaceholder = "Email",
-  buttonText = "Contact us",
-  successText = "Thanks, we will write back within a day.",
-  errorText = "Add an email address so we can reply.",
-  sendingText = "Sending...",
-  sendErrorText = "Not sent, please try again",
-  onSubmit,
-  ariaLabel,
-  className,
-}: ContactInlineFieldProps) => {
+export default function ContactInlineField() {
   const [invalid, setInvalid] = useState(false);
-  const form = useSiteForm((fields) => onSubmit?.({ name: (fields.name ?? "").trim(), email: (fields.email ?? "").trim() }));
+  const form = useSiteForm();
 
   const submit = (event: FormEvent<HTMLFormElement>) => {
     const email = String(new FormData(event.currentTarget).get("email") ?? "").trim();
@@ -45,23 +15,99 @@ const ContactInlineField = ({
   };
 
   return (
-    <section id="contact" data-drift="hero" aria-label={ariaLabel ?? title} className={cn("relative py-[var(--section-space)]", className)}>
-      <div className="mx-auto flex w-[var(--container)] flex-col items-center gap-9 border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] p-[1.375rem] text-center backdrop-blur-[14px] lg:p-8">
-        <BlurReveal as="h2" className="max-w-[14ch] text-balance text-[length:var(--text-display)]">
-          {title}
-        </BlurReveal>
-        <BlurReveal as="form" delay={0.1} onSubmit={submit} className="flex w-full max-w-[35rem] flex-col border border-border bg-[color-mix(in_srgb,var(--foreground)_3%,transparent)] lg:flex-row">
+    <section id="contact" data-drift="hero" aria-label="Schedule a Private Consultation" className="relative py-[var(--section-space)] text-foreground">
+      <div className="mx-auto flex w-[var(--container)] flex-col gap-10 kit-card border border-border bg-[color-mix(in_srgb,var(--card)_85%,transparent)] p-6 backdrop-blur-[14px] lg:p-12">
+        <div className="flex flex-col gap-4 text-center items-center">
+          <BlurReveal as="p" className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-primary">
+            PRIVATE CONSULTATION
+          </BlurReveal>
+          <BlurReveal as="h2" words="Ready to Move Your Business Forward?" className="max-w-[20ch] text-balance text-[length:var(--text-display)] font-light text-foreground" />
+          <BlurReveal as="p" delay={0.1} className="max-w-[32rem] text-balance text-[length:var(--text-body-lg)] leading-relaxed text-muted-foreground">
+            Tell us about your business goals and operational priorities. A DCG senior executive advisor will follow up within one business day.
+          </BlurReveal>
+        </div>
+
+        <form onSubmit={submit} className="mx-auto flex w-full max-w-[42rem] flex-col gap-5 border border-border bg-background/80 p-6 lg:p-8">
           {form.honeypot}
-          <input name="name" placeholder={namePlaceholder} aria-label={namePlaceholder} autoComplete="name" className="h-[3.25rem] min-w-0 shrink-0 lg:flex-1 border-b border-border bg-transparent px-[1.125rem] text-[length:var(--text-body)] placeholder:text-muted-foreground focus:bg-[color-mix(in_srgb,var(--foreground)_5%,transparent)] focus:outline-none lg:border-r lg:border-b-0" />
-          <input name="email" type="email" placeholder={emailPlaceholder} aria-label={emailPlaceholder} autoComplete="email" className="h-[3.25rem] min-w-0 shrink-0 lg:flex-1 border-b border-border bg-transparent px-[1.125rem] text-[length:var(--text-body)] placeholder:text-muted-foreground focus:bg-[color-mix(in_srgb,var(--foreground)_5%,transparent)] focus:outline-none lg:border-r lg:border-b-0" />
-          <button type="submit" disabled={form.sent || form.sending} className="btn-primary min-h-[3.25rem]">
-            {form.sending ? sendingText : buttonText}
+
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+            <div className="flex flex-col gap-2">
+              <label htmlFor="name" className="font-mono text-xs uppercase tracking-wider text-primary">Full Name *</label>
+              <input
+                id="name"
+                name="name"
+                required
+                placeholder="e.g. Eleanor Vance"
+                className="h-12 border border-border bg-card px-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none"
+              />
+            </div>
+
+            <div className="flex flex-col gap-2">
+              <label htmlFor="email" className="font-mono text-xs uppercase tracking-wider text-primary">Work Email *</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                required
+                placeholder="e.g. "
+                className="h-12 border border-border bg-card px-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+            <div className="flex flex-col gap-2">
+              <label htmlFor="phone" className="font-mono text-xs uppercase tracking-wider text-primary">Phone Number</label>
+              <input
+                id="phone"
+                name="phone"
+                type="tel"
+                placeholder=""
+                className="h-12 border border-border bg-card px-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none"
+              />
+            </div>
+
+            <div className="flex flex-col gap-2">
+              <label htmlFor="service" className="font-mono text-xs uppercase tracking-wider text-primary">Service Area of Interest</label>
+              <select
+                id="service"
+                name="service"
+                className="h-12 border border-border bg-card px-4 text-sm text-foreground focus:border-primary focus:outline-none"
+              >
+                <option value="Executive Assistant Packages">Executive Assistant Packages</option>
+                <option value="Strategic Business Consulting">Strategic Business Consulting</option>
+                <option value="Operations & Systems">Operations & Systems</option>
+                <option value="Project & Team Management">Project & Team Management</option>
+                <option value="Marketing & Digital Solutions">Marketing & Digital Solutions</option>
+                <option value="Technology & Automation Solutions">Technology & Automation Solutions</option>
+              </select>
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-2">
+            <label htmlFor="message" className="font-mono text-xs uppercase tracking-wider text-primary">Brief Description of Objectives</label>
+            <textarea
+              id="message"
+              name="message"
+              rows={4}
+              placeholder="Tell us about your organization and current priorities..."
+              className="border border-border bg-card p-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none"
+            />
+          </div>
+
+          <button
+            type="submit"
+            disabled={form.sent || form.sending}
+            className="btn-primary mt-2 min-h-[3.25rem] w-full text-base font-semibold cursor-pointer"
+          >
+            <span>{form.sending ? "Initializing Request..." : "Schedule Private Consultation"}</span>
           </button>
-        </BlurReveal>
-        <p role="status" className="min-h-5 text-[length:var(--text-small)] text-accent">{invalid ? errorText : form.sent ? successText : form.failed ? sendErrorText : ""}</p>
+
+          {invalid && <p role="status" className="text-xs text-rose-400 text-center">Please provide a valid work email address.</p>}
+          {form.sent && <p role="status" className="text-xs text-primary text-center">Thank you. Your consultation request has been submitted. A DCG senior advisor will follow up within one business day.</p>}
+          {form.failed && <p role="status" className="text-xs text-rose-400 text-center">Submission failed. Forms start sending once the site is published. Please test on the published site.</p>}
+        </form>
       </div>
     </section>
   );
-};
-
-export default ContactInlineField;
+}

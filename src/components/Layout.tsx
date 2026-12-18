@@ -14,15 +14,19 @@ export default function Layout() {
               href: "#home"
             },
             {
-              name: "Ecosystem",
-              href: "#model"
+              name: "Story",
+              href: "#story"
             },
             {
               name: "Capabilities",
-              href: "#services"
+              href: "#capabilities"
             },
             {
-              name: "Philosophy",
+              name: "Pricing",
+              href: "#pricing"
+            },
+            {
+              name: "About",
               href: "#about"
             },
             {
@@ -49,15 +53,15 @@ export default function Layout() {
               links: [
                 {
                   text: "Strategic Consulting",
-                  href: "#services"
+                  href: "#capabilities"
                 },
                 {
                   text: "Operations & Scale",
-                  href: "#services"
+                  href: "#capabilities"
                 },
                 {
                   text: "Technology Solutions",
-                  href: "#services"
+                  href: "#capabilities"
                 }
               ]
             },
@@ -65,12 +69,16 @@ export default function Layout() {
               title: "Company",
               links: [
                 {
+                  text: "Transformation Story",
+                  href: "#story"
+                },
+                {
                   text: "Philosophy",
                   href: "#about"
                 },
                 {
-                  text: "Ecosystem",
-                  href: "#model"
+                  text: "Executive Pricing",
+                  href: "#pricing"
                 },
                 {
                   text: "Advisory FAQ",

@@ -28,7 +28,7 @@ export default function NavbarDrift({
   useMenuDialog(open, panelRef, () => setOpen(false));
 
   return (
-    <header className={`fixed left-1/2 top-3.5 z-50 w-[min(42.5rem,100%-2*var(--gutter))] -translate-x-1/2 ${className ?? ""}`}>
+    <header className={`fixed left-1/2 top-3.5 z-50 w-[min(58rem,100%-2*var(--gutter))] -translate-x-1/2 ${className ?? ""}`}>
       <div ref={panelRef} className="relative border border-border bg-[color-mix(in_srgb,var(--background)_82%,transparent)] text-foreground backdrop-blur-[14px]">
         <div className="flex h-[2.875rem] items-center justify-between gap-4 py-[7px] pl-4 pr-[7px]">
           <a href="#home" className="flex items-center gap-2.5 text-[length:var(--text-body)] font-medium tracking-tight text-foreground">
@@ -43,11 +43,11 @@ export default function NavbarDrift({
                   <polygon points="5,12 12,14 19,12 12,10" fill="currentColor" opacity="0.6" />
                   <circle cx="12" cy="12" r="1.8" fill="#F5F3EF" />
                 </svg>
-                <p className="whitespace-nowrap font-sans font-semibold tracking-wide">{brand}</p>
+                <p className="whitespace-nowrap font-sans font-semibold tracking-wide text-xs md:text-sm">{brand}</p>
               </>
             )}
           </a>
-          <nav aria-label="Main" className="hidden items-center gap-[1.625rem] min-[94.5rem]:flex">
+          <nav aria-label="Main" className="hidden items-center gap-4 lg:gap-6 md:flex">
             {navItems.map((item) => (
               <a key={item.href + item.name} href={item.href} className="whitespace-nowrap text-[length:var(--text-small)] text-muted-foreground transition-colors duration-300 hover:text-foreground focus-visible:text-foreground focus-visible:outline-none">
                 {item.name}
@@ -55,7 +55,7 @@ export default function NavbarDrift({
             ))}
           </nav>
           <div className="flex h-full items-center gap-1.5">
-            <a href={primaryButton.href} className="btn-primary hidden h-full min-h-0 gap-2 px-3.5 text-[length:var(--text-small)] lg:flex">
+            <a href={primaryButton.href} className="btn-primary hidden h-full min-h-0 gap-2 px-3.5 text-[length:var(--text-small)] sm:flex">
               <p>{primaryButton.text}</p>
               <p aria-hidden="true">·</p>
             </a>
@@ -64,22 +64,22 @@ export default function NavbarDrift({
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
               onClick={() => setOpen((v) => !v)}
-              className="relative flex aspect-square h-full items-center justify-center shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--foreground)_40%,transparent)] min-[94.5rem]:hidden"
+              className="relative flex aspect-square h-full items-center justify-center shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--foreground)_40%,transparent)] md:hidden"
             >
               <div aria-hidden="true" className={`absolute h-px w-3.5 bg-current transition-transform duration-300 ${open ? "rotate-45" : "-translate-y-[3px]"}`} />
               <div aria-hidden="true" className={`absolute h-px w-3.5 bg-current transition-transform duration-300 ${open ? "-rotate-45" : "translate-y-[3px]"}`} />
             </button>
           </div>
         </div>
-        <div className={`grid transition-[grid-template-rows] duration-500 ease-[var(--ease-out)] lg:absolute lg:right-[-1px] lg:top-full lg:mt-[7px] lg:w-[22rem] lg:bg-background min-[94.5rem]:hidden ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`} inert={!open}>
+        <div className={`grid transition-[grid-template-rows] duration-500 ease-[var(--ease-out)] md:hidden ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`} inert={!open}>
           <div className="overflow-hidden">
-            <nav aria-label="Mobile" className="flex flex-col border-t border-border px-4 pb-4 pt-2 lg:border">
+            <nav aria-label="Mobile" className="flex flex-col border-t border-border px-4 pb-4 pt-2">
               {navItems.map((item) => (
                 <a key={item.href + item.name} href={item.href} onClick={() => setOpen(false)} className="border-b border-border py-3.5 text-[length:var(--text-h3)] font-light tracking-[-0.03em]">
                   {item.name}
                 </a>
               ))}
-              <a href={primaryButton.href} onClick={() => setOpen(false)} className="btn-primary mt-4 w-full lg:hidden">
+              <a href={primaryButton.href} onClick={() => setOpen(false)} className="btn-primary mt-4 w-full">
                 <p className="btn-label">{primaryButton.text}</p>
               </a>
             </nav>
