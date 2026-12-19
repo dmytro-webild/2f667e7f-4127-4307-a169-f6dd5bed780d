@@ -61,56 +61,33 @@ vec3 role(int k, out vec3 col){
     float particleType = aHeroMeta.x;
 
     if (particleType < 0.5) {
-      // --- DCG LETTERING: Facing forward, thick 3D volume, 100% readable ---
-      float floatY = sin(t * 0.7 + aSeed.x * 6.28) * 0.035 * assemble;
-      float floatX = cos(t * 0.5 + aSeed.y * 6.28) * 0.025 * assemble;
+      // --- DCG FOREGROUND LETTERING ---
+      // Clean, straight, recognizable letterforms. Gentle floating/tilt without warping.
+      float floatY = sin(t * 0.6 + aSeed.x * 6.28) * 0.02 * assemble;
+      float floatX = cos(t * 0.4 + aSeed.y * 6.28) * 0.015 * assemble;
       p.x += floatX;
       p.y += floatY;
 
-      p = rotY(sin(t * 0.18) * 0.08 + uTilt.x * 0.35) * rotX(cos(t * 0.15) * 0.04 + uTilt.y * 0.25) * p;
+      p = rotY(sin(t * 0.15) * 0.06 + uTilt.x * 0.35) * rotX(cos(t * 0.12) * 0.03 + uTilt.y * 0.25) * p;
 
-      // Rich metallic champagne gold with realistic highlights, shadows and dimensional lighting
-      float lightFactor = smoothstep(-1.8, 1.8, p.y * 0.6 + p.z * 1.4 + p.x * 0.3);
-      float depthFactor = smoothstep(-0.35, 0.35, p.z);
-      
-      col = mix(goldShadow, goldBase, lightFactor);
-      col = mix(col, goldWarm, depthFactor * 0.85);
-      
-      // Metallic specular highlight calculation
-      vec3 norm = normalize(vec3(p.x * 0.15, p.y * 0.15, 1.0));
-      vec3 lightDir = normalize(vec3(0.5, 0.8, 1.2));
-      vec3 halfDir = normalize(lightDir + vec3(0.0, 0.0, 1.0));
-      float spec = pow(max(0.0, dot(norm, halfDir)), 14.0);
-      
-      col = mix(col, goldPeak, spec * 0.65 + smoothstep(0.1, 0.32, p.z) * 0.6);
-      col *= 1.35;
-      return p;
-    } else if (particleType < 1.5) {
-      // --- 3D INFINITY SCULPTURE: Continuous twist, rotation & elegant flow behind DCG ---
-      float infTime = t * 0.45;
-      float twist = sin(p.x * 0.5 + infTime * 1.2) * 0.18;
-
-      p = rotY(sin(infTime * 0.4) * 0.22) * rotX(cos(infTime * 0.3) * 0.12 + twist) * p;
-      p = rotY(uTilt.x * 0.38) * rotX(uTilt.y * 0.28) * p;
-      p.y += sin(t * 0.5 + aSeed.y * 6.28) * 0.03;
-
-      float infLight = smoothstep(-2.0, 2.0, p.y * 0.6 + p.z * 1.2);
-      col = mix(goldShadow, goldBase, infLight);
-      col = mix(col, goldWarm, smoothstep(-0.8, 0.5, p.z));
-      col = mix(col, goldPeak, smoothstep(0.0, 0.4, p.z) * 0.65);
-      col *= 1.05;
+      float lightFactor = smoothstep(-1.5, 1.5, p.y * 0.5 + p.z * 1.5 + p.x * 0.2);
+      col = mix(goldBase, goldPeak, lightFactor * 0.7 + 0.3);
+      col = mix(col, goldWarm, 0.25);
+      col *= 1.45;
       return p;
     } else {
-      // --- INTERCONNECTING PARTICLES: Flowing between DCG and Infinity ---
-      float travelT = sin(t * 0.8 + aSeed.y * 12.5) * 0.5 + 0.5;
-      float floatY = sin(t * 0.9 + aSeed.x * 6.28) * 0.05;
-      p.y += floatY;
-      p.z += sin(t * 1.2 + aSeed.y * 6.28) * 0.10 * travelT;
+      // --- BACKGROUND INFINITY CLOUD ---
+      float flowTime = t * 0.25;
+      float driftAng = flowTime + aSeed.x * 0.5;
+      p.x += sin(driftAng) * 0.05;
+      p.y += cos(driftAng) * 0.04;
 
-      p = rotY(sin(t * 0.22) * 0.10 + uTilt.x * 0.35) * rotX(cos(t * 0.18) * 0.05 + uTilt.y * 0.25) * p;
+      p = rotY(sin(t * 0.15) * 0.06 + uTilt.x * 0.35) * rotX(cos(t * 0.12) * 0.03 + uTilt.y * 0.25) * p;
 
-      col = mix(goldWarm, goldPeak, travelT);
-      col *= 1.15;
+      float bgDepth = smoothstep(-1.8, -0.3, p.z);
+      col = mix(goldShadow, goldWarm, bgDepth * 0.85);
+      col = mix(col, goldBase, 0.3);
+      col *= 0.85;
       return p;
     }
   }
@@ -154,7 +131,8 @@ void main(){
   vec4 mv = viewMatrix * wp;
   gl_Position = projectionMatrix * mv;
   float twinkle = .75 + .25 * sin(uTime * 2. + aSeed.y * 60.);
-  gl_PointSize = uSize * uPR * (.55 + aSeed.y * .9) * (9. / max(-mv.z, 7.)) * (1. + fall * 1.4);
+  float sizeMult = (aHeroMeta.x < 0.5) ? 1.15 : 0.85;
+  gl_PointSize = uSize * uPR * (.55 + aSeed.y * .9) * (9. / max(-mv.z, 7.)) * (1. + fall * 1.4) * sizeMult;
   vColor = col * (.85 + .45 * twinkle);
   vAlpha = (.7 + .5 * aSeed.y) * smoothstep(1.5, 5., -mv.z);
 }`;
@@ -200,11 +178,8 @@ export default function ParticleDriftStage({ variant = "drift", set: custom, cla
     const stars = build(set.stars);
     const heroMeta = new Float32Array(N * 2);
     for (let i = 0; i < N; i++) {
-      const mod = i % 10;
-      let type = 0.0;
-      if (mod >= 4 && mod < 9) type = 1.0;
-      else if (mod === 9) type = 2.0;
-      heroMeta[i * 2] = type;
+      const isLetter = i % 2 === 0;
+      heroMeta[i * 2] = isLetter ? 0.0 : 1.0;
       heroMeta[i * 2 + 1] = Math.random();
     }
 
