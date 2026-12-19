@@ -86,18 +86,19 @@ vec3 role(int k, out vec3 col){
       col *= 1.35;
       return p;
     } else if (particleType < 1.5) {
-      // --- BACKGROUND GOLD HALO CLOUDS: Surrounding D, C, G ---
-      float cloudTime = t * 0.35;
-      float floatY = sin(t * 0.4 + aSeed.x * 6.28) * 0.04;
-      p.y += floatY;
+      // --- BACKGROUND INFINITY FORM: Graceful flowing particle field behind D, C, G ---
+      float infinityTime = t * 0.35;
+      float wave = sin(infinityTime * 0.8 + p.x * 0.7 + p.y * 1.1) * 0.05 * assemble;
+      p.y += wave + sin(t * 0.4 + aSeed.x * 6.28) * 0.03 * assemble;
+      p.z += cos(infinityTime * 0.6 + p.x * 0.6) * 0.04 * assemble;
 
-      p = rotY(sin(cloudTime * 0.25) * 0.12 + uTilt.x * 0.30) * rotX(cos(cloudTime * 0.18) * 0.08 + uTilt.y * 0.20) * p;
+      p = rotY(sin(infinityTime * 0.15) * 0.08 + uTilt.x * 0.25) * rotX(cos(infinityTime * 0.12) * 0.04 + uTilt.y * 0.18) * p;
 
-      float cloudLight = smoothstep(-2.0, 2.0, p.y * 0.5 + p.z * 1.0);
+      float cloudLight = smoothstep(-2.5, 2.5, p.y * 0.5 + p.z * 1.0);
       col = mix(goldShadow, goldBase, cloudLight);
       col = mix(col, goldWarm, smoothstep(-0.8, 0.5, p.z));
-      col = mix(col, goldPeak, smoothstep(-0.2, 0.4, p.z) * 0.45);
-      col *= 1.05;
+      col = mix(col, goldPeak, smoothstep(-0.3, 0.3, p.z) * 0.35);
+      col *= 0.95;
       return p;
     } else {
       // --- AMBIENT PARTICLES: Drifting golden dust ---
@@ -108,7 +109,7 @@ vec3 role(int k, out vec3 col){
       p = rotY(sin(t * 0.2) * 0.08 + uTilt.x * 0.30) * rotX(cos(t * 0.15) * 0.04 + uTilt.y * 0.20) * p;
 
       col = mix(goldWarm, goldPeak, aSeed.y);
-      col *= 1.1;
+      col *= 0.9;
       return p;
     }
   }
