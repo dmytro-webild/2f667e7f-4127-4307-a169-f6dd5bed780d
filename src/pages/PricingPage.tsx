@@ -1,25 +1,24 @@
-import { useState, type FormEvent } from "react";
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import BlurReveal from "@/components/kit/BlurReveal";
 import ParticleDriftStage from "@/components/kit/ParticleDriftStage";
-import { useSiteForm } from "@/components/kit/submitForm";
 import UnifiedDepartmentSculpture from "@/components/sections/pricing/UnifiedDepartmentSculpture";
 import FaqPaperAccordion from "@/components/sections/faq/FaqPaperAccordion";
+import ConsultationForm from "@/components/sections/contact/ConsultationForm";
 
 export default function PricingPage() {
   const [selectedPackage, setSelectedPackage] = useState<string>("Dedicated Support: Foundation ($675+/month)");
-
-  const form = useSiteForm(() => {});
+  const navigate = useNavigate();
 
   const handleSelectPackage = (pkg: string) => {
     setSelectedPackage(pkg);
+    // Smooth scroll to the contact form on this page or navigate with query param
     const contactSec = document.getElementById("contact");
     if (contactSec) {
       contactSec.scrollIntoView({ behavior: "smooth" });
+    } else {
+      navigate(`/contact?plan=${encodeURIComponent(pkg)}`);
     }
-  };
-
-  const handleFormSubmit = (e: FormEvent<HTMLFormElement>) => {
-    form.onSubmit(e);
   };
 
   return (
@@ -48,8 +47,8 @@ export default function PricingPage() {
             <a href="#full-scale" className="btn-primary text-[length:var(--text-small)]">
               Full Scale Partnership
             </a>
-            <a href="#contact" className="btn-secondary text-[length:var(--text-small)]">
-              Consultation Form
+            <a href="/contact" className="btn-secondary text-[length:var(--text-small)]">
+              Consultation Page
             </a>
           </BlurReveal>
         </div>
@@ -626,135 +625,7 @@ export default function PricingPage() {
       {/* Consultation Form Section */}
       <section id="contact" data-drift="hero" className="relative py-[var(--section-space)]">
         <div className="mx-auto flex w-[var(--container)] flex-col items-center">
-          <div className="w-full max-w-[44rem] kit-card p-8 lg:p-12">
-            <div className="text-center mb-8">
-              <BlurReveal as="p" className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
-                PRIVATE CONSULTATION
-              </BlurReveal>
-              <BlurReveal as="h2" delay={0.05} className="mt-2 text-[length:var(--text-h2)] font-heading font-light">
-                Schedule Your Private Consultation
-              </BlurReveal>
-              <BlurReveal as="p" delay={0.15} className="mt-2 text-[length:var(--text-body)] text-muted-foreground">
-                Select your package or custom project below. We will discuss your goals and build a tailored execution roadmap.
-              </BlurReveal>
-            </div>
-
-            <BlurReveal as="form" delay={0.25} onSubmit={handleFormSubmit} className="space-y-4">
-              {form.honeypot}
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block font-mono text-[11px] text-muted-foreground uppercase mb-1">Full Name *</label>
-                  <input
-                    name="name"
-                    required
-                    placeholder="Your name"
-                    autoComplete="name"
-                    className="w-full h-11 border border-border bg-[color-mix(in_srgb,var(--background)_90%,transparent)] px-4 font-sans text-[length:var(--text-body)] text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none"
-                  />
-                </div>
-                <div>
-                  <label className="block font-mono text-[11px] text-muted-foreground uppercase mb-1">Email Address *</label>
-                  <input
-                    name="email"
-                    type="email"
-                    required
-                    placeholder=""
-                    autoComplete="email"
-                    className="w-full h-11 border border-border bg-[color-mix(in_srgb,var(--background)_90%,transparent)] px-4 font-sans text-[length:var(--text-body)] text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block font-mono text-[11px] text-muted-foreground uppercase mb-1">Company / Organization</label>
-                  <input
-                    name="company"
-                    placeholder="Company name"
-                    className="w-full h-11 border border-border bg-[color-mix(in_srgb,var(--background)_90%,transparent)] px-4 font-sans text-[length:var(--text-body)] text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none"
-                  />
-                </div>
-                <div>
-                  <label className="block font-mono text-[11px] text-muted-foreground uppercase mb-1">Phone Number</label>
-                  <input
-                    name="phone"
-                    type="tel"
-                    placeholder="Phone number"
-                    autoComplete="tel"
-                    className="w-full h-11 border border-border bg-[color-mix(in_srgb,var(--background)_90%,transparent)] px-4 font-sans text-[length:var(--text-body)] text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block font-mono text-[11px] text-accent font-medium uppercase mb-1">Selected Package / Interest *</label>
-                <select
-                  id="package-select"
-                  name="package"
-                  value={selectedPackage}
-                  onChange={(e) => setSelectedPackage(e.target.value)}
-                  className="w-full h-11 border border-accent/80 bg-[color-mix(in_srgb,var(--card)_95%,transparent)] px-4 font-sans text-[length:var(--text-body)] text-foreground focus:outline-none"
-                >
-                  <optgroup label="FULL SCALE Partnership">
-                    <option value="FULL SCALE — Flagship Partnership">FULL SCALE — Flagship Partnership (Custom Engagement)</option>
-                  </optgroup>
-                  <optgroup label="Dedicated Business Support">
-                    <option value="Dedicated Support: Foundation ($675+/month)">Foundation — Starting at $675+/month (15 hrs)</option>
-                    <option value="Dedicated Support: Momentum ($1,350+/month)">Momentum — Starting at $1,350+/month (30 hrs)</option>
-                    <option value="Dedicated Support: Scale ($2,700+/month)">Scale — Starting at $2,700+/month (60 hrs)</option>
-                    <option value="Dedicated Support: Strategic ($3,600+/month)">Strategic — Starting at $3,600+/month (80 hrs)</option>
-                    <option value="Dedicated Support: Enterprise ($5,000+/month)">Enterprise — Starting at $5,000+/month (Custom capacity)</option>
-                  </optgroup>
-                  <optgroup label="Social Media Management">
-                    <option value="Social Media: Starter ($750+/month)">Starter — Starting at $750+/month (Up to 8 posts)</option>
-                    <option value="Social Media: Growth ($1,250+/month)">Growth — Starting at $1,250+/month (Up to 16 posts)</option>
-                    <option value="Social Media: Elite ($1,850+/month)">Elite — Starting at $1,850+/month (Up to 24 posts)</option>
-                    <option value="Social Media Add-on: Travel & Day-Of Content ($450+)">Add-on: Travel & Day-Of Content ($450+)</option>
-                  </optgroup>
-                  <optgroup label="Systems & Automation">
-                    <option value="Systems & Automation: Foundation (Custom Pricing)">Systems Foundation — Custom Pricing</option>
-                    <option value="Systems & Automation: Advanced (Custom Pricing)">Systems Advanced — Custom Pricing</option>
-                    <option value="Systems & Automation: Enterprise (Custom Pricing)">Systems Enterprise — Custom Pricing</option>
-                  </optgroup>
-                  <optgroup label="Marketing & Advertising">
-                    <option value="Marketing & Advertising (Custom Engagement)">Marketing & Advertising — Custom Engagement</option>
-                  </optgroup>
-                  <optgroup label="Custom Projects">
-                    <option value="Custom Project: Business Process Audit">Custom Project: Business Process Audit</option>
-                    <option value="Custom Project: Launch Support">Custom Project: Launch Support</option>
-                    <option value="Custom Project: Team Buildout">Custom Project: Team Buildout</option>
-                    <option value="Custom Project: Rebrand & Repositioning">Custom Project: Rebrand & Repositioning</option>
-                    <option value="Custom Project: Event & Conference Management">Custom Project: Event & Conference Management</option>
-                    <option value="Custom Project: Special Initiatives">Custom Project: Special Initiatives</option>
-                    <option value="Custom Projects Consultation">Custom Projects General Consultation</option>
-                  </optgroup>
-                </select>
-              </div>
-
-              <div>
-                <label className="block font-mono text-[11px] text-muted-foreground uppercase mb-1">Project Details / Goals</label>
-                <textarea
-                  name="message"
-                  rows={4}
-                  placeholder="Tell us about your business goals, current bottlenecks, or timeline..."
-                  className="w-full border border-border bg-[color-mix(in_srgb,var(--background)_90%,transparent)] p-4 font-sans text-[length:var(--text-body)] text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none resize-none"
-                />
-              </div>
-
-              <button
-                type="submit"
-                disabled={form.sent || form.sending}
-                className="btn-primary w-full h-12 text-[length:var(--text-body)] mt-2"
-              >
-                {form.sending ? "Submitting Request..." : "Schedule Private Consultation"}
-              </button>
-
-              <p role="status" className="min-h-6 text-center text-[length:var(--text-small)] text-accent font-medium">
-                {form.sent ? "Thank you. Your consultation request has been received — we will write back within 24 hours." : form.failed ? "Submission failed, please try again." : ""}
-              </p>
-            </BlurReveal>
-          </div>
+          <ConsultationForm initialPlan={selectedPackage} showHighLevelEmbed={true} />
         </div>
       </section>
 

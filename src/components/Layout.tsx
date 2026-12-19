@@ -26,12 +26,12 @@ export default function Layout() {
               href: "/#about"
             },
             {
-              name: "Methodology",
-              href: "/#process"
-            },
-            {
               name: "Plans & Pricing",
               href: "/pricing"
+            },
+            {
+              name: "Let's Talk",
+              href: "/contact"
             },
             {
               name: "FAQ",
@@ -40,7 +40,7 @@ export default function Layout() {
           ]}
           primaryButton={{
             text: "Private Consultation",
-            href: "/#contact"
+            href: "/contact"
           }}
         />
       </header>
@@ -57,35 +57,35 @@ export default function Layout() {
               links: [
                 {
                   text: "Executive & Admin Support",
-                  href: "#services"
+                  href: "/#services"
                 },
                 {
                   text: "Operations & Systems",
-                  href: "#services"
+                  href: "/#services"
                 },
                 {
                   text: "Project & Team Management",
-                  href: "#services"
+                  href: "/#services"
                 },
                 {
                   text: "Marketing & Advertising",
-                  href: "#services"
+                  href: "/#services"
                 },
                 {
                   text: "Social Media & Content",
-                  href: "#services"
+                  href: "/#services"
                 },
                 {
                   text: "AI, Automation & Tech",
-                  href: "#services"
+                  href: "/#services"
                 },
                 {
                   text: "Business Consulting",
-                  href: "#services"
+                  href: "/#services"
                 },
                 {
                   text: "Specialized Support",
-                  href: "#services"
+                  href: "/#services"
                 }
               ]
             },
@@ -106,7 +106,7 @@ export default function Layout() {
                 },
                 {
                   text: "Execution Methodology",
-                  href: "/#process"
+                  href: "/contact#what-to-expect"
                 },
                 {
                   text: "Key Questions",
@@ -119,11 +119,11 @@ export default function Layout() {
               links: [
                 {
                   text: "Schedule Consultation",
-                  href: "/#contact"
+                  href: "/contact"
                 },
                 {
-                  text: "Client Intake Form",
-                  href: "/#contact"
+                  text: "Client Inquiry Form",
+                  href: "/contact"
                 }
               ]
             }

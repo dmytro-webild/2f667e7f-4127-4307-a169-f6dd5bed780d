@@ -4,7 +4,7 @@ import ServicesTiltCards from "@/components/sections/features/ServicesTiltCards"
 import AboutLitStatement from "@/components/sections/about/AboutLitStatement";
 import TestimonialPaperCarousel from "@/components/sections/testimonial/TestimonialPaperCarousel";
 import FaqPaperAccordion from "@/components/sections/faq/FaqPaperAccordion";
-import ContactInlineField from "@/components/sections/contact/ContactInlineField";
+import ConsultationForm from "@/components/sections/contact/ConsultationForm";
 import ParticleDriftStage from "@/components/kit/ParticleDriftStage";
 import LoaderParticleCount from "@/components/loaders/LoaderParticleCount";
 
@@ -32,7 +32,7 @@ export default function HomePage() {
           ]}
           primaryButton={{
             text: "Schedule a Private Consultation",
-            href: "#contact"
+            href: "/contact"
           }}
           introDelay={1.4}
         />
@@ -73,7 +73,7 @@ export default function HomePage() {
               ],
               imageSrc: "https://img.b2bpic.net/free-photo/businesswoman-working-laptop-sitting-office-suit-waiting-client-preparing-documentation_1258-194476.jpg",
               imageAlt: "Businesswoman working on laptop sitting in office in suit waiting for client preparing documentation",
-              href: "#contact",
+              href: "/contact?plan=Dedicated Support: Foundation ($675+/month)",
               linkText: "Request Consultation"
             },
             {
@@ -90,7 +90,7 @@ export default function HomePage() {
               ],
               imageSrc: "https://img.b2bpic.net/free-photo/businessperson-s-hand-holding-graph-workplace_23-2147838597.jpg",
               imageAlt: "Businesspersons hand holding graph at workplace",
-              href: "#contact",
+              href: "/contact?plan=Systems & Automation: Foundation (Custom Pricing)",
               linkText: "Request Consultation"
             },
             {
@@ -100,74 +100,67 @@ export default function HomePage() {
                 "Project oversight",
                 "Team coordination",
                 "Vendor management",
-                "Hiring",
-                "Onboarding",
-                "Events",
+                "Hiring & onboarding",
+                "Events & logistics",
                 "Accountability"
               ],
-              imageSrc: "https://img.b2bpic.net/free-photo/close-up-business-team-working_23-2149271714.jpg",
-              imageAlt: "Close up business team working",
-              href: "#contact",
+              imageSrc: "https://img.b2bpic.net/free-photo/multinational-business-colleagues-working-together_1163-5308.jpg",
+              imageAlt: "Multinational business colleagues working together",
+              href: "/contact?plan=Custom Project: Team Buildout",
               linkText: "Request Consultation"
             },
             {
               title: "Marketing & Advertising",
-              description: "Data-driven marketing strategy, multi-channel digital campaigns, customer acquisition funnels, and creative production.",
+              description: "Data-driven advertising campaigns, market research, Google Ads, Meta Ads, and automated lead funnels.",
               subServices: [
                 "Market research",
                 "Competitive intelligence",
                 "Marketing strategy",
-                "Google Ads",
-                "Meta Ads",
+                "Google Ads & Meta Ads",
                 "Customer acquisition",
-                "Lead generation",
-                "Funnels",
-                "Commercial production",
-                "Advertising creative",
-                "Analytics"
+                "Lead funnels",
+                "Ad creative & analytics"
               ],
-              imageSrc: "https://img.b2bpic.net/free-photo/empty-high-end-workspace-with-advanced-tech-tools-enhancing-productivity_482257-119752.jpg",
-              imageAlt: "Empty high end workspace with advanced tech tools enhancing productivity",
-              href: "#contact",
+              imageSrc: "https://img.b2bpic.net/free-photo/medium-shot-colleagues-working-office_23-2149362922.jpg",
+              imageAlt: "Medium shot colleagues working at office",
+              href: "/contact?plan=Marketing & Advertising (Custom Engagement)",
               linkText: "Request Consultation"
             },
             {
               title: "Social Media & Content",
-              description: "Strategic content development, high-end photography, graphic design, video reels, and community management.",
+              description: "Turnkey social strategy, photography, reels production, graphic design, and brand management.",
               subServices: [
                 "Content strategy",
-                "Photography",
-                "Graphic design",
-                "Reels",
-                "Publishing",
+                "Photography & design",
+                "Reels & video",
+                "Publishing & posting",
                 "Community management",
                 "Performance reporting"
               ],
-              imageSrc: "https://img.b2bpic.net/free-photo/young-people-creating-new-project_23-2147655920.jpg",
-              imageAlt: "Young people creating new project",
-              href: "#contact",
+              imageSrc: "https://img.b2bpic.net/free-photo/portrait-young-woman-with-smartphone-headphones-waving-hand-mobile-phone-camera-live_1258-253566.jpg",
+              imageAlt: "Portrait of young woman with smartphone and headphones waving hand at mobile phone camera live",
+              href: "/contact?plan=Social Media: Growth ($1,250+/month)",
               linkText: "Request Consultation"
             },
             {
               title: "AI, Automation & Technology",
-              description: "Cutting-edge web & app development, workflow automation, AI assistants, and enterprise platform integrations.",
+              description: "Cutting-edge digital infrastructure, websites, mobile apps, CRM automations, and AI voice/phone solutions.",
               subServices: [
                 "Website development",
                 "App development",
                 "CRM implementation",
                 "Workflow automation",
                 "AI assistants",
-                "AI phone solutions",
-                "Platform integrations"
+                "AI phone solutions"
               ],
-              imageSrc: "https://img.b2bpic.net/free-photo/man-safeguarding-servers-against-viruses-using-mockup-computer_482257-123482.jpg",
-              imageAlt: "Man safeguarding servers against viruses using mockup computer",
-              href: "#contact",
+              imageSrc: "https://img.b2bpic.net/free-photo/black-technician-home-office-looks-ui-computer-monitor_482257-126283.jpg",
+              imageAlt: "Black technician in home office looks at UI on computer monitor",
+              href: "/contact?plan=Systems & Automation: Advanced (Custom Pricing)",
               linkText: "Request Consultation"
             },
             {
               title: "Business Consulting & Growth",
-              description: "High-level strategic planning, operational assessments, market intelligence, and scalable growth strategies.",
+              description: "Strategic assessments, operational audits, positioning, and high-impact scaling strategies.",
               subServices: [
                 "Strategic planning",
                 "Operational assessments",
@@ -175,93 +168,53 @@ export default function HomePage() {
                 "Business development",
                 "Scaling strategies"
               ],
-              imageSrc: "https://img.b2bpic.net/free-photo/businessman-pointing-laptop_23-2147626441.jpg",
-              imageAlt: "Businessman pointing at laptop",
-              href: "#contact",
+              imageSrc: "https://img.b2bpic.net/free-photo/group-diverse-people-having-business-meeting_53876-25084.jpg",
+              imageAlt: "Group of diverse people having a business meeting",
+              href: "/contact?plan=Custom Project: Business Process Audit",
               linkText: "Request Consultation"
             },
             {
               title: "Specialized Support",
-              description: "Dedicated execution for real estate operations, transaction coordination, new business launches, and custom projects.",
+              description: "Tailored operational support for real estate transactions, SOP playbooks, client intake, and custom projects.",
               subServices: [
                 "Real estate operations",
                 "Transaction coordination",
-                "Documentation",
-                "Business launches",
-                "Custom projects"
+                "SOPs & documentation",
+                "Client intake & onboarding",
+                "Custom initiatives"
               ],
-              imageSrc: "https://img.b2bpic.net/free-photo/minimalistic-business-desk-arrangement_23-2149073018.jpg",
-              imageAlt: "Minimalistic business desk arrangement",
-              href: "#contact",
+              imageSrc: "https://img.b2bpic.net/free-photo/business-meeting-working-room-office-building_105762-1793.jpg",
+              imageAlt: "business meeting and working room on office building",
+              href: "/contact?plan=FULL SCALE — Flagship Partnership",
               linkText: "Request Consultation"
             }
           ]}
-          linkText="Request Consultation"
         />
       </div>
 
       <div id="about" data-webild-section="AboutLitStatement" data-webild-section-id="AboutLitStatement-1" data-section="about">
         <AboutLitStatement
-          tag="Brand Pillars & Philosophy"
+          tag="Strategy • Operations • Growth"
           title="We Don't Just Advise. We Execute."
           items={[
             {
-              title: "Strategy",
-              description: "Targeted market intelligence, competitive positioning, and growth strategies engineered for real-world enterprise leadership."
+              title: "Strategic Vision & Execution",
+              description: "The Dean Consulting Group solves the fundamental challenge facing growth-minded businesses: bridging the gap between strategic vision and day-to-day operational execution."
             },
             {
-              title: "Operations",
-              description: "Optimized business workflows, SOPs, team accountability models, and CRM systems built for scale and seamless execution."
-            },
-            {
-              title: "Growth",
-              description: "Full-funnel advertising, AI automation, custom tech development, and content strategy driving client acquisition."
-            },
-            {
-              title: "Execution First",
-              description: "Positioning DCG as a comprehensive business solutions organization. We step into your organization to execute alongside your leadership."
+              title: "Operational Engines",
+              description: "From executive administration and SOP playbooks to multi-channel marketing, CRM automation, and AI-driven tech, we build and run the operational engines that allow leadership to lead."
             }
           ]}
-          imageSrc="https://img.b2bpic.net/free-photo/happy-multiethnic-employees-applauding-meeting-while-congratulating-each-other_1262-12678.jpg"
-          imageAlt="Happy multiethnic employees applauding at meeting while congratulating each other"
-          imageCaption="strategy | operations | growth"
+          imageSrc="https://img.b2bpic.net/free-photo/3d-rendering-business-meeting-working-room-office-building_105762-1972.jpg"
+          imageAlt="3d rendering business meeting and working room on office building"
         />
       </div>
 
-      <div id="process" data-webild-section="TestimonialPaperCarousel" data-webild-section-id="TestimonialPaperCarousel-1" data-section="process">
+      <div id="testimonials" data-webild-section="TestimonialPaperCarousel" data-webild-section-id="TestimonialPaperCarousel-1" data-section="testimonials">
         <TestimonialPaperCarousel
-          tag="Methodology"
-          title="Our Engagement Model"
-          items={[
-            {
-              quote: "We begin with a deep-dive evaluation of your operational structure, marketing positioning, and growth objectives to design a tailored execution blueprint.",
-              name: "Phase 01",
-              role: "Strategic Assessment",
-              imageSrc: "https://img.b2bpic.net/free-photo/hands-statistics-working-closeup-paperwork-meeting_1418-458.jpg",
-              imageAlt: "hands statistics working closeup paperwork meeting"
-            },
-            {
-              quote: "DCG designs custom executive support, CRM systems, advertising funnels, and automated workflows aligned precisely with your target milestones.",
-              name: "Phase 02",
-              role: "Solution Architecture",
-              imageSrc: "https://img.b2bpic.net/free-photo/product-design-drawing-website-graphic_53876-120423.jpg",
-              imageAlt: "Product Design Drawing Website Graphic"
-            },
-            {
-              quote: "We step directly into your business ecosystem, deploying dedicated support, managing teams, running ad campaigns, and launching technology.",
-              name: "Phase 03",
-              role: "Turnkey Execution",
-              imageSrc: "https://img.b2bpic.net/free-photo/businesspeople-working-with-paper-graph-chart-analysis-business-marketing-plan_23-2147923296.jpg",
-              imageAlt: "Businesspeople working with paper graph chart analysis business marketing plan"
-            },
-            {
-              quote: "Ongoing performance tracking, analytics reporting, and workflow refinement ensure sustained operational scaling and measurable growth.",
-              name: "Phase 04",
-              role: "Continuous Optimization",
-              imageSrc: "https://img.b2bpic.net/free-photo/close-up-latest-financial-results-desk_1098-1983.jpg",
-              imageAlt: "Close-up of latest financial results on the desk"
-            }
-          ]}
+          tag="Client Partners"
+          title="Trusted by Growth Leaders"
         />
       </div>
 
@@ -293,17 +246,12 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="contact" data-webild-section="ContactInlineField" data-webild-section-id="ContactInlineField-1" data-section="contact">
-        <ContactInlineField
-          title="Let's Build What's Next Together."
-          namePlaceholder="Full Name"
-          emailPlaceholder="Work Email"
-          buttonText="Book Private Consultation"
-          successText="Thank you. Our consultation team will reach out within 24 hours."
-          errorText="Please provide a valid work email address."
-          sendingText="Submitting Request..."
-          sendErrorText="Submission failed. Please try again."
-        />
+      <div id="contact" data-webild-section="ConsultationForm" data-webild-section-id="ConsultationForm-1" data-section="contact">
+        <section className="relative py-[var(--section-space)]">
+          <div className="mx-auto flex w-[var(--container)] flex-col items-center">
+            <ConsultationForm showHighLevelEmbed={true} />
+          </div>
+        </section>
       </div>
     </>
   );
