@@ -29,12 +29,6 @@ const scaled = (positions: Float32Array, s: number) => positions.map((v) => v * 
 
 const gauss = () => (rnd() + rnd() + rnd() - 1.5) / 1.5;
 
-const torus: DriftBuild = (n) =>
-  fill(n, () => {
-    const u = rnd() * TAU, v = rnd() * TAU, R = 1.6, r = 0.78;
-    return [(R + r * Math.cos(v)) * Math.cos(u), (R + r * Math.cos(v)) * Math.sin(u), r * Math.sin(v)];
-  });
-
 const galaxy: DriftBuild = (n) =>
   fill(n, (i) => {
     const arm = i % 2, rr = Math.pow(rnd(), 0.9) * 4.2;
@@ -206,8 +200,105 @@ const lattice3: DriftBuild = (n) =>
     2.2,
   );
 
+export const dcgMonogram: DriftBuild = (n) => {
+  return fill(n, () => {
+    const pick = rnd();
+
+    if (pick < 0.32) {
+      // LETTER D: centered at cx = -1.70, cy = 0.0
+      const sub = rnd();
+      if (sub < 0.32) {
+        // Vertical left stem of D
+        const x = -2.10 + rnd() * 0.40;
+        const y = (rnd() - 0.5) * 2.40;
+        const z = (rnd() - 0.5) * 0.45;
+        return [x, y, z];
+      } else if (sub < 0.48) {
+        // Top and bottom horizontal bars of D
+        const capTop = rnd() < 0.5;
+        const y = capTop ? 1.20 - rnd() * 0.35 : -1.20 + rnd() * 0.35;
+        const x = -2.10 + rnd() * 0.70;
+        const z = (rnd() - 0.5) * 0.45;
+        return [x, y, z];
+      } else {
+        // Curved D loop arc
+        const th = (rnd() - 0.5) * Math.PI;
+        const r = 0.72 + Math.cbrt(rnd()) * 0.42;
+        const cx = -1.70;
+        const cy = 0.0;
+        const x = cx + Math.cos(th) * r;
+        const y = cy + Math.sin(th) * (1.20 / 1.14) * r;
+        const weave = Math.cos(th) * -0.15;
+        const z = (rnd() - 0.5) * 0.45 + weave;
+        return [x, y, z];
+      }
+    } else if (pick < 0.64) {
+      // LETTER C: centered at cx = -0.35, cy = 0.0
+      const sub = rnd();
+      if (sub < 0.82) {
+        const startAng = 0.72;
+        const endAng = 5.56;
+        const th = startAng + rnd() * (endAng - startAng);
+        const r = 0.74 + Math.cbrt(rnd()) * 0.40;
+        const cx = -0.35;
+        const cy = 0.0;
+        const x = cx + Math.cos(th) * r;
+        const y = cy + Math.sin(th) * r;
+        const weave = Math.cos(th) * -0.28;
+        const z = (rnd() - 0.5) * 0.45 + weave;
+        return [x, y, z];
+      } else {
+        // C serif terminals
+        const topTerm = rnd() < 0.5;
+        const cx = 0.35;
+        const cy = topTerm ? 0.88 : -0.88;
+        const x = cx + (rnd() - 0.5) * 0.35;
+        const y = cy + (rnd() - 0.5) * 0.30;
+        const z = (rnd() - 0.5) * 0.45 + (topTerm ? -0.12 : 0.12);
+        return [x, y, z];
+      }
+    } else if (pick < 0.96) {
+      // LETTER G: centered at cx = +0.95, cy = 0.0
+      const sub = rnd();
+      if (sub < 0.65) {
+        const startAng = 0.75;
+        const endAng = 6.20;
+        const th = startAng + rnd() * (endAng - startAng);
+        const r = 0.74 + Math.cbrt(rnd()) * 0.40;
+        const cx = 0.95;
+        const cy = 0.0;
+        const x = cx + Math.cos(th) * r;
+        const y = cy + Math.sin(th) * r;
+        const weave = Math.sin(th) * 0.24;
+        const z = (rnd() - 0.5) * 0.45 + weave;
+        return [x, y, z];
+      } else if (sub < 0.85) {
+        // G horizontal spur
+        const x = 0.25 + rnd() * 0.75;
+        const y = -0.15 + (rnd() - 0.5) * 0.28;
+        const z = (rnd() - 0.5) * 0.45 + 0.18;
+        return [x, y, z];
+      } else {
+        // G vertical drop stem
+        const x = 0.75 + (rnd() - 0.5) * 0.25;
+        const y = -0.75 + rnd() * 0.65;
+        const z = (rnd() - 0.5) * 0.45 + 0.18;
+        return [x, y, z];
+      }
+    } else {
+      // Ambient surrounding particles / halo dust
+      const t = rnd() * TAU;
+      const r = 0.2 + rnd() * 2.3;
+      const x = Math.cos(t) * r * 1.05;
+      const y = Math.sin(t) * r * 0.65;
+      const z = (rnd() - 0.5) * 0.75;
+      return [x, y, z];
+    }
+  });
+};
+
 export const DRIFT_SETS: Record<string, DriftSet> = {
-  drift: { id: "drift", label: "Drift: torus, galaxy, stars, knot", heroRing: 1.6, hero: torus, galaxy, stars, model: knot, close: stars },
+  drift: { id: "drift", label: "DCG Monogram: 3D interlocking monogram", heroRing: 0, hero: dcgMonogram, galaxy, stars, model: knot, close: stars },
   orbit: { id: "orbit", label: "Orbit: sphere, rings, nebula, planet", heroRing: 0, hero: ball, galaxy: rings, stars: nebula, model: planet, close: nebula },
   wave: { id: "wave", label: "Wave: field, helix, grid, ribbon", heroRing: 0, hero: waveField, galaxy: helix, stars: grid, model: ribbon, close: grid },
   prism: { id: "prism", label: "Prism: icosahedron, lattice, crystal, cluster", heroRing: 0, hero: ico, galaxy: lattice, stars: shards, model: crystals, close: shards },
