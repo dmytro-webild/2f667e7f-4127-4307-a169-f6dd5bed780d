@@ -8,7 +8,15 @@ const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-type Service = { title: string; description?: string; imageSrc?: string; imageAlt?: string; href?: string; linkText?: string };
+type Service = {
+  title: string;
+  description?: string;
+  subServices?: string[];
+  imageSrc?: string;
+  imageAlt?: string;
+  href?: string;
+  linkText?: string;
+};
 
 type ServicesTiltCardsProps = {
   tag?: string;
@@ -51,10 +59,10 @@ const ServicesTiltCards = ({
             </BlurReveal>
           )}
         </div>
-        <div className="grid grid-cols-1 gap-1.5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-4">
           {items.map((item, index) => (
             <DepthTiltCard key={index} maxTilt={6} className="h-full">
-              <BlurReveal as="article" delay={(index % 3) * 0.1} className="kit-card flex h-full flex-col gap-6 p-[1.375rem] lg:p-8">
+              <BlurReveal as="article" delay={(index % 4) * 0.1} className="kit-card flex h-full flex-col gap-5 p-[1.375rem] lg:p-6">
                   <p aria-hidden="true" className="whitespace-nowrap font-mono text-[length:var(--text-label)]">{`[ ${pad(index + 1)} ]`}</p>
                   {withImages && (
                     <div className="relative isolate aspect-[4/3] w-full overflow-hidden bg-[radial-gradient(120%_90%_at_70%_20%,color-mix(in_srgb,var(--accent)_70%,white),color-mix(in_srgb,var(--accent)_45%,var(--deep))_45%,var(--deep))]">
@@ -69,14 +77,23 @@ const ServicesTiltCards = ({
                       )}
                     </div>
                   )}
-                  <div className="mt-auto flex flex-col gap-3">
+                  <div className="flex flex-col gap-3">
                     <h3 className="text-balance text-[length:var(--text-h3)] font-light [overflow-wrap:anywhere]">{item.title}</h3>
                     {item.description && (
                       <p className="text-balance text-[length:var(--text-body)] leading-[1.45] text-muted-foreground">{item.description}</p>
                     )}
                   </div>
+                  {item.subServices && item.subServices.length > 0 && (
+                    <div className="mt-auto flex flex-wrap gap-1.5 pt-2">
+                      {item.subServices.map((sub, i) => (
+                        <span key={i} className="border border-border/80 bg-[color-mix(in_srgb,var(--foreground)_5%,transparent)] px-2 py-0.5 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+                          {sub}
+                        </span>
+                      ))}
+                    </div>
+                  )}
                   {item.href && (
-                    <a href={item.href} className="btn-link self-start border-t border-border pt-4 text-[length:var(--text-small)]">
+                    <a href={item.href} className="btn-link mt-auto self-start border-t border-border pt-4 text-[length:var(--text-small)]">
                       {item.linkText ?? linkText}
                     </a>
                   )}

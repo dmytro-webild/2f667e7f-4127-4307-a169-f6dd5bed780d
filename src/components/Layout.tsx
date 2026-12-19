@@ -14,7 +14,7 @@ export default function Layout() {
               href: "#home"
             },
             {
-              name: "Solutions",
+              name: "Ecosystem",
               href: "#model"
             },
             {
@@ -22,12 +22,20 @@ export default function Layout() {
               href: "#services"
             },
             {
-              name: "About",
+              name: "Philosophy",
               href: "#about"
+            },
+            {
+              name: "Methodology",
+              href: "#process"
+            },
+            {
+              name: "FAQ",
+              href: "#faq"
             }
           ]}
           primaryButton={{
-            text: "Consultation",
+            text: "Private Consultation",
             href: "#contact"
           }}
         />
@@ -38,39 +46,59 @@ export default function Layout() {
       <footer data-webild-section="Footer" data-section="footer">
         <FooterDrift
           brand="The Dean Consulting Group"
-          note="Strategic intelligence, premium marketing, and operational performance for forward-thinking enterprises."
+          note="Strategy | Operations | Growth. We Don't Just Advise. We Execute."
           columns={[
             {
               title: "Capabilities",
               links: [
                 {
-                  text: "Strategic Consulting",
+                  text: "Executive & Admin Support",
                   href: "#services"
                 },
                 {
-                  text: "Business Solutions",
-                  href: "#model"
-                },
-                {
-                  text: "Data Analytics",
+                  text: "Operations & Systems",
                   href: "#services"
                 },
                 {
-                  text: "Operations Strategy",
-                  href: "#model"
+                  text: "Project & Team Management",
+                  href: "#services"
+                },
+                {
+                  text: "Marketing & Advertising",
+                  href: "#services"
+                },
+                {
+                  text: "Social Media & Content",
+                  href: "#services"
+                },
+                {
+                  text: "AI, Automation & Tech",
+                  href: "#services"
+                },
+                {
+                  text: "Business Consulting",
+                  href: "#services"
+                },
+                {
+                  text: "Specialized Support",
+                  href: "#services"
                 }
               ]
             },
             {
-              title: "Company",
+              title: "Organization",
               links: [
                 {
                   text: "About DCG",
                   href: "#about"
                 },
                 {
-                  text: "Client Success",
-                  href: "#testimonial"
+                  text: "Brand Pillars",
+                  href: "#about"
+                },
+                {
+                  text: "Execution Methodology",
+                  href: "#process"
                 },
                 {
                   text: "Key Questions",
@@ -79,19 +107,15 @@ export default function Layout() {
               ]
             },
             {
-              title: "Connect",
+              title: "Consultation",
               links: [
                 {
-                  text: "Private Consultation",
+                  text: "Schedule Consultation",
                   href: "#contact"
                 },
                 {
-                  text: "LinkedIn",
-                  href: "#"
-                },
-                {
-                  text: "Privacy Policy",
-                  href: "#"
+                  text: "Client Intake Form",
+                  href: "#contact"
                 }
               ]
             }
