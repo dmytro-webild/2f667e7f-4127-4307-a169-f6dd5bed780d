@@ -38,10 +38,10 @@
   --input: #143656;
   --ring: var(--primary-cta);
 
-  --particle-a: #f5e4b8;
-  --particle-b: #c5a46d;
-  --particle-c: #dfc28d;
-  --particle-d: #8e7343;
+  --particle-a: #fcf0d8;
+  --particle-b: #f5e4b8;
+  --particle-c: #e6c587;
+  --particle-d: #c5a46d;
   --aurora-1: radial-gradient(circle, rgba(16, 59, 96, 0.75) 0%, rgba(10, 34, 56, 0) 70%);
   --aurora-2: radial-gradient(circle, rgba(197, 164, 109, 0.28) 0%, rgba(84, 63, 31, 0.45) 45%, transparent 75%);
   --aurora-3: radial-gradient(circle, rgba(14, 50, 80, 0.6) 0%, transparent 70%);

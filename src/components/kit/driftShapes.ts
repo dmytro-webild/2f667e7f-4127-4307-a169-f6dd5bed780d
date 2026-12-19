@@ -29,12 +29,6 @@ const scaled = (positions: Float32Array, s: number) => positions.map((v) => v * 
 
 const gauss = () => (rnd() + rnd() + rnd() - 1.5) / 1.5;
 
-const torus: DriftBuild = (n) =>
-  fill(n, () => {
-    const u = rnd() * TAU, v = rnd() * TAU, R = 1.6, r = 0.78;
-    return [(R + r * Math.cos(v)) * Math.cos(u), (R + r * Math.cos(v)) * Math.sin(u), r * Math.sin(v)];
-  });
-
 const galaxy: DriftBuild = (n) =>
   fill(n, (i) => {
     const arm = i % 2, rr = Math.pow(rnd(), 0.9) * 4.2;
@@ -206,8 +200,93 @@ const lattice3: DriftBuild = (n) =>
     2.2,
   );
 
+const dcgHero: DriftBuild = (n) => {
+  const letterRatio = 0.4;
+  const numLetter = Math.floor(n * letterRatio);
+
+  return fill(n, (i) => {
+    if (i < numLetter) {
+      const letterIdx = i % 3;
+      const t = rnd();
+      const strokeJitter = () => (rnd() - 0.5) * 0.06;
+      const zJitter = () => (rnd() - 0.5) * 0.1;
+
+      if (letterIdx === 0) {
+        // D
+        const cx = -1.65;
+        const part = rnd();
+        if (part < 0.35) {
+          const y = -0.7 + t * 1.4;
+          return [cx - 0.52 + strokeJitter(), y, zJitter()];
+        } else if (part < 0.5) {
+          const x = cx - 0.52 + t * 0.47;
+          return [x, 0.7 + strokeJitter(), zJitter()];
+        } else if (part < 0.65) {
+          const x = cx - 0.52 + t * 0.47;
+          return [x, -0.7 + strokeJitter(), zJitter()];
+        } else {
+          const angle = -Math.PI / 2 + t * Math.PI;
+          const rx = 0.52, ry = 0.7;
+          return [cx - 0.05 + Math.cos(angle) * rx + strokeJitter(), Math.sin(angle) * ry + strokeJitter(), zJitter()];
+        }
+      } else if (letterIdx === 1) {
+        // C
+        const cx = 0.0;
+        const rx = 0.55, ry = 0.7;
+        const startA = 0.65;
+        const endA = Math.PI * 2 - 0.65;
+        const angle = startA + t * (endA - startA);
+        return [cx + Math.cos(angle) * rx + strokeJitter(), Math.sin(angle) * ry + strokeJitter(), zJitter()];
+      } else {
+        // G
+        const cx = 1.65;
+        const rx = 0.55, ry = 0.7;
+        const part = rnd();
+        if (part < 0.7) {
+          const startA = 0.65;
+          const endA = Math.PI * 2 - 0.35;
+          const angle = startA + t * (endA - startA);
+          return [cx + Math.cos(angle) * rx + strokeJitter(), Math.sin(angle) * ry + strokeJitter(), zJitter()];
+        } else if (part < 0.85) {
+          const x = cx + 0.12 + t * 0.43;
+          return [x, -0.05 + strokeJitter(), zJitter()];
+        } else {
+          const y = -0.05 - t * 0.5;
+          return [cx + 0.55 + strokeJitter(), y, zJitter()];
+        }
+      }
+    } else {
+      const mode = rnd();
+      if (mode < 0.55) {
+        const t = rnd() * TAU;
+        const scale = 2.4;
+        const denom = 1 + Math.sin(t) ** 2;
+        const ix = (scale * Math.cos(t)) / denom;
+        const iy = (scale * Math.sin(t) * Math.cos(t)) / denom;
+        const spreadR = gauss() * 0.55;
+        const spreadA = rnd() * TAU;
+        return [
+          ix + Math.cos(spreadA) * spreadR,
+          iy * 1.2 + Math.sin(spreadA) * spreadR * 0.8,
+          gauss() * 0.4,
+        ];
+      } else {
+        const centers = [-1.65, 0.0, 1.65];
+        const center = centers[Math.floor(rnd() * centers.length)];
+        const r = Math.pow(rnd(), 0.7) * 1.45;
+        const a = rnd() * TAU;
+        return [
+          center + Math.cos(a) * r,
+          Math.sin(a) * r * 0.85,
+          gauss() * 0.35,
+        ];
+      }
+    }
+  });
+};
+
 export const DRIFT_SETS: Record<string, DriftSet> = {
-  drift: { id: "drift", label: "Drift: torus, galaxy, stars, knot", heroRing: 1.6, hero: torus, galaxy, stars, model: knot, close: stars },
+  drift: { id: "drift", label: "Drift: DCG emblem, galaxy, stars, knot", heroRing: 0, hero: dcgHero, galaxy, stars, model: knot, close: stars },
   orbit: { id: "orbit", label: "Orbit: sphere, rings, nebula, planet", heroRing: 0, hero: ball, galaxy: rings, stars: nebula, model: planet, close: nebula },
   wave: { id: "wave", label: "Wave: field, helix, grid, ribbon", heroRing: 0, hero: waveField, galaxy: helix, stars: grid, model: ribbon, close: grid },
   prism: { id: "prism", label: "Prism: icosahedron, lattice, crystal, cluster", heroRing: 0, hero: ico, galaxy: lattice, stars: shards, model: crystals, close: shards },
