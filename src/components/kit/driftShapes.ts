@@ -200,99 +200,120 @@ const lattice3: DriftBuild = (n) =>
     2.2,
   );
 
+const gNoise = () => (rnd() + rnd() + rnd() - 1.5) * 0.045;
+
 export const dcgMonogram: DriftBuild = (n) => {
   return fill(n, () => {
     const pick = rnd();
 
-    if (pick < 0.32) {
-      // LETTER D: centered at cx = -1.60, cy = 0.0
+    if (pick < 0.33) {
+      // ==========================================
+      // LETTER D: centered at cx = -1.60
+      // ==========================================
+      const cx = -1.60;
       const sub = rnd();
-      if (sub < 0.32) {
-        // Vertical left stem of D
-        const x = -1.95 + rnd() * 0.35;
-        const y = (rnd() - 0.5) * 2.40;
-        const z = (rnd() - 0.5) * 0.45;
+
+      if (sub < 0.35) {
+        // Left Vertical Stem of D
+        const x = cx - 0.50 + gNoise();
+        const y = (rnd() - 0.5) * 2.30;
+        const z = gNoise();
         return [x, y, z];
-      } else if (sub < 0.48) {
-        // Top and bottom horizontal bars of D
-        const capTop = rnd() < 0.5;
-        const y = capTop ? 1.20 - rnd() * 0.35 : -1.20 + rnd() * 0.35;
-        const x = -1.95 + rnd() * 0.70;
-        const z = (rnd() - 0.5) * 0.45;
+      } else if (sub < 0.50) {
+        // Top and Bottom Horizontal Bars of D
+        const isTop = rnd() < 0.5;
+        const y = (isTop ? 1.09 : -1.09) + gNoise() * 0.5;
+        const x = cx - 0.50 + rnd() * 0.65;
+        const z = gNoise();
         return [x, y, z];
       } else {
-        // Curved D loop arc
-        const th = (rnd() - 0.5) * Math.PI;
-        const r = 0.72 + Math.cbrt(rnd()) * 0.42;
-        const cx = -1.60;
-        const cy = 0.0;
-        const x = cx + Math.cos(th) * r;
-        const y = cy + Math.sin(th) * (1.20 / 1.14) * r;
-        const weave = Math.cos(th) * -0.15;
-        const z = (rnd() - 0.5) * 0.45 + weave;
+        // Outer Curved Bowl of D (sweeps smoothly from top right to bottom right)
+        const th = (rnd() - 0.5) * Math.PI; // -PI/2 to +PI/2
+        const rX = 0.62;
+        const rY = 1.09;
+        const x = cx - 0.50 + 0.65 + Math.cos(th) * rX + gNoise();
+        const y = Math.sin(th) * rY + gNoise() * 0.5;
+        const z = gNoise() + Math.cos(th) * 0.06;
         return [x, y, z];
       }
-    } else if (pick < 0.64) {
-      // LETTER C: centered at cx = 0.0, cy = 0.0
-      const cx = 0.0;
+    } else if (pick < 0.65) {
+      // ==========================================
+      // LETTER C: centered at cx = 0.00
+      // VISIBLY OPEN right gap (angle 0.68 to 5.60 rad)
+      // NO particles in right gap (x > 0.35, |y| < 0.65)
+      // ==========================================
+      const cx = 0.00;
       const sub = rnd();
-      if (sub < 0.82) {
-        // Main C curve opening to the right
-        const startAng = 0.65;
-        const endAng = 5.63;
+
+      if (sub < 0.88) {
+        // Main C Curve (sweeping counter-clockwise from 0.68 rad (~39°) to 5.60 rad (~321°))
+        const startAng = 0.68;
+        const endAng = 5.60;
         const th = startAng + rnd() * (endAng - startAng);
-        const r = 0.72 + Math.cbrt(rnd()) * 0.40;
-        const cy = 0.0;
-        const x = cx + Math.cos(th) * r;
-        const y = cy + Math.sin(th) * r;
-        const weave = Math.cos(th) * -0.28;
-        const z = (rnd() - 0.5) * 0.45 + weave;
+        const rX = 0.88;
+        const rY = 1.10;
+        const x = cx + Math.cos(th) * rX + gNoise();
+        const y = Math.sin(th) * rY + gNoise() * 0.5;
+        const z = gNoise() + Math.sin(th) * 0.08;
         return [x, y, z];
       } else {
-        // C serif terminals at top-right and bottom-right
-        const topTerm = rnd() < 0.5;
-        const cy = topTerm ? 0.88 : -0.88;
-        const x = cx + 0.45 + (rnd() - 0.5) * 0.30;
-        const y = cy + (rnd() - 0.5) * 0.30;
-        const z = (rnd() - 0.5) * 0.45 + (topTerm ? -0.12 : 0.12);
+        // Crisp C Terminals / Serif Tips at top-right and bottom-right
+        const isTop = rnd() < 0.5;
+        const th = isTop ? 0.68 : 5.60;
+        const offset = (rnd() - 0.5) * 0.15;
+        const x = cx + Math.cos(th) * 0.88 - offset * 0.3 + gNoise();
+        const y = (isTop ? 1.10 * Math.sin(0.68) : 1.10 * Math.sin(5.60)) + (isTop ? -0.05 : 0.05) + gNoise();
+        const z = gNoise() + (isTop ? -0.04 : 0.04);
         return [x, y, z];
       }
-    } else if (pick < 0.96) {
-      // LETTER G: centered at cx = +1.60, cy = 0.0
+    } else if (pick < 0.98) {
+      // ==========================================
+      // LETTER G: centered at cx = +1.60
+      // UNMISTAKABLE G with clear cross-stroke & vertical drop stem
+      // ==========================================
       const cx = 1.60;
       const sub = rnd();
-      if (sub < 0.65) {
-        // Main G curve opening to the right
-        const startAng = 0.65;
-        const endAng = 5.85;
+
+      if (sub < 0.48) {
+        // Outer Arc of G (sweeping from top-right 0.68 rad to lower-right 5.15 rad)
+        const startAng = 0.68;
+        const endAng = 5.15;
         const th = startAng + rnd() * (endAng - startAng);
-        const r = 0.72 + Math.cbrt(rnd()) * 0.40;
-        const cy = 0.0;
-        const x = cx + Math.cos(th) * r;
-        const y = cy + Math.sin(th) * r;
-        const weave = Math.sin(th) * 0.24;
-        const z = (rnd() - 0.5) * 0.45 + weave;
+        const rX = 0.88;
+        const rY = 1.10;
+        const x = cx + Math.cos(th) * rX + gNoise();
+        const y = Math.sin(th) * rY + gNoise() * 0.5;
+        const z = gNoise() + Math.cos(th) * 0.08;
         return [x, y, z];
-      } else if (sub < 0.85) {
-        // G horizontal spur (pointing inwards into G)
-        const x = cx + 0.15 + rnd() * 0.60;
-        const y = -0.15 + (rnd() - 0.5) * 0.28;
-        const z = (rnd() - 0.5) * 0.45 + 0.18;
+      } else if (sub < 0.70) {
+        // Vertical Right Stem/Wall of G (from y = -0.92 up to y = 0.08 on right edge)
+        const x = cx + 0.88 + gNoise();
+        const y = -0.92 + rnd() * 1.00;
+        const z = gNoise();
+        return [x, y, z];
+      } else if (sub < 0.93) {
+        // DEFINING HORIZONTAL INNER CROSS-STROKE of G
+        // Extends horizontally from right wall inward to center at y = 0.0
+        const x = cx + 0.15 + rnd() * 0.73;
+        const y = 0.00 + gNoise() * 0.7;
+        const z = gNoise() + 0.04;
         return [x, y, z];
       } else {
-        // G vertical drop stem (on lower right of G)
-        const x = cx + 0.55 + (rnd() - 0.5) * 0.20;
-        const y = -0.80 + rnd() * 0.95;
-        const z = (rnd() - 0.5) * 0.45 + 0.18;
+        // Inner Downward Spur / Cap at interior tip of cross-stroke
+        const x = cx + 0.15 + gNoise();
+        const y = -0.22 + rnd() * 0.24;
+        const z = gNoise() + 0.04;
         return [x, y, z];
       }
     } else {
-      // Ambient surrounding particles / halo dust
-      const t = rnd() * TAU;
-      const r = 0.2 + rnd() * 2.3;
-      const x = Math.cos(t) * r * 1.05;
-      const y = Math.sin(t) * r * 0.65;
-      const z = (rnd() - 0.5) * 0.75;
+      // Faint, tight halo particles right along letter contours (2% total)
+      const letterSelect = rnd();
+      const lcx = letterSelect < 0.33 ? -1.60 : letterSelect < 0.66 ? 0.00 : 1.60;
+      const th = rnd() * TAU;
+      const rad = 0.90 + (rnd() - 0.5) * 0.15;
+      const x = lcx + Math.cos(th) * rad;
+      const y = Math.sin(th) * 1.08;
+      const z = (rnd() - 0.5) * 0.12;
       return [x, y, z];
     }
   });

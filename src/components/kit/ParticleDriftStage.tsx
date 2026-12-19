@@ -327,7 +327,8 @@ export default function ParticleDriftStage({ variant = "drift", set: custom, cla
   }, [variant, custom, ready]);
 
   return (
-    <div ref={wrapRef} aria-hidden="true" className={`pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-background ${className ?? ""}`}>
+    <div ref={wrapRef} aria-hidden="true" className={`pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[radial-gradient(ellipse_at_top,#092338_0%,#041624_50%,#020b12_100%)] ${className ?? ""}`}>
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_30%,rgba(197,164,109,0.14)_0%,rgba(197,164,109,0.03)_45%,transparent_75%)]" />
       <div className="drift-aurora absolute inset-0 overflow-hidden">
         <div />
         <div />

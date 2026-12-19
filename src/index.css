@@ -42,9 +42,9 @@
   --particle-b: #c5a46d;
   --particle-c: #dfc28d;
   --particle-d: #8e7343;
-  --aurora-1: #0e2942;
-  --aurora-2: #3a2e1b;
-  --aurora-3: #081a2c;
+  --aurora-1: radial-gradient(circle, rgba(16, 59, 96, 0.75) 0%, rgba(10, 34, 56, 0) 70%);
+  --aurora-2: radial-gradient(circle, rgba(197, 164, 109, 0.28) 0%, rgba(84, 63, 31, 0.45) 45%, transparent 75%);
+  --aurora-3: radial-gradient(circle, rgba(14, 50, 80, 0.6) 0%, transparent 70%);
 
   --font-heading: "Cormorant Garamond", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-body: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
