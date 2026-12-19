@@ -1,8 +1,6 @@
 import HeroDrift from "@/components/sections/hero/HeroDrift";
-import ScrollStorytellingSection from "@/components/sections/story/ScrollStorytellingSection";
-import CapabilitiesSection from "@/components/sections/capabilities/CapabilitiesSection";
-import ImpactStatsSection from "@/components/sections/stats/ImpactStatsSection";
-import PricingSection from "@/components/sections/pricing/PricingSection";
+import AboutParticleShape from "@/components/sections/about/AboutParticleShape";
+import ServicesTiltCards from "@/components/sections/features/ServicesTiltCards";
 import AboutLitStatement from "@/components/sections/about/AboutLitStatement";
 import TestimonialPaperCarousel from "@/components/sections/testimonial/TestimonialPaperCarousel";
 import FaqPaperAccordion from "@/components/sections/faq/FaqPaperAccordion";
@@ -13,7 +11,9 @@ import LoaderParticleCount from "@/components/loaders/LoaderParticleCount";
 export default function HomePage() {
   return (
     <>
-      <ParticleDriftStage variant="drift" />
+      <ParticleDriftStage
+        variant="wave"
+      />
 
       <LoaderParticleCount
         brand="The Dean Consulting Group"
@@ -24,76 +24,127 @@ export default function HomePage() {
       <div id="home" data-webild-section="HeroDrift" data-webild-section-id="HeroDrift-1" data-section="home">
         <HeroDrift
           title="Your Business. Elevated."
-          subtitle="Strategic intelligence. Exceptional execution. Sustainable growth."
           description="The Dean Consulting Group empowers businesses through strategic consulting, marketing intelligence, professional administrative support, operational optimization and innovative technology solutions."
-          tags={["STRATEGY", "OPERATIONS", "TECHNOLOGY", "GROWTH"]}
+          tags={[
+            "Strategic Intelligence",
+            "Operational Scale",
+            "Tech Solutions"
+          ]}
           primaryButton={{
             text: "Schedule a Private Consultation",
             href: "#contact"
-          }}
-          secondaryButton={{
-            text: "Discover Our Capabilities",
-            href: "#capabilities"
           }}
           introDelay={1.4}
         />
       </div>
 
-      <div id="story" data-webild-section="ScrollStorytellingSection" data-webild-section-id="ScrollStorytellingSection-1" data-section="story">
-        <ScrollStorytellingSection />
+      <div id="model" data-webild-section="AboutParticleShape" data-webild-section-id="AboutParticleShape-1" data-section="model">
+        <AboutParticleShape
+          title="Unified Business Ecosystem"
+          description="Connecting the dots between strategy and execution to deliver organizational clarity and high-impact growth."
+          note="Structured strategy for sustainable growth."
+          hint="Interact to explore"
+          touchHint="Drag to inspect"
+          primaryButton={{
+            text: "Explore Services",
+            href: "#services"
+          }}
+        />
       </div>
 
-      <div id="capabilities" data-webild-section="CapabilitiesSection" data-webild-section-id="CapabilitiesSection-1" data-section="capabilities">
-        <CapabilitiesSection />
-      </div>
-
-      <div id="impact" data-webild-section="ImpactStatsSection" data-webild-section-id="ImpactStatsSection-1" data-section="impact">
-        <ImpactStatsSection />
-      </div>
-
-      <div id="pricing" data-webild-section="PricingSection" data-webild-section-id="PricingSection-1" data-section="pricing">
-        <PricingSection />
+      <div id="services" data-webild-section="ServicesTiltCards" data-webild-section-id="ServicesTiltCards-1" data-section="services">
+        <ServicesTiltCards
+          tag="Intelligence"
+          title="Data-Driven Execution"
+          items={[
+            {
+              title: "Performance Tracking",
+              description: "Real-time metrics for actionable insight.",
+              imageSrc: "https://img.b2bpic.net/free-photo/abstract-technology-background-concept_1194-617406.jpg",
+              imageAlt: "abstract technology background concept",
+              href: "#model",
+              linkText: "Learn more"
+            },
+            {
+              title: "Strategic Security",
+              description: "Protecting your growth at every stage.",
+              imageSrc: "https://img.b2bpic.net/free-photo/close-up-adult-male-holding-tablet_23-2148673417.jpg",
+              imageAlt: "Close-up adult male holding tablet",
+              href: "#model",
+              linkText: "Learn more"
+            },
+            {
+              title: "Market Dominance",
+              description: "Capturing opportunities ahead of competition.",
+              imageSrc: "https://img.b2bpic.net/free-photo/silhouette-successful-male-standing-window-overlooking-island-manhattan_181624-2826.jpg",
+              imageAlt: "Silhouette of a successful male standing of a window overlooking the island of Manhattan",
+              href: "#model",
+              linkText: "Learn more"
+            }
+          ]}
+          linkText="Learn more"
+        />
       </div>
 
       <div id="about" data-webild-section="AboutLitStatement" data-webild-section-id="AboutLitStatement-1" data-section="about">
         <AboutLitStatement
-          tag="ABOUT THE DEAN CONSULTING GROUP"
-          title="Built to Help Businesses Run Better."
+          tag="Strategic Impact"
+          title="We orchestrate operational intelligence, modern market strategy, and custom technology solutions to accelerate sustainable enterprise growth."
           items={[
             {
-              title: "Strategy + Hands-On Execution",
-              description: "The Dean Consulting Group was built around a simple idea: growing businesses need more than advice—they need experienced people who can execute."
+              title: "150+ Enterprises",
+              description: "Transforming operations and driving scalable performance across forward-thinking corporate leaders worldwide."
             },
             {
-              title: "Operational Structure & Systems",
-              description: "We bring strategy, operational support, and hands-on implementation together to create structure, solve problems, and keep businesses moving forward."
+              title: "35% Efficiency Gain",
+              description: "Average operational improvement delivered through targeted workflow architecture, strategic alignment, and marketing intelligence."
             }
           ]}
           imageSrc="https://img.b2bpic.net/free-photo/silhouette-two-business-people-leaning-against-each-other_23-2147626359.jpg"
-          imageAlt="Silhouette of DCG executive leaders"
-          imageCaption="dcg strategy hub"
+          imageAlt="Silhouette of two business people leaning against each other"
+          imageCaption="dcg global strategy room"
         />
       </div>
 
-      <div id="testimonials" data-webild-section="TestimonialPaperCarousel" data-webild-section-id="TestimonialPaperCarousel-1" data-section="testimonial">
+      <div id="testimonial" data-webild-section="TestimonialPaperCarousel" data-webild-section-id="TestimonialPaperCarousel-1" data-section="testimonial">
         <TestimonialPaperCarousel
-          tag="CLIENT PARTNERSHIPS"
-          title="Executive Client Testimonials"
+          tag="Partnerships"
+          title="Client Success"
           items={[
             {
-              quote: "The Dean Consulting Group provided us with immediate operational structure. Their U.S.-based executive assistant integration gave our executive leadership team back valuable time every week.",
-              name: "Marcus Vance",
-              role: "Chief Executive Officer, Enterprise Tech"
+              quote: "The Dean Consulting Group completely streamlined our operational architecture, allowing us to scale across three continents within a single year.",
+              name: "Sarah J.",
+              role: "Director, TechStream",
+              imageSrc: "https://img.b2bpic.net/free-photo/manager-very-big-company_329181-10299.jpg",
+              imageAlt: "Manager of a very big company"
             },
             {
-              quote: "DCG transformed our disjointed customer workflows into a seamless, automated CRM and lead pipeline. Our conversion speeds increased substantially across channels.",
-              name: "Helena Ross",
-              role: "VP of Operations, Global Logistics"
+              quote: "DCG provided the strategic market intelligence we needed to secure our enterprise funding and launch our next-generation product roadmap.",
+              name: "David Wu",
+              role: "Founder, Innovate Lab",
+              imageSrc: "https://img.b2bpic.net/free-photo/confident-african-american-businessman-black-classic-jacket-thinking-about-business-while-holding-hand-chin-isolated-dark-background_613910-6615.jpg",
+              imageAlt: "Confident African-American businessman in a black classic jacket, thinking about business while holding hand on chin. Isolated on a dark background."
             },
             {
-              quote: "Strategy advice is easy to come by, but DCG actually rolls up their sleeves and executes. They built our SOPs, managed complex projects, and kept our entire team accountable.",
-              name: "David Chen",
-              role: "Managing Director, Advisory Ventures"
+              quote: "Their administrative and workflow optimization eliminated our internal bottlenecks, improving our overall team output by 35%.",
+              name: "Elena R.",
+              role: "VP Operations, Global Solutions",
+              imageSrc: "https://img.b2bpic.net/free-photo/vertical-picture-pensive-curly-female-manager_171337-16780.jpg",
+              imageAlt: "Vertical picture of Pensive curly female manager"
+            },
+            {
+              quote: "Working with DCG gave our executive leadership clarity, direction, and precision execution on our key strategic growth initiatives.",
+              name: "James M.",
+              role: "CEO, Growth Partners",
+              imageSrc: "https://img.b2bpic.net/free-photo/portrait-brutal-bearded-macho-male-dressed-suit-dark-grey-background_613910-1524.jpg",
+              imageAlt: "Portrait of brutal bearded macho male dressed in a suit over dark grey background."
+            },
+            {
+              quote: "DCG transformed our marketing intelligence framework, directly aligning our brand positioning with tier-one enterprise accounts.",
+              name: "Sophia L.",
+              role: "Head of Marketing, Visionary Brands",
+              imageSrc: "https://img.b2bpic.net/free-photo/portrait-smiling-blonde-businesswoman-formal-dressed-isolated-dark-textured-background_613910-5399.jpg",
+              imageAlt: "Portrait of a smiling blonde businesswoman formal dressed. Isolated on a dark textured background."
             }
           ]}
         />
@@ -101,34 +152,43 @@ export default function HomePage() {
 
       <div id="faq" data-webild-section="FaqPaperAccordion" data-webild-section-id="FaqPaperAccordion-1" data-section="faq">
         <FaqPaperAccordion
-          title="Strategic Advisory & Operations FAQ"
+          title="Frequently Asked Questions"
           items={[
             {
-              title: "What makes The Dean Consulting Group different from traditional consulting firms?",
-              description: "We don't stop at delivering strategic decks or advice. DCG provides hands-on operational implementation, dedicated U.S.-based executive assistance, systems engineering, and ongoing project management to ensure real growth."
+              title: "What is our approach?",
+              description: "We combine strategic rigor with agile execution."
             },
             {
-              title: "How do executive assistant support packages work?",
-              description: "We provide dedicated U.S.-based executive assistant support tailored to your workload. Your assistant handles inbox priority, calendar control, meeting agendas, travel, and day-to-day administrative priorities."
+              title: "How do we start?",
+              description: "Private consultation to assess your unique needs."
             },
             {
-              title: "What is the onboarding process for a new engagement?",
-              description: "Every partnership begins with a private executive consultation and an operational audit. We identify your core bottlenecks, design a customized strategy, and seamlessly integrate our team."
+              title: "Who do we serve?",
+              description: "Forward-thinking enterprises and ambitious startups."
             },
             {
-              title: "Can DCG assist with custom technology and CRM automation?",
-              description: "Yes. Our technology team builds custom workflow automations, CRM architectures (HubSpot, Salesforce, etc.), AI phone/lead response engines, and digital infrastructure to streamline operations."
+              title: "What services do you provide?",
+              description: "We provide strategic consulting, marketing intelligence, administrative support, operations, and technology solutions."
             },
             {
-              title: "Are your executive support professionals U.S.-based?",
-              description: "Yes, 100% of our executive assistants, project managers, and operational specialists are U.S.-based professionals with deep corporate experience."
+              title: "How are engagements structured?",
+              description: "We design tailored engagements spanning targeted advisory sprints to comprehensive enterprise operations transformations."
             }
           ]}
         />
       </div>
 
       <div id="contact" data-webild-section="ContactInlineField" data-webild-section-id="ContactInlineField-1" data-section="contact">
-        <ContactInlineField />
+        <ContactInlineField
+          title="Elevate Your Enterprise"
+          namePlaceholder="Full Name"
+          emailPlaceholder="Work Email"
+          buttonText="Book Consultation"
+          successText="Thank you. Our advisors will reach out within 24 hours."
+          errorText="Please provide a valid work email address."
+          sendingText="Sending..."
+          sendErrorText="Submission failed. Please try again."
+        />
       </div>
     </>
   );

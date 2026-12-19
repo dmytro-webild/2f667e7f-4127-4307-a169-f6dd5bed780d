@@ -14,7 +14,7 @@ type LoaderParticleCountProps = {
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
-export default function LoaderParticleCount({ brand = "The Dean Consulting Group", label = "Particles live", count, introDelay = 1.4, onComplete }: LoaderParticleCountProps) {
+export default function LoaderParticleCount({ brand = "Drift", label = "Particles live", count, introDelay = 1.4, onComplete }: LoaderParticleCountProps) {
   const reduce = useReducedMotion();
   const [done, setDone] = useState(false);
   const numRef = useRef<HTMLParagraphElement>(null);

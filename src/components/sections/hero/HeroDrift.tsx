@@ -1,10 +1,8 @@
-import { useRef } from "react";
 import BlurReveal from "@/components/kit/BlurReveal";
 import StarButton from "@/components/kit/StarButton";
 
 type HeroDriftProps = {
   title?: string;
-  subtitle?: string;
   description?: string;
   tags?: string[];
   primaryButton?: { text: string; href: string };
@@ -14,105 +12,41 @@ type HeroDriftProps = {
 };
 
 export default function HeroDrift({
-  title = "Your Business. Elevated.",
-  subtitle = "Strategic intelligence. Exceptional execution. Sustainable growth.",
-  description = "The Dean Consulting Group empowers businesses through strategic consulting, marketing intelligence, professional administrative support, operational optimization and innovative technology solutions.",
-  tags = ["STRATEGY", "OPERATIONS", "TECHNOLOGY", "GROWTH"],
-  primaryButton = { text: "Schedule a Private Consultation", href: "#contact" },
-  secondaryButton = { text: "Discover Our Capabilities", href: "#capabilities" },
+  title = "Motion that answers back",
+  description = "It follows your pointer, your scroll and your pause, and it moves in reply.",
+  tags = ["Particle engine", "Scroll morphs", "Pointer field"],
+  primaryButton = { text: "Start a project", href: "#contact" },
+  secondaryButton,
   introDelay = 0,
   className,
 }: HeroDriftProps) {
-  const heroRef = useRef<HTMLDivElement>(null);
-
   return (
-    <section
-      ref={heroRef}
-      aria-label="Introduction"
-      data-drift="hero"
-      className={`relative h-svh min-h-[42rem] overflow-x-clip ${className ?? ""}`}
-    >
-      {/* Subtle Oversized Compass Markings & Architectural Geometry */}
-      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden opacity-30 select-none">
-        <svg className="size-full" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <defs>
-            <radialGradient id="compass-glow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#C5A46D" stopOpacity="0.12" />
-              <stop offset="60%" stopColor="#041C2C" stopOpacity="0.04" />
-              <stop offset="100%" stopColor="#05080D" stopOpacity="0" />
-            </radialGradient>
-          </defs>
-
-          {/* Central Atmospheric Glow */}
-          <circle cx="500" cy="500" r="450" fill="url(#compass-glow)" />
-
-          {/* Concentric Architectural Rings */}
-          <circle cx="500" cy="500" r="380" stroke="#C5A46D" strokeWidth="0.75" strokeDasharray="3 9" fill="none" opacity="0.4" />
-          <circle cx="500" cy="500" r="280" stroke="#C5A46D" strokeWidth="0.5" fill="none" opacity="0.3" />
-          <circle cx="500" cy="500" r="180" stroke="#192C42" strokeWidth="1" strokeDasharray="1 6" fill="none" opacity="0.5" />
-
-          {/* Cardinal Axis Lines */}
-          <line x1="500" y1="50" x2="500" y2="950" stroke="#C5A46D" strokeWidth="0.5" opacity="0.25" />
-          <line x1="50" y1="500" x2="950" y2="500" stroke="#C5A46D" strokeWidth="0.5" opacity="0.25" />
-
-          {/* Diagonal Navigational Rays */}
-          <line x1="182" y1="182" x2="818" y2="818" stroke="#192C42" strokeWidth="0.5" strokeDasharray="2 6" opacity="0.3" />
-          <line x1="818" y1="182" x2="182" y2="818" stroke="#192C42" strokeWidth="0.5" strokeDasharray="2 6" opacity="0.3" />
-
-          {/* Oversized Cardinal Degree Labels */}
-          <text x="500" y="95" textAnchor="middle" fill="#C5A46D" fontSize="11" fontFamily="monospace" letterSpacing="0.2em" opacity="0.55">000° N</text>
-          <text x="910" y="504" textAnchor="middle" fill="#C5A46D" fontSize="11" fontFamily="monospace" letterSpacing="0.2em" opacity="0.55">090° E</text>
-          <text x="500" y="920" textAnchor="middle" fill="#C5A46D" fontSize="11" fontFamily="monospace" letterSpacing="0.2em" opacity="0.55">180° S</text>
-          <text x="90" y="504" textAnchor="middle" fill="#C5A46D" fontSize="11" fontFamily="monospace" letterSpacing="0.2em" opacity="0.55">270° W</text>
-
-          {/* Executive Coordinate Linework */}
-          <text x="500" y="475" textAnchor="middle" fill="#F5F3EF" fontSize="9" fontFamily="monospace" letterSpacing="0.3em" opacity="0.3">38° 53' N · 77° 02' W</text>
-        </svg>
-      </div>
-
-      {/* Hero Content */}
-      <div className="relative z-10 mx-auto flex h-full w-[var(--container)] flex-col pb-7 pt-24 lg:pb-[1.625rem] lg:pt-[15svh]">
-        <div className="flex flex-col gap-3">
-          <BlurReveal delay={introDelay}>
-            <span className="inline-block rounded-full border border-[#C5A46D]/40 bg-[#071322]/80 px-3.5 py-1 text-[length:var(--text-label)] font-mono uppercase tracking-[0.2em] text-[#C5A46D] backdrop-blur-md">
-              {subtitle}
-            </span>
-          </BlurReveal>
-
-          <BlurReveal
-            as="h1"
-            words={title}
-            delay={introDelay + 0.1}
-            className="max-w-[13ch] text-balance text-[length:var(--text-display)] font-light tracking-tight text-foreground"
-          />
-        </div>
-
+    <section aria-label="Introduction" data-drift="hero" className={`relative h-svh min-h-[40rem] overflow-x-clip ${className ?? ""}`}>
+      <div className="mx-auto flex h-full w-[var(--container)] flex-col pb-7 pt-24 lg:pb-[1.625rem] lg:pt-[15svh]">
+        <BlurReveal as="h1" words={title} delay={introDelay} className="max-w-[11ch] text-balance text-[length:var(--text-display)]" />
         <div className="flex-1" />
-
-        <div className="relative z-10">
+        <div className="relative">
           <div aria-hidden="true" className="absolute -left-[50vw] -right-[50vw] top-0 h-px bg-border lg:bg-[linear-gradient(90deg,var(--border)_0_33%,transparent_33%_67%,var(--border)_67%)]" />
           <div className="flex flex-col gap-6 pt-6 lg:gap-8 lg:pt-7">
             {description && (
-              <BlurReveal as="p" delay={introDelay + 0.25} className="max-w-[28rem] text-balance text-[length:var(--text-label)] uppercase leading-[1.4] tracking-[0.03em] text-muted-foreground">
+              <BlurReveal as="p" delay={introDelay + 0.15} className="max-w-[22.5rem] text-balance text-[length:var(--text-label)] uppercase leading-[1.35] tracking-[0.02em]">
                 {description}
               </BlurReveal>
             )}
-
             <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
               {tags.length > 0 && (
-                <BlurReveal delay={introDelay + 0.35} className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[length:var(--text-label)] text-muted-foreground lg:text-[length:var(--text-small)]">
+                <BlurReveal delay={introDelay + 0.3} className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[length:var(--text-label)] text-muted-foreground lg:text-[length:var(--text-small)]">
                   {tags.map((tag, i) => (
                     <div key={tag} className="flex items-center gap-4">
-                      {i > 0 && <div aria-hidden="true" className="hidden size-1 rounded-full bg-[#C5A46D] opacity-70 lg:block" />}
-                      <p className="whitespace-nowrap uppercase text-foreground/80">{tag}</p>
+                      {i > 0 && <div aria-hidden="true" className="hidden size-1 rounded-full bg-current lg:block" />}
+                      <p className="whitespace-nowrap uppercase">{tag}</p>
                     </div>
                   ))}
                 </BlurReveal>
               )}
-
-              <BlurReveal delay={introDelay + 0.45} className="flex w-full flex-col gap-2.5 lg:w-auto lg:flex-row">
+              <BlurReveal delay={introDelay + 0.45} className="flex w-full flex-col gap-1.5 lg:w-auto lg:flex-row">
                 {secondaryButton && (
-                  <a href={secondaryButton.href} className="btn-secondary flex items-center justify-center gap-2">
+                  <a href={secondaryButton.href} className="btn-secondary">
                     <p className="btn-label">{secondaryButton.text}</p>
                   </a>
                 )}

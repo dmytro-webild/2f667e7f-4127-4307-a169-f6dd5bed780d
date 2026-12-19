@@ -10,7 +10,6 @@ export type DriftSet = {
   label: string;
   heroRing: number;
   hero: DriftBuild;
-  compass?: DriftBuild;
   galaxy: DriftBuild;
   stars: DriftBuild;
   model: DriftBuild;
@@ -30,181 +29,10 @@ const scaled = (positions: Float32Array, s: number) => positions.map((v) => v * 
 
 const gauss = () => (rnd() + rnd() + rnd() - 1.5) / 1.5;
 
-// Dense 3D rectangular gold particle sculpture
-export const rectangularSculpture: DriftBuild = (n) =>
+const torus: DriftBuild = (n) =>
   fill(n, () => {
-    const pick = rnd();
-    if (pick < 0.72) {
-      // Main rectangular volume: Width X [-2.8, 2.8], Height Y [-1.6, 1.6], Depth Z [-0.35, 0.35]
-      const x = (rnd() - 0.5) * 5.6;
-      const y = (rnd() - 0.5) * 3.2;
-      const z = (rnd() - 0.5) * 0.7;
-      return [x, y, z];
-    } else if (pick < 0.90) {
-      // Structured internal grid lattice for defined density
-      const gx = (Math.floor(rnd() * 40) / 39 - 0.5) * 5.6;
-      const gy = (Math.floor(rnd() * 24) / 23 - 0.5) * 3.2;
-      const gz = (rnd() - 0.5) * 0.5;
-      return [gx + gauss() * 0.02, gy + gauss() * 0.02, gz];
-    } else {
-      // Boundary frame motes for clean rectangular perimeter definition
-      const edge = Math.floor(rnd() * 4);
-      let x = (rnd() - 0.5) * 5.6;
-      let y = (rnd() - 0.5) * 3.2;
-      if (edge === 0) x = 2.8 * (rnd() < 0.5 ? 1 : -1) + gauss() * 0.04;
-      else if (edge === 1) y = 1.6 * (rnd() < 0.5 ? 1 : -1) + gauss() * 0.04;
-      const z = (rnd() - 0.5) * 0.6;
-      return [x, y, z];
-    }
-  });
-
-// Precise 3D DCG Monogram & Compass Rose template for hero particle sculpture
-export const dcgMonogramTemplate: DriftBuild = (n) =>
-  fill(n, () => {
-    const pick = rnd();
-
-    // 1. Monogram 'D' (Left architectural element: x ∈ [-2.2, -0.8]) - 24%
-    if (pick < 0.24) {
-      if (rnd() < 0.45) {
-        // Vertical stem of D
-        const y = (rnd() - 0.5) * 2.8;
-        const x = -2.0 + (rnd() - 0.5) * 0.18;
-        const z = (rnd() - 0.5) * 0.25;
-        return [x, y, z];
-      } else {
-        // Curved arch of D
-        const a = (rnd() - 0.5) * Math.PI; // -PI/2 to PI/2
-        const r = 1.35 + (rnd() - 0.5) * 0.16;
-        const x = -2.0 + Math.cos(a) * r;
-        const y = Math.sin(a) * r;
-        const z = (rnd() - 0.5) * 0.25;
-        return [x, y, z];
-      }
-    }
-
-    // 2. Monogram 'C' (Center architectural element: x ∈ [-0.7, 0.7]) - 24%
-    if (pick < 0.48) {
-      const a = (rnd() * 1.5 + 0.35) * Math.PI; // 0.35PI to 1.85PI
-      const r = 1.3 + (rnd() - 0.5) * 0.16;
-      const x = Math.cos(a) * r;
-      const y = Math.sin(a) * r;
-      const z = (rnd() - 0.5) * 0.25;
-      return [x, y, z];
-    }
-
-    // 3. Monogram 'G' (Right architectural element: x ∈ [0.8, 2.2]) - 24%
-    if (pick < 0.72) {
-      if (rnd() < 0.75) {
-        // Outer arc of G
-        const a = (rnd() * 1.6 + 0.25) * Math.PI;
-        const r = 1.3 + (rnd() - 0.5) * 0.16;
-        const x = 1.8 + Math.cos(a) * r;
-        const y = Math.sin(a) * r;
-        const z = (rnd() - 0.5) * 0.25;
-        return [x, y, z];
-      } else {
-        // Horizontal bar of G
-        const x = 1.2 + rnd() * 0.7;
-        const y = (rnd() - 0.5) * 0.18;
-        const z = (rnd() - 0.5) * 0.22;
-        return [x, y, z];
-      }
-    }
-
-    // 4. Surrounding 3D Compass Bezel & Architectural Ring - 28%
-    if (rnd() < 0.6) {
-      const a = rnd() * TAU;
-      const r = 2.75 + (rnd() - 0.5) * 0.12;
-      return [Math.cos(a) * r, Math.sin(a) * r, (rnd() - 0.5) * 0.3];
-    } else {
-      const arm = Math.floor(rnd() * 4);
-      const angle = arm * (Math.PI / 2);
-      const dist = 2.6 + rnd() * 0.8;
-      const x = Math.cos(angle) * dist + (rnd() - 0.5) * 0.1;
-      const y = Math.sin(angle) * dist + (rnd() - 0.5) * 0.1;
-      return [x, y, (rnd() - 0.5) * 0.2];
-    }
-  });
-
-// Precise, symmetrical 3D compass rose template for cursor transformation
-export const compassRoseTemplate: DriftBuild = (n) =>
-  fill(n, () => {
-    const pick = rnd();
-
-    // 1. 4 Cardinal Points (N, E, S, W) - 40% of particles
-    if (pick < 0.40) {
-      const arm = Math.floor(rnd() * 4); // 0=North, 1=East, 2=South, 3=West
-      const angle = arm * (Math.PI / 2);
-
-      const t = Math.pow(rnd(), 0.75); // base (0.24) to tip (1.05)
-      const r = 0.24 + t * 0.81;
-
-      const maxW = 0.22 * (1 - t);
-      const s = rnd() - 0.5;
-      const side = s * maxW;
-
-      const spineFactor = 1 - Math.abs(s * 2);
-      const zVal = spineFactor * (1 - t) * (arm % 2 === 0 ? 0.15 : 0.1) * (rnd() < 0.5 ? 1 : -0.3);
-
-      const lx = side;
-      const ly = r;
-
-      const cosA = Math.cos(angle);
-      const sinA = Math.sin(angle);
-      const rx = lx * cosA - ly * sinA;
-      const ry = lx * sinA + ly * cosA;
-      return [rx, ry, zVal];
-    }
-
-    // 2. 4 Ordinal Points (NE, SE, SW, NW) - 22% of particles
-    if (pick < 0.62) {
-      const arm = Math.floor(rnd() * 4);
-      const angle = arm * (Math.PI / 2) + Math.PI / 4;
-
-      const t = Math.pow(rnd(), 0.75);
-      const r = 0.22 + t * 0.50;
-      const maxW = 0.14 * (1 - t);
-      const s = rnd() - 0.5;
-      const side = s * maxW;
-
-      const spineFactor = 1 - Math.abs(s * 2);
-      const zVal = spineFactor * (1 - t) * 0.08 * (rnd() < 0.5 ? 1 : -0.3);
-
-      const lx = side;
-      const ly = r;
-
-      const cosA = Math.cos(angle);
-      const sinA = Math.sin(angle);
-      const rx = lx * cosA - ly * sinA;
-      const ry = lx * sinA + ly * cosA;
-      return [rx, ry, zVal];
-    }
-
-    // 3. Outer Bezel Ring & Graduation Ticks - 24% of particles
-    if (pick < 0.86) {
-      if (rnd() < 0.35) {
-        const step = Math.floor(rnd() * 24) * (Math.PI / 12);
-        const t = rnd();
-        const rVal = 0.82 + t * 0.08;
-        return [rVal * Math.sin(step), rVal * Math.cos(step), (rnd() - 0.5) * 0.02];
-      } else {
-        const a = rnd() * TAU;
-        const rVal = 0.82 + (rnd() - 0.5) * 0.035;
-        return [rVal * Math.cos(a), rVal * Math.sin(a), (rnd() - 0.5) * 0.03];
-      }
-    }
-
-    // 4. Inner Bezel Ring - 8% of particles
-    if (pick < 0.94) {
-      const a = rnd() * TAU;
-      const rVal = 0.50 + (rnd() - 0.5) * 0.025;
-      return [rVal * Math.cos(a), rVal * Math.sin(a), (rnd() - 0.5) * 0.03];
-    }
-
-    // 5. Center Pivot Gem / Ring - 6% of particles
-    const a = rnd() * TAU;
-    const rVal = rnd() * 0.16;
-    return [rVal * Math.cos(a), rVal * Math.sin(a), (rnd() - 0.5) * 0.05];
+    const u = rnd() * TAU, v = rnd() * TAU, R = 1.6, r = 0.78;
+    return [(R + r * Math.cos(v)) * Math.cos(u), (R + r * Math.cos(v)) * Math.sin(u), r * Math.sin(v)];
   });
 
 const galaxy: DriftBuild = (n) =>
@@ -379,7 +207,7 @@ const lattice3: DriftBuild = (n) =>
   );
 
 export const DRIFT_SETS: Record<string, DriftSet> = {
-  drift: { id: "drift", label: "DCG Compass: 3D rectangular particle sculpture & compass rose interaction", heroRing: 0, hero: rectangularSculpture, compass: compassRoseTemplate, galaxy, stars, model: knot, close: stars },
+  drift: { id: "drift", label: "Drift: torus, galaxy, stars, knot", heroRing: 1.6, hero: torus, galaxy, stars, model: knot, close: stars },
   orbit: { id: "orbit", label: "Orbit: sphere, rings, nebula, planet", heroRing: 0, hero: ball, galaxy: rings, stars: nebula, model: planet, close: nebula },
   wave: { id: "wave", label: "Wave: field, helix, grid, ribbon", heroRing: 0, hero: waveField, galaxy: helix, stars: grid, model: ribbon, close: grid },
   prism: { id: "prism", label: "Prism: icosahedron, lattice, crystal, cluster", heroRing: 0, hero: ico, galaxy: lattice, stars: shards, model: crystals, close: shards },

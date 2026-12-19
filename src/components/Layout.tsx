@@ -14,24 +14,16 @@ export default function Layout() {
               href: "#home"
             },
             {
-              name: "Story",
-              href: "#story"
+              name: "Solutions",
+              href: "#model"
             },
             {
               name: "Capabilities",
-              href: "#capabilities"
-            },
-            {
-              name: "Pricing",
-              href: "#pricing"
+              href: "#services"
             },
             {
               name: "About",
               href: "#about"
-            },
-            {
-              name: "FAQ",
-              href: "#faq"
             }
           ]}
           primaryButton={{
@@ -46,22 +38,26 @@ export default function Layout() {
       <footer data-webild-section="Footer" data-section="footer">
         <FooterDrift
           brand="The Dean Consulting Group"
-          note="Strategic intelligence, marketing, administrative support, operations, and technology solutions for forward-thinking enterprises."
+          note="Strategic intelligence, premium marketing, and operational performance for forward-thinking enterprises."
           columns={[
             {
               title: "Capabilities",
               links: [
                 {
                   text: "Strategic Consulting",
-                  href: "#capabilities"
+                  href: "#services"
                 },
                 {
-                  text: "Operations & Scale",
-                  href: "#capabilities"
+                  text: "Business Solutions",
+                  href: "#model"
                 },
                 {
-                  text: "Technology Solutions",
-                  href: "#capabilities"
+                  text: "Data Analytics",
+                  href: "#services"
+                },
+                {
+                  text: "Operations Strategy",
+                  href: "#model"
                 }
               ]
             },
@@ -69,19 +65,15 @@ export default function Layout() {
               title: "Company",
               links: [
                 {
-                  text: "Transformation Story",
-                  href: "#story"
-                },
-                {
-                  text: "Philosophy",
+                  text: "About DCG",
                   href: "#about"
                 },
                 {
-                  text: "Executive Pricing",
-                  href: "#pricing"
+                  text: "Client Success",
+                  href: "#testimonial"
                 },
                 {
-                  text: "Advisory FAQ",
+                  text: "Key Questions",
                   href: "#faq"
                 }
               ]

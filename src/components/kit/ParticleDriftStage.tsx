@@ -6,7 +6,7 @@ import * as THREE from "three";
 import { stageHush } from "@/components/kit/stageHush";
 import { useWebildHold } from "@/components/kit/webildReady";
 import { createRenderer, releaseRenderer } from "@/components/kit/webgl";
-import { DRIFT_SETS, type DriftSet, compassRoseTemplate } from "@/components/kit/driftShapes";
+import { DRIFT_SETS, type DriftSet } from "@/components/kit/driftShapes";
 
 type DriftRole = "hero" | "galaxy" | "stars" | "model" | "close";
 
@@ -41,56 +41,23 @@ mat3 rotY(float a){ float c = cos(a), s = sin(a); return mat3(c, 0., -s, 0., 1.,
 mat3 rotX(float a){ float c = cos(a), s = sin(a); return mat3(1., 0., 0., 0., c, s, 0., -s, c); }`;
 
 const VERTEX = `
-attribute vec3 aHero, aGalaxy, aStars, aModel, aClose, aCompass; attribute vec2 aSeed;
+attribute vec3 aHero, aGalaxy, aStars, aModel, aClose; attribute vec2 aSeed;
 uniform float uTime, uFrom, uTo, uMix, uPower, uSize, uPR, uCalm, uRing; uniform vec3 uPointer; uniform vec2 uTilt;
 uniform vec3 teal, blue, violet, pink;
-varying vec3 vColor; varying float vAlpha; varying float vInfluence;
+varying vec3 vColor; varying float vAlpha;
 ${NOISE}
 vec3 role(int k, out vec3 col){
   float t = uTime * uCalm;
   if (k == 0) {
     vec3 p = aHero;
-
-    // Organic movement & fluid deformation of rectangular sculpture
-    float n1 = snoise(p * 0.45 + vec3(0.0, 0.0, t * 0.22)) * 0.32;
-    float n2 = snoise(p * 1.3 - vec3(t * 0.18, 0.0, 0.0)) * 0.12;
-    float wave = sin(t * 0.85 + p.x * 0.95 + p.y * 0.6) * 0.16;
-    p.z += n1 + wave;
-    p.y += n2;
-
-    // Tilt & subtle organic rotation
-    p = rotY(sin(t * 0.2) * 0.12 + uTilt.x * 0.4) * rotX(0.1 + uTilt.y * 0.4) * p;
-
-    // Pointer location in local object space
-    vec3 localPointer = uPointer - modelMatrix[3].xyz;
-    vec2 diff = p.xy - localPointer.xy;
-    float dist = length(diff);
-
-    // Compass transformation radius & influence
-    float R_comp = 1.35;
-    float influence = smoothstep(R_comp, 0.0, dist) * uPower;
-    vInfluence = influence;
-
-    if (influence > 0.0001) {
-      float morph = pow(influence, 0.55);
-      vec3 targetComp = vec3(localPointer.xy + aCompass.xy * 1.05, localPointer.z + aCompass.z * 0.65);
-      p = mix(p, targetComp, morph);
-    }
-
-    // Surrounding particles ripple & flow naturally around compass
-    float rippleDist = abs(dist - 1.05);
-    float ripple = exp(-rippleDist * rippleDist * 4.5) * uPower * (1.0 - influence * 0.8);
-    vec2 pushDir = normalize(diff + vec2(1e-4));
-    p.xy += pushDir * ripple * 0.32 * sin(t * 3.2 - dist * 4.5);
-    p.z += ripple * 0.22 * cos(t * 2.4 - dist * 3.5);
-
-    // Metallic champagne gold palette (#C5A46D & #D4B886)
-    col = mix(teal, violet, smoothstep(-2.2, 2.2, p.y + p.x * 0.3));
-    col = mix(col, vec3(1.0, 0.95, 0.82), influence * 0.7);
-
+    vec3 tc = uRing > 0. ? vec3(normalize(p.xy + 1e-4) * uRing, 0.) : vec3(0.);
+    vec3 n = normalize(p - tc + 1e-4);
+    float w = snoise(p * .6 + vec3(0., 0., t * .25)) * .3 + snoise(p * 1.6 - t * .2) * .09;
+    p += n * w;
+    p = rotY(sin(t * .25) * .35 + uTilt.x) * rotX(.2 + uTilt.y) * p;
+    col = mix(violet, teal, smoothstep(-2.8, 2.6, p.y + p.x * .3));
     return p;
   }
-  vInfluence = 0.0;
   if (k == 1) {
     vec3 p = aGalaxy; float r = length(p.xz);
     p = rotY(t * .35 / (.35 + r * .5)) * p;
@@ -118,19 +85,15 @@ void main(){
   p += vec3(snoise(p * .5 + 3.1), snoise(p * .5 + 7.7), snoise(p * .5 + 1.3)) * mid * .3;
   vec3 col = mix(ca, cb, local);
   vec4 wp = modelMatrix * vec4(p, 1.);
-
-  // Apply mouse push displacement for non-hero roles (when not in hero role)
-  float roleHeroWeight = step(abs(uFrom), 0.05) * step(abs(uTo), 0.05);
   vec3 d = wp.xyz - uPointer; float dist = length(d.xy);
-  float fall = exp(-dist * dist * 3.2) * uPower * (1.0 - roleHeroWeight);
+  float fall = exp(-dist * dist * 3.2) * uPower;
   wp.xy += normalize(d.xy + 1e-4) * fall * .16;
   wp.z += fall * .25;
   col = mix(col, vec3(1.), clamp(fall * 1.3, 0., 1.));
-
   vec4 mv = viewMatrix * wp;
   gl_Position = projectionMatrix * mv;
   float twinkle = .75 + .25 * sin(uTime * 2. + aSeed.y * 60.);
-  gl_PointSize = uSize * uPR * (.55 + aSeed.y * .9) * (9. / max(-mv.z, 7.)) * (1. + fall * 1.5 + vInfluence * 0.8);
+  gl_PointSize = uSize * uPR * (.55 + aSeed.y * .9) * (9. / max(-mv.z, 7.)) * (1. + fall * 1.5);
   vColor = col * (.8 + .5 * twinkle);
   vAlpha = (.7 + .5 * aSeed.y) * smoothstep(1.5, 5., -mv.z);
 }`;
@@ -173,12 +136,10 @@ export default function ParticleDriftStage({ variant = "drift", set: custom, cla
     const seed = new Float32Array(N * 2);
     for (let i = 0; i < N * 2; i++) seed[i] = Math.random();
     const hero = build(set.hero);
-    const compass = build(set.compass ?? compassRoseTemplate);
     const stars = build(set.stars);
     const geo = new THREE.BufferGeometry();
     geo.setAttribute("position", new THREE.BufferAttribute(hero, 3));
     geo.setAttribute("aHero", new THREE.BufferAttribute(hero, 3));
-    geo.setAttribute("aCompass", new THREE.BufferAttribute(compass, 3));
     geo.setAttribute("aGalaxy", new THREE.BufferAttribute(build(set.galaxy), 3));
     geo.setAttribute("aStars", new THREE.BufferAttribute(stars, 3));
     geo.setAttribute("aModel", new THREE.BufferAttribute(build(set.model), 3));
