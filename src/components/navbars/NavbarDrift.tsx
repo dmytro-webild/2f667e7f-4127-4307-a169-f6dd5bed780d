@@ -12,15 +12,17 @@ type NavbarDriftProps = {
 };
 
 export default function NavbarDrift({
-  brand = "Drift",
+  brand = "The Dean Consulting Group",
   logoSrc,
   navItems = [
-    { name: "Home", href: "#home" },
-    { name: "Engine", href: "#engine" },
-    { name: "Work", href: "#work" },
-    { name: "About", href: "#about" },
+    { name: "Home", href: "/" },
+    { name: "Services", href: "/services" },
+    { name: "Plans & Pricing", href: "/pricing" },
+    { name: "Full Scale", href: "/full-scale" },
+    { name: "About", href: "/about" },
+    { name: "Let's Talk", href: "/contact" },
   ],
-  primaryButton = { text: "Contact", href: "#contact" },
+  primaryButton = { text: "Schedule a Private Consultation", href: "/contact" },
   className,
 }: NavbarDriftProps) {
   const [open, setOpen] = useState(false);
@@ -31,7 +33,7 @@ export default function NavbarDrift({
     <header className={`fixed left-1/2 top-3.5 z-50 w-[min(56rem,100%-2*var(--gutter))] -translate-x-1/2 ${className ?? ""}`}>
       <div ref={panelRef} className="relative border border-border bg-[color-mix(in_srgb,var(--background)_72%,transparent)] text-foreground backdrop-blur-[14px]">
         <div className="flex h-[2.875rem] items-center justify-between gap-4 py-[7px] pl-4 pr-[7px]">
-          <a href="#home" className="flex items-center gap-2.5 text-[length:var(--text-body)]">
+          <a href="/" className="flex items-center gap-2.5 text-[length:var(--text-body)]">
             {logoSrc ? (
               <img src={logoSrc} alt={brand} loading="eager" decoding="async" className="h-[1.5rem] w-auto max-w-[9rem] object-contain" />
             ) : (
