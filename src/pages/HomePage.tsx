@@ -12,7 +12,7 @@ export default function HomePage() {
   return (
     <>
       <ParticleDriftStage
-        variant="wave"
+        variant="drift"
       />
 
       <LoaderParticleCount

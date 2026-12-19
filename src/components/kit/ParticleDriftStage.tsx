@@ -42,20 +42,32 @@ mat3 rotX(float a){ float c = cos(a), s = sin(a); return mat3(1., 0., 0., 0., c,
 
 const VERTEX = `
 attribute vec3 aHero, aGalaxy, aStars, aModel, aClose; attribute vec2 aSeed;
-uniform float uTime, uFrom, uTo, uMix, uPower, uSize, uPR, uCalm, uRing; uniform vec3 uPointer; uniform vec2 uTilt;
+uniform float uTime, uFrom, uTo, uMix, uPower, uSize, uPR, uCalm, uRing, uAssemble; uniform vec3 uPointer; uniform vec2 uTilt;
 uniform vec3 teal, blue, violet, pink;
 varying vec3 vColor; varying float vAlpha;
 ${NOISE}
 vec3 role(int k, out vec3 col){
   float t = uTime * uCalm;
   if (k == 0) {
-    vec3 p = aHero;
-    vec3 tc = uRing > 0. ? vec3(normalize(p.xy + 1e-4) * uRing, 0.) : vec3(0.);
-    vec3 n = normalize(p - tc + 1e-4);
-    float w = snoise(p * .6 + vec3(0., 0., t * .25)) * .3 + snoise(p * 1.6 - t * .2) * .09;
-    p += n * w;
-    p = rotY(sin(t * .25) * .35 + uTilt.x) * rotX(.2 + uTilt.y) * p;
-    col = mix(violet, teal, smoothstep(-2.8, 2.6, p.y + p.x * .3));
+    vec3 targetP = aHero;
+    float assemble = smoothstep(0.0, 1.0, clamp(uAssemble, 0.0, 1.0));
+    vec3 scatterOffset = vec3(
+      sin(aSeed.x * 31.4 + targetP.y * 2.0) * 2.2,
+      cos(aSeed.y * 28.3 + targetP.x * 2.0) * 2.2,
+      sin((aSeed.x + aSeed.y) * 19.1) * 2.8
+    );
+    vec3 p = mix(targetP * 1.6 + scatterOffset, targetP, assemble);
+    
+    float floatY = sin(t * 0.7 + aSeed.x * 6.28) * 0.06 * assemble;
+    float floatX = cos(t * 0.5 + aSeed.y * 6.28) * 0.04 * assemble;
+    p.x += floatX;
+    p.y += floatY;
+
+    p = rotY(sin(t * 0.22) * 0.15 + uTilt.x * 0.45) * rotX(cos(t * 0.18) * 0.08 + uTilt.y * 0.35) * p;
+
+    float highlight = smoothstep(-1.8, 1.8, p.y * 0.8 + p.z * 1.2 + p.x * 0.3);
+    col = mix(violet, teal, highlight);
+    col = mix(col, pink, smoothstep(-0.5, 0.5, p.z));
     return p;
   }
   if (k == 1) {
@@ -86,15 +98,17 @@ void main(){
   vec3 col = mix(ca, cb, local);
   vec4 wp = modelMatrix * vec4(p, 1.);
   vec3 d = wp.xyz - uPointer; float dist = length(d.xy);
-  float fall = exp(-dist * dist * 3.2) * uPower;
-  wp.xy += normalize(d.xy + 1e-4) * fall * .16;
-  wp.z += fall * .25;
-  col = mix(col, vec3(1.), clamp(fall * 1.3, 0., 1.));
+  float fall = exp(-dist * dist * 3.0) * uPower;
+  vec2 pushDir = normalize(d.xy + 1e-4);
+  vec2 swirlDir = vec2(-pushDir.y, pushDir.x);
+  wp.xy += (pushDir * 0.35 + swirlDir * 0.20) * fall;
+  wp.z += fall * 0.32;
+  col = mix(col, teal, clamp(fall * 1.2, 0., 1.));
   vec4 mv = viewMatrix * wp;
   gl_Position = projectionMatrix * mv;
   float twinkle = .75 + .25 * sin(uTime * 2. + aSeed.y * 60.);
-  gl_PointSize = uSize * uPR * (.55 + aSeed.y * .9) * (9. / max(-mv.z, 7.)) * (1. + fall * 1.5);
-  vColor = col * (.8 + .5 * twinkle);
+  gl_PointSize = uSize * uPR * (.55 + aSeed.y * .9) * (9. / max(-mv.z, 7.)) * (1. + fall * 1.4);
+  vColor = col * (.85 + .45 * twinkle);
   vAlpha = (.7 + .5 * aSeed.y) * smoothstep(1.5, 5., -mv.z);
 }`;
 
@@ -149,7 +163,7 @@ export default function ParticleDriftStage({ variant = "drift", set: custom, cla
 
     const mat = new THREE.ShaderMaterial({
       uniforms: {
-        uTime: { value: 0 }, uFrom: { value: 0 }, uTo: { value: 0 }, uMix: { value: 0 }, uRing: { value: set.heroRing },
+        uTime: { value: 0 }, uFrom: { value: 0 }, uTo: { value: 0 }, uMix: { value: 0 }, uRing: { value: set.heroRing }, uAssemble: { value: 0 },
         uPointer: { value: new THREE.Vector3(99, 99, 0) }, uPower: { value: 0 }, uTilt: { value: new THREE.Vector2() },
         uSize: { value: small ? 2.8 : 3.3 }, uPR: { value: renderer.getPixelRatio() }, uCalm: { value: reduced ? 0 : 1 },
         teal: { value: new THREE.Color() }, blue: { value: new THREE.Color() }, violet: { value: new THREE.Color() }, pink: { value: new THREE.Color() },
@@ -242,11 +256,14 @@ export default function ParticleDriftStage({ variant = "drift", set: custom, cla
     publish({ count: N, frameMs: 0, firstFrame: 0, fps: 0 });
     let frames = 0, acc = 0, firstFrame = 0;
     let pos = 0;
+    let assembleProgress = 0;
     let last = performance.now();
     let raf = 0;
     const frame = (now: number) => {
       const dt = Math.min((now - last) / 1000, 1 / 20);
       last = now;
+      assembleProgress = Math.min(1, assembleProgress + dt * 0.45);
+      u.uAssemble.value = reduced ? 1 : assembleProgress;
       canvas.style.opacity = String(stageHush('[data-drift="none"]'));
       const list = sections();
       const target = listPos(list);
