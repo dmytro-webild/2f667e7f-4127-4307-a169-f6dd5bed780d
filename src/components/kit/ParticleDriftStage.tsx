@@ -52,10 +52,12 @@ vec3 role(int k, out vec3 col){
     vec3 p = aHero;
     vec3 tc = uRing > 0. ? vec3(normalize(p.xy + 1e-4) * uRing, 0.) : vec3(0.);
     vec3 n = normalize(p - tc + 1e-4);
-    float w = snoise(p * .6 + vec3(0., 0., t * .25)) * .3 + snoise(p * 1.6 - t * .2) * .09;
+    float w = snoise(p * .6 + vec3(0., 0., t * .25)) * .12 + snoise(p * 1.6 - t * .2) * .04;
     p += n * w;
     p = rotY(sin(t * .25) * .35 + uTilt.x) * rotX(.2 + uTilt.y) * p;
-    col = mix(violet, teal, smoothstep(-2.8, 2.6, p.y + p.x * .3));
+    vec3 g1 = mix(violet, teal, smoothstep(-2.2, 2.2, p.x));
+    vec3 g2 = mix(pink, blue, smoothstep(-1.2, 1.2, p.y));
+    col = mix(g1, g2, .35);
     return p;
   }
   if (k == 1) {
@@ -73,7 +75,7 @@ vec3 role(int k, out vec3 col){
     return p;
   }
   vec3 p = k == 2 ? aStars : aClose; p.z += mod(t * .6 + aSeed.x * 12., 12.) - 13.;
-  col = mix(vec3(.75, .85, 1.), teal, aSeed.y);
+  col = mix(vec3(0.98, 0.92, 0.75), teal, aSeed.y);
   return p;
 }
 void main(){
@@ -152,7 +154,10 @@ export default function ParticleDriftStage({ variant = "drift", set: custom, cla
         uTime: { value: 0 }, uFrom: { value: 0 }, uTo: { value: 0 }, uMix: { value: 0 }, uRing: { value: set.heroRing },
         uPointer: { value: new THREE.Vector3(99, 99, 0) }, uPower: { value: 0 }, uTilt: { value: new THREE.Vector2() },
         uSize: { value: small ? 2.8 : 3.3 }, uPR: { value: renderer.getPixelRatio() }, uCalm: { value: reduced ? 0 : 1 },
-        teal: { value: new THREE.Color() }, blue: { value: new THREE.Color() }, violet: { value: new THREE.Color() }, pink: { value: new THREE.Color() },
+        teal: { value: new THREE.Color("#fcf0d8").convertLinearToSRGB() },
+        blue: { value: new THREE.Color("#c5a46d").convertLinearToSRGB() },
+        violet: { value: new THREE.Color("#e6c587").convertLinearToSRGB() },
+        pink: { value: new THREE.Color("#f5e4b8").convertLinearToSRGB() },
       },
       vertexShader: VERTEX,
       fragmentShader: FRAGMENT,
