@@ -2,7 +2,6 @@ import * as THREE from "three";
 import { cloud, type ShapeResult } from "@/components/kit/particleShapes";
 import { globe, sphere } from "@/components/kit/particleShapes/parts";
 import { spread } from "@/components/kit/particleShapes/sample";
-import genRefData from "@/components/kit/genref-2.json";
 
 export type DriftBuild = (count: number) => Float32Array;
 
@@ -201,173 +200,182 @@ const lattice3: DriftBuild = (n) =>
     2.2,
   );
 
-const gNoise = () => (rnd() + rnd() + rnd() - 1.5) * 0.045;
-
 export const dcgInfinitySculpture: DriftBuild = (n) => {
-  const genRefPoints = (genRefData as { positions: number[] }).positions;
-  const numGenRefPoints = Math.floor(genRefPoints.length / 3);
-
   return fill(n, (i) => {
     const slot = i % 10;
 
     if (slot < 4) {
       // =========================================================================
-      // 1. DCG LETTERING (40% of particles) - SCALED UP BY 15% (multiplier 1.15)
-      // Preserves letterforms, clarity, open C gap, clear G crossbar & stem
+      // 1. DCG LETTERING (40% of particles)
+      // Thick 3D extruded ribbon volumes with realistic depth, volume & clean edges
       // =========================================================================
-      const scale = 1.15;
       const pick = rnd();
 
       if (pick < 0.33) {
-        // --- LETTER D: center cx = -1.60 * 1.15 = -1.84 ---
+        // --- LETTER D: center cx = -1.84 ---
         const cx = -1.84;
         const sub = rnd();
 
-        if (sub < 0.35) {
-          // Left Vertical Stem of D
-          const x = cx - 0.575 + gNoise() * scale;
-          const y = (rnd() - 0.5) * 2.645;
-          const z = gNoise() * scale;
+        if (sub < 0.32) {
+          // Left Vertical Spine of D (thick 3D block: width ~0.35, depth ~0.36)
+          const x = cx - 0.72 + rnd() * 0.35;
+          const y = (rnd() - 0.5) * 2.50;
+          const z = (rnd() - 0.5) * 0.36;
           return [x, y, z];
-        } else if (sub < 0.50) {
-          // Top and Bottom Horizontal Bars of D
+        } else if (sub < 0.46) {
+          // Top and Bottom Horizontal Caps of D
           const isTop = rnd() < 0.5;
-          const y = (isTop ? 1.2545 : -1.2545) + gNoise() * 0.5 * scale;
-          const x = cx - 0.575 + rnd() * 0.7475;
-          const z = gNoise() * scale;
+          const y = (isTop ? 1.07 : -1.07) + (rnd() - 0.5) * 0.35;
+          const x = cx - 0.72 + rnd() * 0.85;
+          const z = (rnd() - 0.5) * 0.36;
           return [x, y, z];
         } else {
-          // Outer Curved Bowl of D
+          // Outer Curved 3D Bowl of D (thick extruded ribbon arc)
           const th = (rnd() - 0.5) * Math.PI;
-          const rX = 0.713;
-          const rY = 1.2535;
-          const x = cx - 0.575 + 0.7475 + Math.cos(th) * rX + gNoise() * scale;
-          const y = Math.sin(th) * rY + gNoise() * 0.5 * scale;
-          const z = gNoise() * scale + Math.cos(th) * 0.069;
+          const wFrac = rnd(); // ribbon width cross-section
+          const rX = 0.65 + wFrac * 0.35;
+          const rY = 1.08 + wFrac * 0.22;
+          const x = cx - 0.72 + 0.85 + Math.cos(th) * rX;
+          const y = Math.sin(th) * rY;
+          const z = (rnd() - 0.5) * 0.34 + Math.cos(th) * 0.08;
           return [x, y, z];
         }
-      } else if (pick < 0.65) {
+      } else if (pick < 0.66) {
         // --- LETTER C: center cx = 0.00 ---
-        // Visibly open right gap (0.68 to 5.60 rad)
+        // Thick 3D extruded arc (open gap on right from 0.65 to 5.63 rad)
         const cx = 0.00;
         const sub = rnd();
 
         if (sub < 0.88) {
-          // Main C Curve
-          const startAng = 0.68;
-          const endAng = 5.60;
+          // Main C Curved Ribbon
+          const startAng = 0.65;
+          const endAng = 5.63;
           const th = startAng + rnd() * (endAng - startAng);
-          const rX = 1.012;
-          const rY = 1.265;
-          const x = cx + Math.cos(th) * rX + gNoise() * scale;
-          const y = Math.sin(th) * rY + gNoise() * 0.5 * scale;
-          const z = gNoise() * scale + Math.sin(th) * 0.092;
+          const wFrac = rnd(); // ribbon width
+          const rX = 0.82 + wFrac * 0.36;
+          const rY = 1.05 + wFrac * 0.32;
+          const x = cx + Math.cos(th) * rX;
+          const y = Math.sin(th) * rY;
+          const z = (rnd() - 0.5) * 0.36 + Math.sin(th) * 0.08;
           return [x, y, z];
         } else {
-          // Crisp C Terminals
+          // Thick C Terminals (top and bottom rounded caps)
           const isTop = rnd() < 0.5;
-          const th = isTop ? 0.68 : 5.60;
-          const offset = (rnd() - 0.5) * 0.1725;
-          const x = cx + Math.cos(th) * 1.012 - offset * 0.3 + gNoise() * scale;
-          const y = (isTop ? 1.265 * Math.sin(0.68) : 1.265 * Math.sin(5.60)) + (isTop ? -0.0575 : 0.0575) + gNoise() * scale;
-          const z = gNoise() * scale + (isTop ? -0.046 : 0.046);
+          const th = isTop ? 0.65 : 5.63;
+          const offset = (rnd() - 0.5) * 0.32;
+          const x = cx + Math.cos(th) * 1.00 + offset * 0.2;
+          const y = (isTop ? 1.20 * Math.sin(0.65) : 1.20 * Math.sin(5.63)) + (isTop ? -0.05 : 0.05) + (rnd() - 0.5) * 0.12;
+          const z = (rnd() - 0.5) * 0.36;
           return [x, y, z];
         }
-      } else if (pick < 0.98) {
+      } else {
         // --- LETTER G: center cx = +1.84 ---
         const cx = 1.84;
         const sub = rnd();
 
         if (sub < 0.48) {
           // Outer Arc of G
-          const startAng = 0.68;
+          const startAng = 0.65;
           const endAng = 5.15;
           const th = startAng + rnd() * (endAng - startAng);
-          const rX = 1.012;
-          const rY = 1.265;
-          const x = cx + Math.cos(th) * rX + gNoise() * scale;
-          const y = Math.sin(th) * rY + gNoise() * 0.5 * scale;
-          const z = gNoise() * scale + Math.cos(th) * 0.092;
+          const wFrac = rnd();
+          const rX = 0.82 + wFrac * 0.36;
+          const rY = 1.05 + wFrac * 0.32;
+          const x = cx + Math.cos(th) * rX;
+          const y = Math.sin(th) * rY;
+          const z = (rnd() - 0.5) * 0.36 + Math.cos(th) * 0.08;
           return [x, y, z];
         } else if (sub < 0.70) {
-          // Vertical Right Stem/Wall of G
-          const x = cx + 1.012 + gNoise() * scale;
-          const y = -1.058 + rnd() * 1.15;
-          const z = gNoise() * scale;
+          // Vertical Right Wall of G
+          const x = cx + 0.82 + rnd() * 0.36;
+          const y = -1.05 + rnd() * 1.15;
+          const z = (rnd() - 0.5) * 0.36;
           return [x, y, z];
-        } else if (sub < 0.93) {
-          // Defining Horizontal Inner Cross-stroke of G
-          const x = cx + 0.1725 + rnd() * 0.8395;
-          const y = 0.00 + gNoise() * 0.7 * scale;
-          const z = gNoise() * scale + 0.046;
+        } else if (sub < 0.90) {
+          // Defining Horizontal Inner Crossbar of G
+          const x = cx + 0.15 + rnd() * 0.85;
+          const y = 0.00 + (rnd() - 0.5) * 0.30;
+          const z = (rnd() - 0.5) * 0.34;
           return [x, y, z];
         } else {
           // Inner Downward Spur of G
-          const x = cx + 0.1725 + gNoise() * scale;
-          const y = -0.253 + rnd() * 0.276;
-          const z = gNoise() * scale + 0.046;
+          const x = cx + 0.15 + (rnd() - 0.5) * 0.30;
+          const y = -0.32 + rnd() * 0.32;
+          const z = (rnd() - 0.5) * 0.34;
           return [x, y, z];
         }
-      } else {
-        // Tight contour halo particles
-        const letterSelect = rnd();
-        const lcx = letterSelect < 0.33 ? -1.84 : letterSelect < 0.66 ? 0.00 : 1.84;
-        const th = rnd() * TAU;
-        const rad = 1.035 + (rnd() - 0.5) * 0.1725;
-        const x = lcx + Math.cos(th) * rad;
-        const y = Math.sin(th) * 1.242;
-        const z = (rnd() - 0.5) * 0.138;
-        return [x, y, z];
       }
     } else if (slot < 9) {
       // =========================================================================
       // 2. THREE-DIMENSIONAL INFINITY SCULPTURE (50% of particles)
-      // Derived from genref-2.json points + 3D parametric flow depth & volume
-      // Behind and subtly intertwining with DCG lettering
+      // Substantial, flowing 3D metallic gold ribbon elegantly intertwining behind DCG
+      // Continuous parametric ribbon geometry with 3D twisting cross-section
       // =========================================================================
-      const ptIndex = (i * 17) % numGenRefPoints;
-      const basePx = genRefPoints[ptIndex * 3];
-      const basePy = genRefPoints[ptIndex * 3 + 1];
-      const basePz = genRefPoints[ptIndex * 3 + 2];
+      const u = rnd() * TAU;
+      const sinU = Math.sin(u);
+      const cosU = Math.cos(u);
+      const denom = 1.0 + sinU * sinU;
 
-      const infScaleX = 3.90;
-      const infScaleY = 3.60;
-      const infScaleZ = 4.50;
+      // Lemniscate core curve
+      const a = 4.2;
+      const b = 3.6;
+      const cx0 = (a * cosU) / denom;
+      const cy0 = (b * sinU * cosU) / denom;
 
-      const tubeAngle = rnd() * TAU;
-      const tubeRadius = 0.12 + rnd() * 0.18;
-      const offsetX = Math.cos(tubeAngle) * tubeRadius;
-      const offsetY = Math.sin(tubeAngle) * tubeRadius;
-      const offsetZ = (rnd() - 0.5) * 0.25;
+      // Tangent vector
+      const du = 0.001;
+      const u2 = u + du;
+      const sinU2 = Math.sin(u2);
+      const cosU2 = Math.cos(u2);
+      const denom2 = 1.0 + sinU2 * sinU2;
+      const cx2 = (a * cosU2) / denom2;
+      const cy2 = (b * sinU2 * cosU2) / denom2;
+      const tx = cx2 - cx0;
+      const ty = cy2 - cy0;
+      const tLen = Math.hypot(tx, ty) || 1;
+      const nx = -ty / tLen;
+      const ny = tx / tLen;
 
-      const x = basePx * infScaleX + offsetX;
-      const y = basePy * infScaleY + offsetY;
+      // Intertwining Z depth (behind DCG letters)
+      const cz0 = -0.50 + Math.sin(u * 2.0) * 0.38;
 
-      const loopParam = Math.atan2(y, x);
-      const intertwineZ = Math.sin(loopParam * 2.0) * 0.55 - 0.45;
+      // Ribbon cross-section: width W ~ 0.44, depth D ~ 0.22
+      const wFrac = (rnd() - 0.5) * 0.44;
+      const dFrac = (rnd() - 0.5) * 0.22;
+      const twist = u * 1.5;
 
-      const z = basePz * infScaleZ + intertwineZ + offsetZ;
+      const cosTw = Math.cos(twist);
+      const sinTw = Math.sin(twist);
+
+      const offsetX = (nx * cosTw) * wFrac;
+      const offsetY = (ny * cosTw) * wFrac;
+      const offsetZ = sinTw * wFrac + dFrac;
+
+      const x = cx0 + offsetX;
+      const y = cy0 + offsetY;
+      const z = cz0 + offsetZ;
       return [x, y, z];
     } else {
       // =========================================================================
       // 3. INTERCONNECTING / TRAVELING PARTICLES (10% of particles)
-      // Dynamically flow along streamlines bridging Infinity and DCG
+      // Flowing streamlines bridging Infinity ribbon and DCG letters
       // =========================================================================
       const flowT = rnd();
       const letterSelect = rnd();
-      const targetDCGx = (letterSelect < 0.33 ? -1.84 : letterSelect < 0.66 ? 0.00 : 1.84) + (rnd() - 0.5) * 1.5;
-      const targetDCGy = (rnd() - 0.5) * 2.2;
-      const targetDCGz = (rnd() - 0.5) * 0.2;
+      const targetDCGx = (letterSelect < 0.33 ? -1.84 : letterSelect < 0.66 ? 0.00 : 1.84) + (rnd() - 0.5) * 1.4;
+      const targetDCGy = (rnd() - 0.5) * 2.0;
+      const targetDCGz = (rnd() - 0.5) * 0.3;
 
       const infAngle = flowT * TAU;
-      const targetInfX = (3.6 * Math.cos(infAngle)) / (1.0 + Math.sin(infAngle) * Math.sin(infAngle));
-      const targetInfY = (3.2 * Math.sin(infAngle) * Math.cos(infAngle)) / (1.0 + Math.sin(infAngle) * Math.sin(infAngle));
-      const targetInfZ = -0.5 + Math.sin(infAngle * 2.0) * 0.4;
+      const denom = 1.0 + Math.sin(infAngle) * Math.sin(infAngle);
+      const targetInfX = (4.0 * Math.cos(infAngle)) / denom;
+      const targetInfY = (3.4 * Math.sin(infAngle) * Math.cos(infAngle)) / denom;
+      const targetInfZ = -0.45 + Math.sin(infAngle * 2.0) * 0.35;
 
       const blend = rnd();
-      const x = THREE.MathUtils.lerp(targetDCGx, targetInfX, blend) + (rnd() - 0.5) * 0.1;
-      const y = THREE.MathUtils.lerp(targetDCGy, targetInfY, blend) + (rnd() - 0.5) * 0.1;
-      const z = THREE.MathUtils.lerp(targetDCGz, targetInfZ, blend) + (rnd() - 0.5) * 0.1;
+      const x = THREE.MathUtils.lerp(targetDCGx, targetInfX, blend) + (rnd() - 0.5) * 0.08;
+      const y = THREE.MathUtils.lerp(targetDCGy, targetInfY, blend) + (rnd() - 0.5) * 0.08;
+      const z = THREE.MathUtils.lerp(targetDCGz, targetInfZ, blend) + (rnd() - 0.5) * 0.08;
 
       return [x, y, z];
     }

@@ -43,7 +43,7 @@ mat3 rotX(float a){ float c = cos(a), s = sin(a); return mat3(1., 0., 0., 0., c,
 const VERTEX = `
 attribute vec3 aHero, aGalaxy, aStars, aModel, aClose; attribute vec2 aSeed; attribute vec2 aHeroMeta;
 uniform float uTime, uFrom, uTo, uMix, uPower, uSize, uPR, uCalm, uRing, uAssemble; uniform vec3 uPointer; uniform vec2 uTilt;
-uniform vec3 teal, blue, violet, pink;
+uniform vec3 goldPeak, goldBase, goldWarm, goldShadow;
 varying vec3 vColor; varying float vAlpha;
 ${NOISE}
 vec3 role(int k, out vec3 col){
@@ -61,46 +61,56 @@ vec3 role(int k, out vec3 col){
     float particleType = aHeroMeta.x;
 
     if (particleType < 0.5) {
-      // --- DCG LETTERING: Facing forward, crisp, 100% readable ---
-      float floatY = sin(t * 0.7 + aSeed.x * 6.28) * 0.06 * assemble;
-      float floatX = cos(t * 0.5 + aSeed.y * 6.28) * 0.04 * assemble;
+      // --- DCG LETTERING: Facing forward, thick 3D volume, 100% readable ---
+      float floatY = sin(t * 0.7 + aSeed.x * 6.28) * 0.035 * assemble;
+      float floatX = cos(t * 0.5 + aSeed.y * 6.28) * 0.025 * assemble;
       p.x += floatX;
       p.y += floatY;
 
-      p = rotY(sin(t * 0.18) * 0.12 + uTilt.x * 0.40) * rotX(cos(t * 0.15) * 0.06 + uTilt.y * 0.30) * p;
+      p = rotY(sin(t * 0.18) * 0.08 + uTilt.x * 0.35) * rotX(cos(t * 0.15) * 0.04 + uTilt.y * 0.25) * p;
 
-      float highlight = smoothstep(-1.8, 1.8, p.y * 0.8 + p.z * 1.2 + p.x * 0.3);
-      col = mix(violet, teal, highlight);
-      col = mix(col, pink, smoothstep(-0.5, 0.5, p.z));
-      col *= 1.20;
+      // Rich metallic champagne gold with realistic highlights, shadows and dimensional lighting
+      float lightFactor = smoothstep(-1.8, 1.8, p.y * 0.6 + p.z * 1.4 + p.x * 0.3);
+      float depthFactor = smoothstep(-0.35, 0.35, p.z);
+      
+      col = mix(goldShadow, goldBase, lightFactor);
+      col = mix(col, goldWarm, depthFactor * 0.85);
+      
+      // Metallic specular highlight calculation
+      vec3 norm = normalize(vec3(p.x * 0.15, p.y * 0.15, 1.0));
+      vec3 lightDir = normalize(vec3(0.5, 0.8, 1.2));
+      vec3 halfDir = normalize(lightDir + vec3(0.0, 0.0, 1.0));
+      float spec = pow(max(0.0, dot(norm, halfDir)), 14.0);
+      
+      col = mix(col, goldPeak, spec * 0.65 + smoothstep(0.1, 0.32, p.z) * 0.6);
+      col *= 1.35;
       return p;
     } else if (particleType < 1.5) {
-      // --- 3D INFINITY SCULPTURE: Gentle oscillating drift motion, twist & flow ---
+      // --- 3D INFINITY SCULPTURE: Continuous twist, rotation & elegant flow behind DCG ---
       float infTime = t * 0.45;
-      float angleY = sin(infTime * 0.5) * 0.24 + cos(infTime * 0.3) * 0.08;
-      float angleX = sin(infTime * 0.4) * 0.12;
-      float twist = sin(p.x * 0.6 + infTime * 1.2) * 0.20;
+      float twist = sin(p.x * 0.5 + infTime * 1.2) * 0.18;
 
-      p = rotY(angleY) * rotX(angleX + twist) * p;
-      p = rotY(uTilt.x * 0.45) * rotX(uTilt.y * 0.35) * p;
-      p.y += sin(t * 0.6 + aSeed.y * 6.28) * 0.04;
+      p = rotY(sin(infTime * 0.4) * 0.22) * rotX(cos(infTime * 0.3) * 0.12 + twist) * p;
+      p = rotY(uTilt.x * 0.38) * rotX(uTilt.y * 0.28) * p;
+      p.y += sin(t * 0.5 + aSeed.y * 6.28) * 0.03;
 
-      float highlight = smoothstep(-2.2, 2.2, p.y * 0.7 + p.z * 1.0);
-      col = mix(violet, teal, highlight);
-      col = mix(col, pink, smoothstep(-0.8, 0.8, p.z));
-      col *= 0.78;
+      float infLight = smoothstep(-2.0, 2.0, p.y * 0.6 + p.z * 1.2);
+      col = mix(goldShadow, goldBase, infLight);
+      col = mix(col, goldWarm, smoothstep(-0.8, 0.5, p.z));
+      col = mix(col, goldPeak, smoothstep(0.0, 0.4, p.z) * 0.65);
+      col *= 1.05;
       return p;
     } else {
       // --- INTERCONNECTING PARTICLES: Flowing between DCG and Infinity ---
       float travelT = sin(t * 0.8 + aSeed.y * 12.5) * 0.5 + 0.5;
-      float floatY = sin(t * 0.9 + aSeed.x * 6.28) * 0.08;
+      float floatY = sin(t * 0.9 + aSeed.x * 6.28) * 0.05;
       p.y += floatY;
-      p.z += sin(t * 1.2 + aSeed.y * 6.28) * 0.15 * travelT;
+      p.z += sin(t * 1.2 + aSeed.y * 6.28) * 0.10 * travelT;
 
-      p = rotY(sin(t * 0.22) * 0.15 + uTilt.x * 0.45) * rotX(cos(t * 0.18) * 0.08 + uTilt.y * 0.35) * p;
+      p = rotY(sin(t * 0.22) * 0.10 + uTilt.x * 0.35) * rotX(cos(t * 0.18) * 0.05 + uTilt.y * 0.25) * p;
 
-      col = mix(teal, pink, travelT);
-      col *= 0.92;
+      col = mix(goldWarm, goldPeak, travelT);
+      col *= 1.15;
       return p;
     }
   }
@@ -109,17 +119,17 @@ vec3 role(int k, out vec3 col){
     p = rotY(t * .35 / (.35 + r * .5)) * p;
     p = rotX(.38) * p;
     p.y -= .25;
-    col = mix(pink, blue, smoothstep(0., 1.4, r)); col = mix(col, teal, smoothstep(1.6, 3.4, r));
+    col = mix(goldWarm, goldShadow, smoothstep(0., 1.4, r)); col = mix(col, goldPeak, smoothstep(1.6, 3.4, r));
     return p * .92;
   }
   if (k == 3) {
     vec3 p = rotY(sin(t * .3) * .45 - .35 + uTilt.x) * aModel;
     p = rotX(uTilt.y * .6) * p;
-    col = mix(violet, teal, smoothstep(-1.4, 1.6, aModel.y));
+    col = mix(goldBase, goldPeak, smoothstep(-1.4, 1.6, aModel.y));
     return p;
   }
   vec3 p = k == 2 ? aStars : aClose; p.z += mod(t * .6 + aSeed.x * 12., 12.) - 13.;
-  col = mix(vec3(.75, .85, 1.), teal, aSeed.y);
+  col = mix(goldWarm, goldPeak, aSeed.y);
   return p;
 }
 void main(){
@@ -140,7 +150,7 @@ void main(){
 
   wp.xy += (pushDir * (0.38 + ripple) + swirlDir * 0.22) * fall;
   wp.z += (fall * 0.40) + ripple * 0.5;
-  col = mix(col, teal, clamp(fall * 1.25, 0., 1.));
+  col = mix(col, goldPeak, clamp(fall * 1.25, 0., 1.));
   vec4 mv = viewMatrix * wp;
   gl_Position = projectionMatrix * mv;
   float twinkle = .75 + .25 * sin(uTime * 2. + aSeed.y * 60.);
@@ -214,7 +224,10 @@ export default function ParticleDriftStage({ variant = "drift", set: custom, cla
         uTime: { value: 0 }, uFrom: { value: 0 }, uTo: { value: 0 }, uMix: { value: 0 }, uRing: { value: set.heroRing }, uAssemble: { value: 0 },
         uPointer: { value: new THREE.Vector3(99, 99, 0) }, uPower: { value: 0 }, uTilt: { value: new THREE.Vector2() },
         uSize: { value: small ? 2.8 : 3.3 }, uPR: { value: renderer.getPixelRatio() }, uCalm: { value: reduced ? 0 : 1 },
-        teal: { value: new THREE.Color() }, blue: { value: new THREE.Color() }, violet: { value: new THREE.Color() }, pink: { value: new THREE.Color() },
+        goldPeak: { value: new THREE.Color("#f5e4b8") },
+        goldBase: { value: new THREE.Color("#c5a46d") },
+        goldWarm: { value: new THREE.Color("#dfc28d") },
+        goldShadow: { value: new THREE.Color("#8e7343") },
       },
       vertexShader: VERTEX,
       fragmentShader: FRAGMENT,
@@ -244,11 +257,11 @@ export default function ParticleDriftStage({ variant = "drift", set: custom, cla
       const key = ["--particle-a", "--particle-b", "--particle-c", "--particle-d"].map((n) => cs.getPropertyValue(n)).join();
       if (key === colorKey) return;
       colorKey = key;
-      raw(cs, "--particle-a", u.teal.value);
-      raw(cs, "--particle-b", u.violet.value);
-      raw(cs, "--particle-c", u.pink.value);
-      raw(cs, "--particle-d", u.blue.value);
-      moteMat.color.copy(u.violet.value).lerp(u.blue.value, 0.5);
+      raw(cs, "--particle-a", u.goldPeak.value);
+      raw(cs, "--particle-b", u.goldBase.value);
+      raw(cs, "--particle-c", u.goldWarm.value);
+      raw(cs, "--particle-d", u.goldShadow.value);
+      moteMat.color.copy(u.goldBase.value).lerp(u.goldShadow.value, 0.4);
     };
     readColors();
     const observer = new MutationObserver(readColors);
