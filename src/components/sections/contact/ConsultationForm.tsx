@@ -122,6 +122,7 @@ export default function ConsultationForm({
   const [budget, setBudget] = useState<string>("");
   const [startDate, setStartDate] = useState<string>("");
   const [isAreasOpen, setIsAreasOpen] = useState<boolean>(false);
+  const [activeTab, setActiveTab] = useState<"custom" | "highlevel">("custom");
   const [smsConsentAccount, setSmsConsentAccount] = useState<boolean>(false);
   const [smsConsentPromo, setSmsConsentPromo] = useState<boolean>(false);
 
@@ -177,6 +178,35 @@ export default function ConsultationForm({
 
   return (
     <div className="w-full max-w-[46rem] mx-auto kit-card p-6 sm:p-8 lg:p-12 relative isolate">
+      {showHighLevelEmbed && (
+        <div className="flex justify-center mb-6">
+          <div className="inline-flex border border-border p-1 bg-[color-mix(in_srgb,var(--background)_80%,transparent)]">
+            <button
+              type="button"
+              onClick={() => setActiveTab("custom")}
+              className={`px-4 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-colors ${
+                activeTab === "custom"
+                  ? "bg-accent text-background font-medium"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              Interactive Inquiry Form
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab("highlevel")}
+              className={`px-4 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-colors ${
+                activeTab === "highlevel"
+                  ? "bg-accent text-background font-medium"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              Live HighLevel CRM Form
+            </button>
+          </div>
+        </div>
+      )}
+
       <div className="text-center mb-8">
         <BlurReveal as="p" className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
           CONSULTATION & INQUIRY
@@ -189,7 +219,28 @@ export default function ConsultationForm({
         </BlurReveal>
       </div>
 
-      <BlurReveal as="form" delay={0.2} onSubmit={handleFormSubmit} className="space-y-5">
+      {showHighLevelEmbed && activeTab === "highlevel" ? (
+        <div className="w-full min-h-[750px] bg-background/50 border border-border/60 rounded-sm overflow-hidden p-2">
+          <iframe
+            src="https://api.leadconnectorhq.com/widget/form/BHlpQwrvtlnuMkmt95sj"
+            style={{ width: "100%", height: "800px", border: "none" }}
+            id="inline-BHlpQwrvtlnuMkmt95sj"
+            data-layout="{'id':'INLINE'}"
+            data-trigger-type="alwaysShow"
+            data-trigger-value=""
+            data-activation-type="alwaysActivate"
+            data-activation-value=""
+            data-deactivate-type="neverDeactivate"
+            data-deactivate-value=""
+            data-form-name="Form 1"
+            data-height="800"
+            data-layout-iframe-id="inline-BHlpQwrvtlnuMkmt95sj"
+            data-form-id="BHlpQwrvtlnuMkmt95sj"
+            title="The Dean Consulting Group Live Inquiry Form"
+          />
+        </div>
+      ) : (
+        <BlurReveal as="form" delay={0.2} onSubmit={handleFormSubmit} className="space-y-5">
           {form.honeypot}
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -456,8 +507,9 @@ export default function ConsultationForm({
               : ""}
           </p>
         </BlurReveal>
+      )}
 
-      {showHighLevelEmbed && (
+      {showHighLevelEmbed && activeTab === "custom" && (
         <div className="mt-12 pt-8 border-t border-border/60">
           <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground text-center mb-4">
             Live HighLevel CRM Integration Widget
