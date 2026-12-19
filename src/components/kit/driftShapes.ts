@@ -205,11 +205,11 @@ export const dcgMonogram: DriftBuild = (n) => {
     const pick = rnd();
 
     if (pick < 0.32) {
-      // LETTER D: centered at cx = -1.70, cy = 0.0
+      // LETTER D: centered at cx = -1.60, cy = 0.0
       const sub = rnd();
       if (sub < 0.32) {
         // Vertical left stem of D
-        const x = -2.10 + rnd() * 0.40;
+        const x = -1.95 + rnd() * 0.35;
         const y = (rnd() - 0.5) * 2.40;
         const z = (rnd() - 0.5) * 0.45;
         return [x, y, z];
@@ -217,14 +217,14 @@ export const dcgMonogram: DriftBuild = (n) => {
         // Top and bottom horizontal bars of D
         const capTop = rnd() < 0.5;
         const y = capTop ? 1.20 - rnd() * 0.35 : -1.20 + rnd() * 0.35;
-        const x = -2.10 + rnd() * 0.70;
+        const x = -1.95 + rnd() * 0.70;
         const z = (rnd() - 0.5) * 0.45;
         return [x, y, z];
       } else {
         // Curved D loop arc
         const th = (rnd() - 0.5) * Math.PI;
         const r = 0.72 + Math.cbrt(rnd()) * 0.42;
-        const cx = -1.70;
+        const cx = -1.60;
         const cy = 0.0;
         const x = cx + Math.cos(th) * r;
         const y = cy + Math.sin(th) * (1.20 / 1.14) * r;
@@ -233,14 +233,15 @@ export const dcgMonogram: DriftBuild = (n) => {
         return [x, y, z];
       }
     } else if (pick < 0.64) {
-      // LETTER C: centered at cx = -0.35, cy = 0.0
+      // LETTER C: centered at cx = 0.0, cy = 0.0
+      const cx = 0.0;
       const sub = rnd();
       if (sub < 0.82) {
-        const startAng = 0.72;
-        const endAng = 5.56;
+        // Main C curve opening to the right
+        const startAng = 0.65;
+        const endAng = 5.63;
         const th = startAng + rnd() * (endAng - startAng);
-        const r = 0.74 + Math.cbrt(rnd()) * 0.40;
-        const cx = -0.35;
+        const r = 0.72 + Math.cbrt(rnd()) * 0.40;
         const cy = 0.0;
         const x = cx + Math.cos(th) * r;
         const y = cy + Math.sin(th) * r;
@@ -248,24 +249,24 @@ export const dcgMonogram: DriftBuild = (n) => {
         const z = (rnd() - 0.5) * 0.45 + weave;
         return [x, y, z];
       } else {
-        // C serif terminals
+        // C serif terminals at top-right and bottom-right
         const topTerm = rnd() < 0.5;
-        const cx = 0.35;
         const cy = topTerm ? 0.88 : -0.88;
-        const x = cx + (rnd() - 0.5) * 0.35;
+        const x = cx + 0.45 + (rnd() - 0.5) * 0.30;
         const y = cy + (rnd() - 0.5) * 0.30;
         const z = (rnd() - 0.5) * 0.45 + (topTerm ? -0.12 : 0.12);
         return [x, y, z];
       }
     } else if (pick < 0.96) {
-      // LETTER G: centered at cx = +0.95, cy = 0.0
+      // LETTER G: centered at cx = +1.60, cy = 0.0
+      const cx = 1.60;
       const sub = rnd();
       if (sub < 0.65) {
-        const startAng = 0.75;
-        const endAng = 6.20;
+        // Main G curve opening to the right
+        const startAng = 0.65;
+        const endAng = 5.85;
         const th = startAng + rnd() * (endAng - startAng);
-        const r = 0.74 + Math.cbrt(rnd()) * 0.40;
-        const cx = 0.95;
+        const r = 0.72 + Math.cbrt(rnd()) * 0.40;
         const cy = 0.0;
         const x = cx + Math.cos(th) * r;
         const y = cy + Math.sin(th) * r;
@@ -273,15 +274,15 @@ export const dcgMonogram: DriftBuild = (n) => {
         const z = (rnd() - 0.5) * 0.45 + weave;
         return [x, y, z];
       } else if (sub < 0.85) {
-        // G horizontal spur
-        const x = 0.25 + rnd() * 0.75;
+        // G horizontal spur (pointing inwards into G)
+        const x = cx + 0.15 + rnd() * 0.60;
         const y = -0.15 + (rnd() - 0.5) * 0.28;
         const z = (rnd() - 0.5) * 0.45 + 0.18;
         return [x, y, z];
       } else {
-        // G vertical drop stem
-        const x = 0.75 + (rnd() - 0.5) * 0.25;
-        const y = -0.75 + rnd() * 0.65;
+        // G vertical drop stem (on lower right of G)
+        const x = cx + 0.55 + (rnd() - 0.5) * 0.20;
+        const y = -0.80 + rnd() * 0.95;
         const z = (rnd() - 0.5) * 0.45 + 0.18;
         return [x, y, z];
       }
