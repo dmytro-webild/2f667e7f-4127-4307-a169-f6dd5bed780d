@@ -11,32 +11,36 @@ export default function Layout() {
           navItems={[
             {
               name: "Overview",
-              href: "#home"
+              href: "/#home"
             },
             {
               name: "Ecosystem",
-              href: "#model"
+              href: "/#model"
             },
             {
               name: "Capabilities",
-              href: "#services"
+              href: "/#services"
             },
             {
               name: "Philosophy",
-              href: "#about"
+              href: "/#about"
             },
             {
               name: "Methodology",
-              href: "#process"
+              href: "/#process"
+            },
+            {
+              name: "Plans & Pricing",
+              href: "/pricing"
             },
             {
               name: "FAQ",
-              href: "#faq"
+              href: "/#faq"
             }
           ]}
           primaryButton={{
             text: "Private Consultation",
-            href: "#contact"
+            href: "/#contact"
           }}
         />
       </header>
@@ -90,19 +94,23 @@ export default function Layout() {
               links: [
                 {
                   text: "About DCG",
-                  href: "#about"
+                  href: "/#about"
+                },
+                {
+                  text: "Plans & Pricing",
+                  href: "/pricing"
                 },
                 {
                   text: "Brand Pillars",
-                  href: "#about"
+                  href: "/#about"
                 },
                 {
                   text: "Execution Methodology",
-                  href: "#process"
+                  href: "/#process"
                 },
                 {
                   text: "Key Questions",
-                  href: "#faq"
+                  href: "/#faq"
                 }
               ]
             },
@@ -111,11 +119,11 @@ export default function Layout() {
               links: [
                 {
                   text: "Schedule Consultation",
-                  href: "#contact"
+                  href: "/#contact"
                 },
                 {
                   text: "Client Intake Form",
-                  href: "#contact"
+                  href: "/#contact"
                 }
               ]
             }
