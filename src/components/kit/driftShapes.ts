@@ -2,6 +2,7 @@ import * as THREE from "three";
 import { cloud, type ShapeResult } from "@/components/kit/particleShapes";
 import { globe, sphere } from "@/components/kit/particleShapes/parts";
 import { spread } from "@/components/kit/particleShapes/sample";
+import genref2Data from "./genref-2.json";
 
 export type DriftBuild = (count: number) => Float32Array;
 
@@ -200,43 +201,48 @@ const lattice3: DriftBuild = (n) =>
     2.2,
   );
 
+const infPositions = Float32Array.from((genref2Data as { positions: number[] }).positions);
+const infCount = Math.floor(infPositions.length / 3);
+
 export const dcgInfinitySculpture: DriftBuild = (n) => {
+  let infIdx = 0;
+
   return fill(n, (i) => {
     const slot = i % 10;
 
     if (slot < 5) {
       // =========================================================================
       // 1. DCG LETTERING OUTLINES (50% of particles)
-      // High density, crisp strokes for D, C, G matching reference image
+      // High density, crisp gold strokes for D, C, G sitting closer together
       // =========================================================================
       const pick = rnd();
 
       if (pick < 0.33) {
-        // --- LETTER D: center cx = -1.85 ---
-        const cx = -1.85;
+        // --- LETTER D: center cx = -1.20 ---
+        const cx = -1.20;
         const sub = rnd();
 
         if (sub < 0.30) {
           // Left Vertical Stem of D
-          const x = cx - 0.70 + (rnd() - 0.5) * 0.14;
-          const y = (rnd() - 0.5) * 2.30;
-          const z = (rnd() - 0.5) * 0.20;
+          const x = cx - 0.55 + (rnd() - 0.5) * 0.12;
+          const y = (rnd() - 0.5) * 1.80;
+          const z = 0.05 + (rnd() - 0.5) * 0.15;
           return [x, y, z];
         } else if (sub < 0.45) {
           // Top & Bottom Horizontal Arms of D
           const isTop = rnd() < 0.5;
-          const y = (isTop ? 1.05 : -1.05) + (rnd() - 0.5) * 0.14;
-          const x = cx - 0.70 + rnd() * 0.65;
-          const z = (rnd() - 0.5) * 0.20;
+          const y = (isTop ? 0.90 : -0.90) + (rnd() - 0.5) * 0.12;
+          const x = cx - 0.55 + rnd() * 0.50;
+          const z = 0.05 + (rnd() - 0.5) * 0.15;
           return [x, y, z];
         } else {
           // Outer Curved Bowl of D
           const th = (rnd() - 0.5) * Math.PI;
-          const rX = 0.65 + (rnd() - 0.5) * 0.14;
-          const rY = 1.05 + (rnd() - 0.5) * 0.14;
-          const x = cx - 0.70 + 0.65 + Math.cos(th) * rX;
+          const rX = 0.55 + (rnd() - 0.5) * 0.12;
+          const rY = 0.90 + (rnd() - 0.5) * 0.12;
+          const x = cx - 0.05 + Math.cos(th) * rX;
           const y = Math.sin(th) * rY;
-          const z = (rnd() - 0.5) * 0.20;
+          const z = 0.05 + (rnd() - 0.5) * 0.15;
           return [x, y, z];
         }
       } else if (pick < 0.66) {
@@ -245,15 +251,15 @@ export const dcgInfinitySculpture: DriftBuild = (n) => {
         const startAng = 0.65;
         const endAng = 5.63;
         const th = startAng + rnd() * (endAng - startAng);
-        const rX = 0.85 + (rnd() - 0.5) * 0.14;
-        const rY = 1.08 + (rnd() - 0.5) * 0.14;
+        const rX = 0.65 + (rnd() - 0.5) * 0.12;
+        const rY = 0.90 + (rnd() - 0.5) * 0.12;
         const x = cx + Math.cos(th) * rX;
         const y = Math.sin(th) * rY;
-        const z = (rnd() - 0.5) * 0.20;
+        const z = 0.05 + (rnd() - 0.5) * 0.15;
         return [x, y, z];
       } else {
-        // --- LETTER G: center cx = +1.85 ---
-        const cx = 1.85;
+        // --- LETTER G: center cx = +1.20 ---
+        const cx = 1.20;
         const sub = rnd();
 
         if (sub < 0.60) {
@@ -261,53 +267,57 @@ export const dcgInfinitySculpture: DriftBuild = (n) => {
           const startAng = 0.65;
           const endAng = 5.15;
           const th = startAng + rnd() * (endAng - startAng);
-          const rX = 0.85 + (rnd() - 0.5) * 0.14;
-          const rY = 1.08 + (rnd() - 0.5) * 0.14;
+          const rX = 0.65 + (rnd() - 0.5) * 0.12;
+          const rY = 0.90 + (rnd() - 0.5) * 0.12;
           const x = cx + Math.cos(th) * rX;
           const y = Math.sin(th) * rY;
-          const z = (rnd() - 0.5) * 0.20;
+          const z = 0.05 + (rnd() - 0.5) * 0.15;
           return [x, y, z];
         } else if (sub < 0.80) {
           // Right Vertical Bar of G
-          const x = cx + 0.85 + (rnd() - 0.5) * 0.14;
-          const y = -0.55 + rnd() * 0.55;
-          const z = (rnd() - 0.5) * 0.20;
+          const x = cx + 0.65 + (rnd() - 0.5) * 0.12;
+          const y = -0.45 + rnd() * 0.45;
+          const z = 0.05 + (rnd() - 0.5) * 0.15;
           return [x, y, z];
         } else {
           // Inner Horizontal Crossbar of G
-          const x = cx + 0.15 + rnd() * 0.70;
-          const y = 0.00 + (rnd() - 0.5) * 0.14;
-          const z = (rnd() - 0.5) * 0.20;
+          const x = cx + 0.05 + rnd() * 0.60;
+          const y = 0.00 + (rnd() - 0.5) * 0.12;
+          const z = 0.05 + (rnd() - 0.5) * 0.15;
           return [x, y, z];
         }
       }
     } else if (slot < 9) {
       // =========================================================================
-      // 2. SPHERICAL SPHERE HALO CLOUDS (40% of particles)
-      // Three overlapping dense golden particle clouds enveloping D, C, G
+      // 2. INFINITY SYMBOL PARTICLE FIELD (40% of particles)
+      // Graceful flowing infinity background form sampled from genref-2.json
+      // Sits behind the DCG letters
       // =========================================================================
-      const cPick = rnd();
-      const cx = cPick < 0.33 ? -1.85 : cPick < 0.66 ? 0.00 : 1.85;
+      const baseIdx = (infIdx % infCount) * 3;
+      infIdx++;
 
-      // 3D Gaussian / spherical point distribution centered around (cx, 0, 0)
-      const r = Math.pow(rnd(), 0.55) * 1.55;
-      const th = rnd() * TAU;
-      const ph = Math.acos(2 * rnd() - 1);
+      const rawX = infPositions[baseIdx];
+      const rawY = infPositions[baseIdx + 1];
+      const rawZ = infPositions[baseIdx + 2];
 
-      const x = cx + r * Math.sin(ph) * Math.cos(th) * 1.15;
-      const y = r * Math.sin(ph) * Math.sin(th) * 1.05;
-      const z = r * Math.cos(ph) * 0.65 - 0.2;
+      const scaleX = 3.65;
+      const scaleY = 3.00;
+      const scaleZ = 0.50;
+
+      const dispersion = 0.16;
+      const x = rawX * scaleX + gauss() * dispersion;
+      const y = rawY * scaleY + gauss() * dispersion;
+      const z = -0.38 + rawZ * scaleZ + gauss() * 0.12;
+
       return [x, y, z];
     } else {
       // =========================================================================
       // 3. AMBIENT DRIFTING DUST (10% of particles)
-      // Soft background particles enhancing visual depth & golden halo effect
+      // Soft background particles enhancing visual depth
       // =========================================================================
-      const cPick = rnd();
-      const cx = cPick < 0.33 ? -1.85 : cPick < 0.66 ? 0.00 : 1.85;
-      const x = cx + (rnd() - 0.5) * 3.2;
-      const y = (rnd() - 0.5) * 2.8;
-      const z = (rnd() - 0.5) * 1.5 - 0.4;
+      const x = (rnd() - 0.5) * 7.5;
+      const y = (rnd() - 0.5) * 4.5;
+      const z = -0.80 + (rnd() - 0.5) * 1.2;
       return [x, y, z];
     }
   });
