@@ -72,11 +72,15 @@ export default function PricingPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
             {/* Foundation */}
             <BlurReveal delay={0.1} className="kit-card flex flex-col p-6">
+              <div className="min-h-[1.75rem] mb-2 flex items-center" aria-hidden="true" />
               <span className="font-mono text-[length:var(--text-label)] text-muted-foreground uppercase tracking-wider">FOUNDATION</span>
               <div className="mt-4">
                 <span className="block font-mono text-[length:var(--text-label)] text-muted-foreground uppercase">Starting at</span>
-                <span className="text-[length:var(--text-h2)] font-heading font-light text-foreground block mt-0.5">$675+/month</span>
-                <span className="block mt-1 font-mono text-[length:var(--text-small)] text-accent font-medium">15 hours per month</span>
+                <div className="mt-1 flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 max-w-full">
+                  <span className="text-[clamp(1.2rem,1.5vw,1.85rem)] font-heading font-light text-foreground leading-none tracking-tight whitespace-nowrap">$675+</span>
+                  <span className="text-[clamp(0.6rem,0.75vw,0.925rem)] font-mono text-muted-foreground uppercase tracking-normal opacity-80 whitespace-nowrap">/month</span>
+                </div>
+                <span className="block mt-2 font-mono text-[length:var(--text-small)] text-accent font-medium">15 hours per month</span>
               </div>
               <p className="mt-4 text-[length:var(--text-small)] text-muted-foreground leading-relaxed flex-grow">
                 Reliable, professional support for business owners who need consistent executive, administrative, and operational help without a full-time hire.
@@ -99,14 +103,17 @@ export default function PricingPage() {
 
             {/* Momentum (Featured) */}
             <BlurReveal delay={0.15} className="kit-card relative flex flex-col p-6 border-accent/60 bg-[color-mix(in_srgb,var(--background)_90%,transparent)]">
-              <div className="mb-2">
+              <div className="min-h-[1.75rem] mb-2 flex items-center">
                 <span className="border border-accent/80 bg-accent/10 px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-wider text-accent font-medium">MOST POPULAR</span>
               </div>
               <span className="font-mono text-[length:var(--text-label)] text-accent uppercase tracking-wider">MOMENTUM</span>
               <div className="mt-4">
                 <span className="block font-mono text-[length:var(--text-label)] text-muted-foreground uppercase">Starting at</span>
-                <span className="text-[length:var(--text-h2)] font-heading font-light text-foreground block mt-0.5">$1,350+/month</span>
-                <span className="block mt-1 font-mono text-[length:var(--text-small)] text-accent font-medium">30 hours per month</span>
+                <div className="mt-1 flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 max-w-full">
+                  <span className="text-[clamp(1.2rem,1.5vw,1.85rem)] font-heading font-light text-foreground leading-none tracking-tight whitespace-nowrap">$1,350+</span>
+                  <span className="text-[clamp(0.6rem,0.75vw,0.925rem)] font-mono text-muted-foreground uppercase tracking-normal opacity-80 whitespace-nowrap">/month</span>
+                </div>
+                <span className="block mt-2 font-mono text-[length:var(--text-small)] text-accent font-medium">30 hours per month</span>
               </div>
               <p className="mt-4 text-[length:var(--text-small)] text-muted-foreground leading-relaxed flex-grow">
                 For growing businesses that need consistent, hands-on support across communications, scheduling, operations, and project coordination.
@@ -129,11 +136,15 @@ export default function PricingPage() {
 
             {/* Scale */}
             <BlurReveal delay={0.2} className="kit-card flex flex-col p-6">
+              <div className="min-h-[1.75rem] mb-2 flex items-center" aria-hidden="true" />
               <span className="font-mono text-[length:var(--text-label)] text-muted-foreground uppercase tracking-wider">SCALE</span>
               <div className="mt-4">
                 <span className="block font-mono text-[length:var(--text-label)] text-muted-foreground uppercase">Starting at</span>
-                <span className="text-[length:var(--text-h2)] font-heading font-light text-foreground block mt-0.5">$2,700+/month</span>
-                <span className="block mt-1 font-mono text-[length:var(--text-small)] text-accent font-medium">60 hours per month</span>
+                <div className="mt-1 flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 max-w-full">
+                  <span className="text-[clamp(1.2rem,1.5vw,1.85rem)] font-heading font-light text-foreground leading-none tracking-tight whitespace-nowrap">$2,700+</span>
+                  <span className="text-[clamp(0.6rem,0.75vw,0.925rem)] font-mono text-muted-foreground uppercase tracking-normal opacity-80 whitespace-nowrap">/month</span>
+                </div>
+                <span className="block mt-2 font-mono text-[length:var(--text-small)] text-accent font-medium">60 hours per month</span>
               </div>
               <p className="mt-4 text-[length:var(--text-small)] text-muted-foreground leading-relaxed flex-grow">
                 For businesses scaling quickly that need a dedicated professional managing multiple priorities, operations, and projects simultaneously.
@@ -156,11 +167,15 @@ export default function PricingPage() {
 
             {/* Strategic */}
             <BlurReveal delay={0.25} className="kit-card flex flex-col p-6">
+              <div className="min-h-[1.75rem] mb-2 flex items-center" aria-hidden="true" />
               <span className="font-mono text-[length:var(--text-label)] text-muted-foreground uppercase tracking-wider">STRATEGIC</span>
               <div className="mt-4">
                 <span className="block font-mono text-[length:var(--text-label)] text-muted-foreground uppercase">Starting at</span>
-                <span className="text-[length:var(--text-h2)] font-heading font-light text-foreground block mt-0.5">$3,600+/month</span>
-                <span className="block mt-1 font-mono text-[length:var(--text-small)] text-accent font-medium">80 hours per month</span>
+                <div className="mt-1 flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 max-w-full">
+                  <span className="text-[clamp(1.2rem,1.5vw,1.85rem)] font-heading font-light text-foreground leading-none tracking-tight whitespace-nowrap">$3,600+</span>
+                  <span className="text-[clamp(0.6rem,0.75vw,0.925rem)] font-mono text-muted-foreground uppercase tracking-normal opacity-80 whitespace-nowrap">/month</span>
+                </div>
+                <span className="block mt-2 font-mono text-[length:var(--text-small)] text-accent font-medium">80 hours per month</span>
               </div>
               <p className="mt-4 text-[length:var(--text-small)] text-muted-foreground leading-relaxed flex-grow">
                 For executives and business owners who need a high-level support partner managing the full scope of business operations, projects, and executive functions.
@@ -183,11 +198,15 @@ export default function PricingPage() {
 
             {/* Enterprise */}
             <BlurReveal delay={0.3} className="kit-card flex flex-col p-6">
+              <div className="min-h-[1.75rem] mb-2 flex items-center" aria-hidden="true" />
               <span className="font-mono text-[length:var(--text-label)] text-muted-foreground uppercase tracking-wider">ENTERPRISE</span>
               <div className="mt-4">
                 <span className="block font-mono text-[length:var(--text-label)] text-muted-foreground uppercase">Starting at</span>
-                <span className="text-[length:var(--text-h2)] font-heading font-light text-foreground block mt-0.5">$5,000+/month</span>
-                <span className="block mt-1 font-mono text-[length:var(--text-small)] text-accent font-medium">Custom capacity</span>
+                <div className="mt-1 flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 max-w-full">
+                  <span className="text-[clamp(1.2rem,1.5vw,1.85rem)] font-heading font-light text-foreground leading-none tracking-tight whitespace-nowrap">$5,000+</span>
+                  <span className="text-[clamp(0.6rem,0.75vw,0.925rem)] font-mono text-muted-foreground uppercase tracking-normal opacity-80 whitespace-nowrap">/month</span>
+                </div>
+                <span className="block mt-2 font-mono text-[length:var(--text-small)] text-accent font-medium">Custom capacity</span>
               </div>
               <p className="mt-4 text-[length:var(--text-small)] text-muted-foreground leading-relaxed flex-grow">
                 For organizations that need a fully embedded executive support partner managing complex, multi-layered business functions at scale.
@@ -234,11 +253,15 @@ export default function PricingPage() {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* Starter */}
             <BlurReveal delay={0.1} className="kit-card flex flex-col p-6 lg:p-8">
+              <div className="min-h-[1.75rem] mb-2 flex items-center" aria-hidden="true" />
               <span className="font-mono text-[length:var(--text-label)] text-muted-foreground uppercase tracking-wider">STARTER</span>
               <div className="mt-4">
                 <span className="block font-mono text-[length:var(--text-label)] text-muted-foreground uppercase">Starting at</span>
-                <span className="text-[length:var(--text-h2)] font-heading font-light text-foreground block mt-0.5">$750+/month</span>
-                <span className="block mt-1 font-mono text-[length:var(--text-small)] text-accent font-medium">Up to 8 posts per month</span>
+                <div className="mt-1 flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 max-w-full">
+                  <span className="text-[clamp(1.35rem,1.8vw,2.1rem)] font-heading font-light text-foreground leading-none tracking-tight whitespace-nowrap">$750+</span>
+                  <span className="text-[clamp(0.675rem,0.9vw,1.05rem)] font-mono text-muted-foreground uppercase tracking-normal opacity-80 whitespace-nowrap">/month</span>
+                </div>
+                <span className="block mt-2 font-mono text-[length:var(--text-small)] text-accent font-medium">Up to 8 posts per month</span>
               </div>
               <p className="mt-4 text-[length:var(--text-small)] text-muted-foreground leading-relaxed flex-grow">
                 For businesses establishing their social media presence with consistent, professional content.
@@ -259,14 +282,17 @@ export default function PricingPage() {
 
             {/* Growth (Most Popular) */}
             <BlurReveal delay={0.2} className="kit-card relative flex flex-col p-6 lg:p-8 border-accent/60 bg-[color-mix(in_srgb,var(--background)_90%,transparent)]">
-              <div className="mb-2">
+              <div className="min-h-[1.75rem] mb-2 flex items-center">
                 <span className="border border-accent/80 bg-accent/10 px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-wider text-accent font-medium">MOST POPULAR</span>
               </div>
               <span className="font-mono text-[length:var(--text-label)] text-accent uppercase tracking-wider">GROWTH</span>
               <div className="mt-4">
                 <span className="block font-mono text-[length:var(--text-label)] text-muted-foreground uppercase">Starting at</span>
-                <span className="text-[length:var(--text-h2)] font-heading font-light text-foreground block mt-0.5">$1,250+/month</span>
-                <span className="block mt-1 font-mono text-[length:var(--text-small)] text-accent font-medium">Up to 16 posts per month</span>
+                <div className="mt-1 flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 max-w-full">
+                  <span className="text-[clamp(1.35rem,1.8vw,2.1rem)] font-heading font-light text-foreground leading-none tracking-tight whitespace-nowrap">$1,250+</span>
+                  <span className="text-[clamp(0.675rem,0.9vw,1.05rem)] font-mono text-muted-foreground uppercase tracking-normal opacity-80 whitespace-nowrap">/month</span>
+                </div>
+                <span className="block mt-2 font-mono text-[length:var(--text-small)] text-accent font-medium">Up to 16 posts per month</span>
               </div>
               <p className="mt-4 text-[length:var(--text-small)] text-muted-foreground leading-relaxed flex-grow">
                 For businesses ready to grow their audience with elevated content and active engagement.
@@ -287,11 +313,15 @@ export default function PricingPage() {
 
             {/* Elite */}
             <BlurReveal delay={0.3} className="kit-card flex flex-col p-6 lg:p-8">
+              <div className="min-h-[1.75rem] mb-2 flex items-center" aria-hidden="true" />
               <span className="font-mono text-[length:var(--text-label)] text-muted-foreground uppercase tracking-wider">ELITE</span>
               <div className="mt-4">
                 <span className="block font-mono text-[length:var(--text-label)] text-muted-foreground uppercase">Starting at</span>
-                <span className="text-[length:var(--text-h2)] font-heading font-light text-foreground block mt-0.5">$1,850+/month</span>
-                <span className="block mt-1 font-mono text-[length:var(--text-small)] text-accent font-medium">Up to 24 posts per month</span>
+                <div className="mt-1 flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 max-w-full">
+                  <span className="text-[clamp(1.35rem,1.8vw,2.1rem)] font-heading font-light text-foreground leading-none tracking-tight whitespace-nowrap">$1,850+</span>
+                  <span className="text-[clamp(0.675rem,0.9vw,1.05rem)] font-mono text-muted-foreground uppercase tracking-normal opacity-80 whitespace-nowrap">/month</span>
+                </div>
+                <span className="block mt-2 font-mono text-[length:var(--text-small)] text-accent font-medium">Up to 24 posts per month</span>
               </div>
               <p className="mt-4 text-[length:var(--text-small)] text-muted-foreground leading-relaxed flex-grow">
                 Full-service social media management for businesses that want maximum impact and strategic growth.
