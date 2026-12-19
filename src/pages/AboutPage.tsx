@@ -68,7 +68,7 @@ export default function AboutPage() {
               description: "We work alongside business owners and leadership teams as true partners, dedicated to delivering measurable results, long-term operational resilience, and sustainable growth."
             }
           ]}
-          imageSrc="https://img.b2bpic.net/free-photo/3d-rendering-business-meeting-working-room-office-building_105762-1972.jpg"
+          imageSrc="https://img.b2bpic.net/free-photo/3d-rendering-business-meeting-working-room-office-building_105762-1972.jpg?_wi=1"
           imageAlt="3d rendering business meeting and working room on office building"
         />
       </div>
