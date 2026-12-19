@@ -41,95 +41,39 @@ mat3 rotY(float a){ float c = cos(a), s = sin(a); return mat3(c, 0., -s, 0., 1.,
 mat3 rotX(float a){ float c = cos(a), s = sin(a); return mat3(1., 0., 0., 0., c, s, 0., -s, c); }`;
 
 const VERTEX = `
-attribute vec3 aHero, aGalaxy, aStars, aModel, aClose; attribute vec2 aSeed; attribute vec2 aHeroMeta;
-uniform float uTime, uFrom, uTo, uMix, uPower, uSize, uPR, uCalm, uRing, uAssemble; uniform vec3 uPointer; uniform vec2 uTilt;
-uniform vec3 goldPeak, goldBase, goldWarm, goldShadow;
+attribute vec3 aHero, aGalaxy, aStars, aModel, aClose; attribute vec2 aSeed;
+uniform float uTime, uFrom, uTo, uMix, uPower, uSize, uPR, uCalm, uRing; uniform vec3 uPointer; uniform vec2 uTilt;
+uniform vec3 teal, blue, violet, pink;
 varying vec3 vColor; varying float vAlpha;
 ${NOISE}
 vec3 role(int k, out vec3 col){
   float t = uTime * uCalm;
-  if (k == 0 || k == 4) {
-    vec3 targetP = k == 0 ? aHero : aClose;
-    float assemble = smoothstep(0.0, 1.0, clamp(uAssemble, 0.0, 1.0));
-    vec3 scatterOffset = vec3(
-      sin(aSeed.x * 31.4 + targetP.y * 2.0) * 2.2,
-      cos(aSeed.y * 28.3 + targetP.x * 2.0) * 2.2,
-      sin((aSeed.x + aSeed.y) * 19.1) * 2.8
-    );
-    vec3 p = mix(targetP * 1.6 + scatterOffset, targetP, assemble);
-    
-    float particleType = aHeroMeta.x;
-
-    if (particleType < 0.5) {
-      // --- DCG LETTERING: Facing forward, thick 3D volume, 100% readable ---
-      float floatY = sin(t * 0.7 + aSeed.x * 6.28) * 0.035 * assemble;
-      float floatX = cos(t * 0.5 + aSeed.y * 6.28) * 0.025 * assemble;
-      p.x += floatX;
-      p.y += floatY;
-
-      p = rotY(sin(t * 0.18) * 0.08 + uTilt.x * 0.35) * rotX(cos(t * 0.15) * 0.04 + uTilt.y * 0.25) * p;
-
-      // Rich metallic champagne gold with realistic highlights, shadows and dimensional lighting
-      float lightFactor = smoothstep(-1.8, 1.8, p.y * 0.6 + p.z * 1.4 + p.x * 0.3);
-      float depthFactor = smoothstep(-0.35, 0.35, p.z);
-      
-      col = mix(goldShadow, goldBase, lightFactor);
-      col = mix(col, goldWarm, depthFactor * 0.85);
-      
-      // Metallic specular highlight calculation
-      vec3 norm = normalize(vec3(p.x * 0.15, p.y * 0.15, 1.0));
-      vec3 lightDir = normalize(vec3(0.5, 0.8, 1.2));
-      vec3 halfDir = normalize(lightDir + vec3(0.0, 0.0, 1.0));
-      float spec = pow(max(0.0, dot(norm, halfDir)), 14.0);
-      
-      col = mix(col, goldPeak, spec * 0.65 + smoothstep(0.1, 0.32, p.z) * 0.6);
-      col *= 1.35;
-      return p;
-    } else if (particleType < 1.5) {
-      // --- 3D INFINITY SCULPTURE: Continuous twist, rotation & elegant flow behind DCG ---
-      float infTime = t * 0.45;
-      float twist = sin(p.x * 0.5 + infTime * 1.2) * 0.18;
-
-      p = rotY(sin(infTime * 0.4) * 0.22) * rotX(cos(infTime * 0.3) * 0.12 + twist) * p;
-      p = rotY(uTilt.x * 0.38) * rotX(uTilt.y * 0.28) * p;
-      p.y += sin(t * 0.5 + aSeed.y * 6.28) * 0.03;
-
-      float infLight = smoothstep(-2.0, 2.0, p.y * 0.6 + p.z * 1.2);
-      col = mix(goldShadow, goldBase, infLight);
-      col = mix(col, goldWarm, smoothstep(-0.8, 0.5, p.z));
-      col = mix(col, goldPeak, smoothstep(0.0, 0.4, p.z) * 0.65);
-      col *= 1.05;
-      return p;
-    } else {
-      // --- INTERCONNECTING PARTICLES: Flowing between DCG and Infinity ---
-      float travelT = sin(t * 0.8 + aSeed.y * 12.5) * 0.5 + 0.5;
-      float floatY = sin(t * 0.9 + aSeed.x * 6.28) * 0.05;
-      p.y += floatY;
-      p.z += sin(t * 1.2 + aSeed.y * 6.28) * 0.10 * travelT;
-
-      p = rotY(sin(t * 0.22) * 0.10 + uTilt.x * 0.35) * rotX(cos(t * 0.18) * 0.05 + uTilt.y * 0.25) * p;
-
-      col = mix(goldWarm, goldPeak, travelT);
-      col *= 1.15;
-      return p;
-    }
+  if (k == 0) {
+    vec3 p = aHero;
+    vec3 tc = uRing > 0. ? vec3(normalize(p.xy + 1e-4) * uRing, 0.) : vec3(0.);
+    vec3 n = normalize(p - tc + 1e-4);
+    float w = snoise(p * .6 + vec3(0., 0., t * .25)) * .3 + snoise(p * 1.6 - t * .2) * .09;
+    p += n * w;
+    p = rotY(sin(t * .25) * .35 + uTilt.x) * rotX(.2 + uTilt.y) * p;
+    col = mix(violet, teal, smoothstep(-2.8, 2.6, p.y + p.x * .3));
+    return p;
   }
   if (k == 1) {
     vec3 p = aGalaxy; float r = length(p.xz);
     p = rotY(t * .35 / (.35 + r * .5)) * p;
     p = rotX(.38) * p;
     p.y -= .25;
-    col = mix(goldWarm, goldShadow, smoothstep(0., 1.4, r)); col = mix(col, goldPeak, smoothstep(1.6, 3.4, r));
+    col = mix(pink, blue, smoothstep(0., 1.4, r)); col = mix(col, teal, smoothstep(1.6, 3.4, r));
     return p * .92;
   }
   if (k == 3) {
     vec3 p = rotY(sin(t * .3) * .45 - .35 + uTilt.x) * aModel;
     p = rotX(uTilt.y * .6) * p;
-    col = mix(goldBase, goldPeak, smoothstep(-1.4, 1.6, aModel.y));
+    col = mix(violet, teal, smoothstep(-1.4, 1.6, aModel.y));
     return p;
   }
   vec3 p = k == 2 ? aStars : aClose; p.z += mod(t * .6 + aSeed.x * 12., 12.) - 13.;
-  col = mix(goldWarm, goldPeak, aSeed.y);
+  col = mix(vec3(.75, .85, 1.), teal, aSeed.y);
   return p;
 }
 void main(){
@@ -143,19 +87,14 @@ void main(){
   vec4 wp = modelMatrix * vec4(p, 1.);
   vec3 d = wp.xyz - uPointer; float dist = length(d.xy);
   float fall = exp(-dist * dist * 3.2) * uPower;
-  vec2 pushDir = normalize(d.xy + 1e-4);
-  vec2 swirlDir = vec2(-pushDir.y, pushDir.x);
-  
-  float ripple = sin(dist * 9.0 - uTime * 7.0) * 0.15 * fall;
-
-  wp.xy += (pushDir * (0.38 + ripple) + swirlDir * 0.22) * fall;
-  wp.z += (fall * 0.40) + ripple * 0.5;
-  col = mix(col, goldPeak, clamp(fall * 1.25, 0., 1.));
+  wp.xy += normalize(d.xy + 1e-4) * fall * .16;
+  wp.z += fall * .25;
+  col = mix(col, vec3(1.), clamp(fall * 1.3, 0., 1.));
   vec4 mv = viewMatrix * wp;
   gl_Position = projectionMatrix * mv;
   float twinkle = .75 + .25 * sin(uTime * 2. + aSeed.y * 60.);
-  gl_PointSize = uSize * uPR * (.55 + aSeed.y * .9) * (9. / max(-mv.z, 7.)) * (1. + fall * 1.4);
-  vColor = col * (.85 + .45 * twinkle);
+  gl_PointSize = uSize * uPR * (.55 + aSeed.y * .9) * (9. / max(-mv.z, 7.)) * (1. + fall * 1.5);
+  vColor = col * (.8 + .5 * twinkle);
   vAlpha = (.7 + .5 * aSeed.y) * smoothstep(1.5, 5., -mv.z);
 }`;
 
@@ -198,16 +137,6 @@ export default function ParticleDriftStage({ variant = "drift", set: custom, cla
     for (let i = 0; i < N * 2; i++) seed[i] = Math.random();
     const hero = build(set.hero);
     const stars = build(set.stars);
-    const heroMeta = new Float32Array(N * 2);
-    for (let i = 0; i < N; i++) {
-      const mod = i % 10;
-      let type = 0.0;
-      if (mod >= 4 && mod < 9) type = 1.0;
-      else if (mod === 9) type = 2.0;
-      heroMeta[i * 2] = type;
-      heroMeta[i * 2 + 1] = Math.random();
-    }
-
     const geo = new THREE.BufferGeometry();
     geo.setAttribute("position", new THREE.BufferAttribute(hero, 3));
     geo.setAttribute("aHero", new THREE.BufferAttribute(hero, 3));
@@ -216,18 +145,14 @@ export default function ParticleDriftStage({ variant = "drift", set: custom, cla
     geo.setAttribute("aModel", new THREE.BufferAttribute(build(set.model), 3));
     geo.setAttribute("aClose", new THREE.BufferAttribute(build(set.close), 3));
     geo.setAttribute("aSeed", new THREE.BufferAttribute(seed, 2));
-    geo.setAttribute("aHeroMeta", new THREE.BufferAttribute(heroMeta, 2));
     geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 20);
 
     const mat = new THREE.ShaderMaterial({
       uniforms: {
-        uTime: { value: 0 }, uFrom: { value: 0 }, uTo: { value: 0 }, uMix: { value: 0 }, uRing: { value: set.heroRing }, uAssemble: { value: 0 },
+        uTime: { value: 0 }, uFrom: { value: 0 }, uTo: { value: 0 }, uMix: { value: 0 }, uRing: { value: set.heroRing },
         uPointer: { value: new THREE.Vector3(99, 99, 0) }, uPower: { value: 0 }, uTilt: { value: new THREE.Vector2() },
         uSize: { value: small ? 2.8 : 3.3 }, uPR: { value: renderer.getPixelRatio() }, uCalm: { value: reduced ? 0 : 1 },
-        goldPeak: { value: new THREE.Color("#f5e4b8") },
-        goldBase: { value: new THREE.Color("#c5a46d") },
-        goldWarm: { value: new THREE.Color("#dfc28d") },
-        goldShadow: { value: new THREE.Color("#8e7343") },
+        teal: { value: new THREE.Color() }, blue: { value: new THREE.Color() }, violet: { value: new THREE.Color() }, pink: { value: new THREE.Color() },
       },
       vertexShader: VERTEX,
       fragmentShader: FRAGMENT,
@@ -257,11 +182,11 @@ export default function ParticleDriftStage({ variant = "drift", set: custom, cla
       const key = ["--particle-a", "--particle-b", "--particle-c", "--particle-d"].map((n) => cs.getPropertyValue(n)).join();
       if (key === colorKey) return;
       colorKey = key;
-      raw(cs, "--particle-a", u.goldPeak.value);
-      raw(cs, "--particle-b", u.goldBase.value);
-      raw(cs, "--particle-c", u.goldWarm.value);
-      raw(cs, "--particle-d", u.goldShadow.value);
-      moteMat.color.copy(u.goldBase.value).lerp(u.goldShadow.value, 0.4);
+      raw(cs, "--particle-a", u.teal.value);
+      raw(cs, "--particle-b", u.violet.value);
+      raw(cs, "--particle-c", u.pink.value);
+      raw(cs, "--particle-d", u.blue.value);
+      moteMat.color.copy(u.violet.value).lerp(u.blue.value, 0.5);
     };
     readColors();
     const observer = new MutationObserver(readColors);
@@ -317,14 +242,11 @@ export default function ParticleDriftStage({ variant = "drift", set: custom, cla
     publish({ count: N, frameMs: 0, firstFrame: 0, fps: 0 });
     let frames = 0, acc = 0, firstFrame = 0;
     let pos = 0;
-    let assembleProgress = 0;
     let last = performance.now();
     let raf = 0;
     const frame = (now: number) => {
       const dt = Math.min((now - last) / 1000, 1 / 20);
       last = now;
-      assembleProgress = Math.min(1, assembleProgress + dt * 0.45);
-      u.uAssemble.value = reduced ? 1 : assembleProgress;
       canvas.style.opacity = String(stageHush('[data-drift="none"]'));
       const list = sections();
       const target = listPos(list);
@@ -388,8 +310,7 @@ export default function ParticleDriftStage({ variant = "drift", set: custom, cla
   }, [variant, custom, ready]);
 
   return (
-    <div ref={wrapRef} aria-hidden="true" className={`pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[radial-gradient(ellipse_at_top,#092338_0%,#041624_50%,#020b12_100%)] ${className ?? ""}`}>
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_30%,rgba(197,164,109,0.14)_0%,rgba(197,164,109,0.03)_45%,transparent_75%)]" />
+    <div ref={wrapRef} aria-hidden="true" className={`pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-background ${className ?? ""}`}>
       <div className="drift-aurora absolute inset-0 overflow-hidden">
         <div />
         <div />
