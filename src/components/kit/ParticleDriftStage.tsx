@@ -61,7 +61,7 @@ vec3 role(int k, out vec3 col){
     float particleType = aHeroMeta.x;
 
     if (particleType < 0.5) {
-      // --- DCG LETTERING: Facing forward, thick 3D volume, 100% readable ---
+      // --- DCG LETTERING: Facing forward, crisp high-density gold strokes ---
       float floatY = sin(t * 0.7 + aSeed.x * 6.28) * 0.035 * assemble;
       float floatX = cos(t * 0.5 + aSeed.y * 6.28) * 0.025 * assemble;
       p.x += floatX;
@@ -86,31 +86,29 @@ vec3 role(int k, out vec3 col){
       col *= 1.35;
       return p;
     } else if (particleType < 1.5) {
-      // --- 3D INFINITY SCULPTURE: Continuous twist, rotation & elegant flow behind DCG ---
-      float infTime = t * 0.45;
-      float twist = sin(p.x * 0.5 + infTime * 1.2) * 0.18;
+      // --- BACKGROUND GOLD HALO CLOUDS: Surrounding D, C, G ---
+      float cloudTime = t * 0.35;
+      float floatY = sin(t * 0.4 + aSeed.x * 6.28) * 0.04;
+      p.y += floatY;
 
-      p = rotY(sin(infTime * 0.4) * 0.22) * rotX(cos(infTime * 0.3) * 0.12 + twist) * p;
-      p = rotY(uTilt.x * 0.38) * rotX(uTilt.y * 0.28) * p;
-      p.y += sin(t * 0.5 + aSeed.y * 6.28) * 0.03;
+      p = rotY(sin(cloudTime * 0.25) * 0.12 + uTilt.x * 0.30) * rotX(cos(cloudTime * 0.18) * 0.08 + uTilt.y * 0.20) * p;
 
-      float infLight = smoothstep(-2.0, 2.0, p.y * 0.6 + p.z * 1.2);
-      col = mix(goldShadow, goldBase, infLight);
+      float cloudLight = smoothstep(-2.0, 2.0, p.y * 0.5 + p.z * 1.0);
+      col = mix(goldShadow, goldBase, cloudLight);
       col = mix(col, goldWarm, smoothstep(-0.8, 0.5, p.z));
-      col = mix(col, goldPeak, smoothstep(0.0, 0.4, p.z) * 0.65);
+      col = mix(col, goldPeak, smoothstep(-0.2, 0.4, p.z) * 0.45);
       col *= 1.05;
       return p;
     } else {
-      // --- INTERCONNECTING PARTICLES: Flowing between DCG and Infinity ---
-      float travelT = sin(t * 0.8 + aSeed.y * 12.5) * 0.5 + 0.5;
-      float floatY = sin(t * 0.9 + aSeed.x * 6.28) * 0.05;
+      // --- AMBIENT PARTICLES: Drifting golden dust ---
+      float floatY = sin(t * 0.8 + aSeed.x * 6.28) * 0.05;
       p.y += floatY;
-      p.z += sin(t * 1.2 + aSeed.y * 6.28) * 0.10 * travelT;
+      p.z += sin(t * 1.0 + aSeed.y * 6.28) * 0.08;
 
-      p = rotY(sin(t * 0.22) * 0.10 + uTilt.x * 0.35) * rotX(cos(t * 0.18) * 0.05 + uTilt.y * 0.25) * p;
+      p = rotY(sin(t * 0.2) * 0.08 + uTilt.x * 0.30) * rotX(cos(t * 0.15) * 0.04 + uTilt.y * 0.20) * p;
 
-      col = mix(goldWarm, goldPeak, travelT);
-      col *= 1.15;
+      col = mix(goldWarm, goldPeak, aSeed.y);
+      col *= 1.1;
       return p;
     }
   }
@@ -202,7 +200,7 @@ export default function ParticleDriftStage({ variant = "drift", set: custom, cla
     for (let i = 0; i < N; i++) {
       const mod = i % 10;
       let type = 0.0;
-      if (mod >= 4 && mod < 9) type = 1.0;
+      if (mod >= 5 && mod < 9) type = 1.0;
       else if (mod === 9) type = 2.0;
       heroMeta[i * 2] = type;
       heroMeta[i * 2 + 1] = Math.random();
