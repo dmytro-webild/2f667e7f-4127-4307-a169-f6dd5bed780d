@@ -71,8 +71,8 @@ export default function HomePage() {
                 "Documentation",
                 "Task management"
               ],
-              imageSrc: "photo://executive assistance laptop planner desk office",
-              imageAlt: "Executive assistance workspace with laptop and calendar",
+              imageSrc: "https://img.b2bpic.net/free-photo/businesswoman-working-laptop-sitting-office-suit-waiting-client-preparing-documentation_1258-194476.jpg",
+              imageAlt: "Businesswoman working on laptop sitting in office in suit waiting for client preparing documentation",
               href: "#contact",
               linkText: "Request Consultation"
             },
@@ -88,8 +88,8 @@ export default function HomePage() {
                 "Operational reporting",
                 "Process optimization"
               ],
-              imageSrc: "photo://business operations workflow optimization process management",
-              imageAlt: "Business operations workflow and reporting dashboard",
+              imageSrc: "https://img.b2bpic.net/free-photo/businessperson-s-hand-holding-graph-workplace_23-2147838597.jpg",
+              imageAlt: "Businesspersons hand holding graph at workplace",
               href: "#contact",
               linkText: "Request Consultation"
             },
@@ -105,8 +105,8 @@ export default function HomePage() {
                 "Events",
                 "Accountability"
               ],
-              imageSrc: "photo://corporate team project management boardroom meeting",
-              imageAlt: "Team management and project coordination session",
+              imageSrc: "https://img.b2bpic.net/free-photo/close-up-business-team-working_23-2149271714.jpg",
+              imageAlt: "Close up business team working",
               href: "#contact",
               linkText: "Request Consultation"
             },
@@ -126,8 +126,8 @@ export default function HomePage() {
                 "Advertising creative",
                 "Analytics"
               ],
-              imageSrc: "photo://digital marketing advertising campaign analytics graph",
-              imageAlt: "Marketing advertising analytics graph dashboard",
+              imageSrc: "https://img.b2bpic.net/free-photo/empty-high-end-workspace-with-advanced-tech-tools-enhancing-productivity_482257-119752.jpg",
+              imageAlt: "Empty high end workspace with advanced tech tools enhancing productivity",
               href: "#contact",
               linkText: "Request Consultation"
             },
@@ -143,8 +143,8 @@ export default function HomePage() {
                 "Community management",
                 "Performance reporting"
               ],
-              imageSrc: "photo://content strategy photography video studio media",
-              imageAlt: "Content creation studio and digital media publishing",
+              imageSrc: "https://img.b2bpic.net/free-photo/young-people-creating-new-project_23-2147655920.jpg",
+              imageAlt: "Young people creating new project",
               href: "#contact",
               linkText: "Request Consultation"
             },
@@ -160,8 +160,8 @@ export default function HomePage() {
                 "AI phone solutions",
                 "Platform integrations"
               ],
-              imageSrc: "photo://artificial intelligence automation code tech integration",
-              imageAlt: "AI automation and web technology system",
+              imageSrc: "https://img.b2bpic.net/free-photo/man-safeguarding-servers-against-viruses-using-mockup-computer_482257-123482.jpg",
+              imageAlt: "Man safeguarding servers against viruses using mockup computer",
               href: "#contact",
               linkText: "Request Consultation"
             },
@@ -175,8 +175,8 @@ export default function HomePage() {
                 "Business development",
                 "Scaling strategies"
               ],
-              imageSrc: "photo://corporate strategy consulting business scaling discussion",
-              imageAlt: "Business strategy consulting session",
+              imageSrc: "https://img.b2bpic.net/free-photo/businessman-pointing-laptop_23-2147626441.jpg",
+              imageAlt: "Businessman pointing at laptop",
               href: "#contact",
               linkText: "Request Consultation"
             },
@@ -190,8 +190,8 @@ export default function HomePage() {
                 "Business launches",
                 "Custom projects"
               ],
-              imageSrc: "photo://modern architectural real estate transaction desk",
-              imageAlt: "Real estate operations and specialized business launch",
+              imageSrc: "https://img.b2bpic.net/free-photo/minimalistic-business-desk-arrangement_23-2149073018.jpg",
+              imageAlt: "Minimalistic business desk arrangement",
               href: "#contact",
               linkText: "Request Consultation"
             }
@@ -222,8 +222,8 @@ export default function HomePage() {
               description: "Positioning DCG as a comprehensive business solutions organization. We step into your organization to execute alongside your leadership."
             }
           ]}
-          imageSrc="photo://business executives collaborating modern conference table"
-          imageAlt="DCG executive strategy session"
+          imageSrc="https://img.b2bpic.net/free-photo/happy-multiethnic-employees-applauding-meeting-while-congratulating-each-other_1262-12678.jpg"
+          imageAlt="Happy multiethnic employees applauding at meeting while congratulating each other"
           imageCaption="strategy | operations | growth"
         />
       </div>
@@ -237,29 +237,29 @@ export default function HomePage() {
               quote: "We begin with a deep-dive evaluation of your operational structure, marketing positioning, and growth objectives to design a tailored execution blueprint.",
               name: "Phase 01",
               role: "Strategic Assessment",
-              imageSrc: "photo://strategic business audit planning",
-              imageAlt: "Strategic Assessment"
+              imageSrc: "https://img.b2bpic.net/free-photo/hands-statistics-working-closeup-paperwork-meeting_1418-458.jpg",
+              imageAlt: "hands statistics working closeup paperwork meeting"
             },
             {
               quote: "DCG designs custom executive support, CRM systems, advertising funnels, and automated workflows aligned precisely with your target milestones.",
               name: "Phase 02",
               role: "Solution Architecture",
-              imageSrc: "photo://system design business workflow diagram",
-              imageAlt: "Solution Architecture"
+              imageSrc: "https://img.b2bpic.net/free-photo/product-design-drawing-website-graphic_53876-120423.jpg",
+              imageAlt: "Product Design Drawing Website Graphic"
             },
             {
               quote: "We step directly into your business ecosystem, deploying dedicated support, managing teams, running ad campaigns, and launching technology.",
               name: "Phase 03",
               role: "Turnkey Execution",
-              imageSrc: "photo://corporate team execution in office",
-              imageAlt: "Turnkey Execution"
+              imageSrc: "https://img.b2bpic.net/free-photo/businesspeople-working-with-paper-graph-chart-analysis-business-marketing-plan_23-2147923296.jpg",
+              imageAlt: "Businesspeople working with paper graph chart analysis business marketing plan"
             },
             {
               quote: "Ongoing performance tracking, analytics reporting, and workflow refinement ensure sustained operational scaling and measurable growth.",
               name: "Phase 04",
               role: "Continuous Optimization",
-              imageSrc: "photo://business growth performance reporting graph",
-              imageAlt: "Continuous Optimization"
+              imageSrc: "https://img.b2bpic.net/free-photo/close-up-latest-financial-results-desk_1098-1983.jpg",
+              imageAlt: "Close-up of latest financial results on the desk"
             }
           ]}
         />
