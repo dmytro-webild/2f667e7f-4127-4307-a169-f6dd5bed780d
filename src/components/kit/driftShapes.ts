@@ -29,6 +29,59 @@ const scaled = (positions: Float32Array, s: number) => positions.map((v) => v * 
 
 const gauss = () => (rnd() + rnd() + rnd() - 1.5) / 1.5;
 
+const dcgInfinity: DriftBuild = (n) =>
+  fill(n, (i) => {
+    const ratio = i / n;
+
+    // 40% 3D Infinity Lemniscate Sculpture Loop
+    if (ratio < 0.4) {
+      const t = rnd() * TAU;
+      const denom = 1 + Math.sin(t) ** 2;
+      const scale = 2.4;
+      const x = (scale * Math.cos(t)) / denom;
+      const y = (1.35 * Math.sin(t) * Math.cos(t)) / denom;
+      const z = Math.sin(2 * t) * 0.35;
+      const nx = gauss() * 0.12;
+      const ny = gauss() * 0.12;
+      const nz = gauss() * 0.12;
+      return [x + nx, y + ny, z + nz];
+    }
+
+    // 18% D letterform
+    if (ratio < 0.58) {
+      if (rnd() < 0.38) {
+        const y = (rnd() - 0.5) * 2.2;
+        return [-2.5 + gauss() * 0.06, y, gauss() * 0.08];
+      } else {
+        const a = (rnd() - 0.5) * Math.PI;
+        return [-2.5 + Math.cos(a) * 1.1 + gauss() * 0.06, Math.sin(a) * 1.1 + gauss() * 0.06, gauss() * 0.08];
+      }
+    }
+
+    // 18% C letterform
+    if (ratio < 0.76) {
+      const a = 0.55 + rnd() * (TAU - 1.1);
+      return [0.0 + Math.cos(a) * 1.05 + gauss() * 0.06, Math.sin(a) * 1.05 + gauss() * 0.06, gauss() * 0.08];
+    }
+
+    // 18% G letterform
+    if (ratio < 0.94) {
+      if (rnd() < 0.75) {
+        const a = 0.4 + rnd() * (TAU - 0.85);
+        return [2.0 + Math.cos(a) * 1.05 + gauss() * 0.06, Math.sin(a) * 1.05 + gauss() * 0.06, gauss() * 0.08];
+      } else {
+        const x = 2.0 + rnd() * 1.05;
+        return [x, gauss() * 0.06, gauss() * 0.08];
+      }
+    }
+
+    // 6% Golden particle dust cloud surrounding sculpture
+    const r = 1.8 + Math.pow(rnd(), 0.5) * 1.6;
+    const a = rnd() * TAU;
+    const h = (rnd() - 0.5) * 2.5;
+    return [Math.cos(a) * r, h, Math.sin(a) * r];
+  });
+
 const galaxy: DriftBuild = (n) =>
   fill(n, (i) => {
     const arm = i % 2, rr = Math.pow(rnd(), 0.9) * 4.2;
@@ -200,192 +253,8 @@ const lattice3: DriftBuild = (n) =>
     2.2,
   );
 
-export const dcgInfinitySculpture: DriftBuild = (n) => {
-  return fill(n, (i) => {
-    const slot = i % 10;
-
-    if (slot < 4) {
-      // =========================================================================
-      // 1. DCG LETTERING (40% of particles)
-      // Thick 3D extruded ribbon volumes with realistic depth, volume & clean edges
-      // =========================================================================
-      const pick = rnd();
-
-      if (pick < 0.33) {
-        // --- LETTER D: center cx = -1.84 ---
-        const cx = -1.84;
-        const sub = rnd();
-
-        if (sub < 0.32) {
-          // Left Vertical Spine of D (thick 3D block: width ~0.35, depth ~0.36)
-          const x = cx - 0.72 + rnd() * 0.35;
-          const y = (rnd() - 0.5) * 2.50;
-          const z = (rnd() - 0.5) * 0.36;
-          return [x, y, z];
-        } else if (sub < 0.46) {
-          // Top and Bottom Horizontal Caps of D
-          const isTop = rnd() < 0.5;
-          const y = (isTop ? 1.07 : -1.07) + (rnd() - 0.5) * 0.35;
-          const x = cx - 0.72 + rnd() * 0.85;
-          const z = (rnd() - 0.5) * 0.36;
-          return [x, y, z];
-        } else {
-          // Outer Curved 3D Bowl of D (thick extruded ribbon arc)
-          const th = (rnd() - 0.5) * Math.PI;
-          const wFrac = rnd(); // ribbon width cross-section
-          const rX = 0.65 + wFrac * 0.35;
-          const rY = 1.08 + wFrac * 0.22;
-          const x = cx - 0.72 + 0.85 + Math.cos(th) * rX;
-          const y = Math.sin(th) * rY;
-          const z = (rnd() - 0.5) * 0.34 + Math.cos(th) * 0.08;
-          return [x, y, z];
-        }
-      } else if (pick < 0.66) {
-        // --- LETTER C: center cx = 0.00 ---
-        // Thick 3D extruded arc (open gap on right from 0.65 to 5.63 rad)
-        const cx = 0.00;
-        const sub = rnd();
-
-        if (sub < 0.88) {
-          // Main C Curved Ribbon
-          const startAng = 0.65;
-          const endAng = 5.63;
-          const th = startAng + rnd() * (endAng - startAng);
-          const wFrac = rnd(); // ribbon width
-          const rX = 0.82 + wFrac * 0.36;
-          const rY = 1.05 + wFrac * 0.32;
-          const x = cx + Math.cos(th) * rX;
-          const y = Math.sin(th) * rY;
-          const z = (rnd() - 0.5) * 0.36 + Math.sin(th) * 0.08;
-          return [x, y, z];
-        } else {
-          // Thick C Terminals (top and bottom rounded caps)
-          const isTop = rnd() < 0.5;
-          const th = isTop ? 0.65 : 5.63;
-          const offset = (rnd() - 0.5) * 0.32;
-          const x = cx + Math.cos(th) * 1.00 + offset * 0.2;
-          const y = (isTop ? 1.20 * Math.sin(0.65) : 1.20 * Math.sin(5.63)) + (isTop ? -0.05 : 0.05) + (rnd() - 0.5) * 0.12;
-          const z = (rnd() - 0.5) * 0.36;
-          return [x, y, z];
-        }
-      } else {
-        // --- LETTER G: center cx = +1.84 ---
-        const cx = 1.84;
-        const sub = rnd();
-
-        if (sub < 0.48) {
-          // Outer Arc of G
-          const startAng = 0.65;
-          const endAng = 5.15;
-          const th = startAng + rnd() * (endAng - startAng);
-          const wFrac = rnd();
-          const rX = 0.82 + wFrac * 0.36;
-          const rY = 1.05 + wFrac * 0.32;
-          const x = cx + Math.cos(th) * rX;
-          const y = Math.sin(th) * rY;
-          const z = (rnd() - 0.5) * 0.36 + Math.cos(th) * 0.08;
-          return [x, y, z];
-        } else if (sub < 0.70) {
-          // Vertical Right Wall of G
-          const x = cx + 0.82 + rnd() * 0.36;
-          const y = -1.05 + rnd() * 1.15;
-          const z = (rnd() - 0.5) * 0.36;
-          return [x, y, z];
-        } else if (sub < 0.90) {
-          // Defining Horizontal Inner Crossbar of G
-          const x = cx + 0.15 + rnd() * 0.85;
-          const y = 0.00 + (rnd() - 0.5) * 0.30;
-          const z = (rnd() - 0.5) * 0.34;
-          return [x, y, z];
-        } else {
-          // Inner Downward Spur of G
-          const x = cx + 0.15 + (rnd() - 0.5) * 0.30;
-          const y = -0.32 + rnd() * 0.32;
-          const z = (rnd() - 0.5) * 0.34;
-          return [x, y, z];
-        }
-      }
-    } else if (slot < 9) {
-      // =========================================================================
-      // 2. THREE-DIMENSIONAL INFINITY SCULPTURE (50% of particles)
-      // Substantial, flowing 3D metallic gold ribbon elegantly intertwining behind DCG
-      // Continuous parametric ribbon geometry with 3D twisting cross-section
-      // =========================================================================
-      const u = rnd() * TAU;
-      const sinU = Math.sin(u);
-      const cosU = Math.cos(u);
-      const denom = 1.0 + sinU * sinU;
-
-      // Lemniscate core curve
-      const a = 4.2;
-      const b = 3.6;
-      const cx0 = (a * cosU) / denom;
-      const cy0 = (b * sinU * cosU) / denom;
-
-      // Tangent vector
-      const du = 0.001;
-      const u2 = u + du;
-      const sinU2 = Math.sin(u2);
-      const cosU2 = Math.cos(u2);
-      const denom2 = 1.0 + sinU2 * sinU2;
-      const cx2 = (a * cosU2) / denom2;
-      const cy2 = (b * sinU2 * cosU2) / denom2;
-      const tx = cx2 - cx0;
-      const ty = cy2 - cy0;
-      const tLen = Math.hypot(tx, ty) || 1;
-      const nx = -ty / tLen;
-      const ny = tx / tLen;
-
-      // Intertwining Z depth (behind DCG letters)
-      const cz0 = -0.50 + Math.sin(u * 2.0) * 0.38;
-
-      // Ribbon cross-section: width W ~ 0.44, depth D ~ 0.22
-      const wFrac = (rnd() - 0.5) * 0.44;
-      const dFrac = (rnd() - 0.5) * 0.22;
-      const twist = u * 1.5;
-
-      const cosTw = Math.cos(twist);
-      const sinTw = Math.sin(twist);
-
-      const offsetX = (nx * cosTw) * wFrac;
-      const offsetY = (ny * cosTw) * wFrac;
-      const offsetZ = sinTw * wFrac + dFrac;
-
-      const x = cx0 + offsetX;
-      const y = cy0 + offsetY;
-      const z = cz0 + offsetZ;
-      return [x, y, z];
-    } else {
-      // =========================================================================
-      // 3. INTERCONNECTING / TRAVELING PARTICLES (10% of particles)
-      // Flowing streamlines bridging Infinity ribbon and DCG letters
-      // =========================================================================
-      const flowT = rnd();
-      const letterSelect = rnd();
-      const targetDCGx = (letterSelect < 0.33 ? -1.84 : letterSelect < 0.66 ? 0.00 : 1.84) + (rnd() - 0.5) * 1.4;
-      const targetDCGy = (rnd() - 0.5) * 2.0;
-      const targetDCGz = (rnd() - 0.5) * 0.3;
-
-      const infAngle = flowT * TAU;
-      const denom = 1.0 + Math.sin(infAngle) * Math.sin(infAngle);
-      const targetInfX = (4.0 * Math.cos(infAngle)) / denom;
-      const targetInfY = (3.4 * Math.sin(infAngle) * Math.cos(infAngle)) / denom;
-      const targetInfZ = -0.45 + Math.sin(infAngle * 2.0) * 0.35;
-
-      const blend = rnd();
-      const x = THREE.MathUtils.lerp(targetDCGx, targetInfX, blend) + (rnd() - 0.5) * 0.08;
-      const y = THREE.MathUtils.lerp(targetDCGy, targetInfY, blend) + (rnd() - 0.5) * 0.08;
-      const z = THREE.MathUtils.lerp(targetDCGz, targetInfZ, blend) + (rnd() - 0.5) * 0.08;
-
-      return [x, y, z];
-    }
-  });
-};
-
-export const dcgMonogram = dcgInfinitySculpture;
-
 export const DRIFT_SETS: Record<string, DriftSet> = {
-  drift: { id: "drift", label: "DCG Monogram: 3D interlocking monogram", heroRing: 0, hero: dcgInfinitySculpture, galaxy, stars, model: knot, close: dcgInfinitySculpture },
+  drift: { id: "drift", label: "DCG Infinity particle sculpture", heroRing: 0, hero: dcgInfinity, galaxy, stars, model: knot, close: stars },
   orbit: { id: "orbit", label: "Orbit: sphere, rings, nebula, planet", heroRing: 0, hero: ball, galaxy: rings, stars: nebula, model: planet, close: nebula },
   wave: { id: "wave", label: "Wave: field, helix, grid, ribbon", heroRing: 0, hero: waveField, galaxy: helix, stars: grid, model: ribbon, close: grid },
   prism: { id: "prism", label: "Prism: icosahedron, lattice, crystal, cluster", heroRing: 0, hero: ico, galaxy: lattice, stars: shards, model: crystals, close: shards },
