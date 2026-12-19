@@ -41,15 +41,15 @@ mat3 rotY(float a){ float c = cos(a), s = sin(a); return mat3(c, 0., -s, 0., 1.,
 mat3 rotX(float a){ float c = cos(a), s = sin(a); return mat3(1., 0., 0., 0., c, s, 0., -s, c); }`;
 
 const VERTEX = `
-attribute vec3 aHero, aGalaxy, aStars, aModel, aClose; attribute vec2 aSeed;
+attribute vec3 aHero, aGalaxy, aStars, aModel, aClose; attribute vec2 aSeed; attribute vec2 aHeroMeta;
 uniform float uTime, uFrom, uTo, uMix, uPower, uSize, uPR, uCalm, uRing, uAssemble; uniform vec3 uPointer; uniform vec2 uTilt;
 uniform vec3 teal, blue, violet, pink;
 varying vec3 vColor; varying float vAlpha;
 ${NOISE}
 vec3 role(int k, out vec3 col){
   float t = uTime * uCalm;
-  if (k == 0) {
-    vec3 targetP = aHero;
+  if (k == 0 || k == 4) {
+    vec3 targetP = k == 0 ? aHero : aClose;
     float assemble = smoothstep(0.0, 1.0, clamp(uAssemble, 0.0, 1.0));
     vec3 scatterOffset = vec3(
       sin(aSeed.x * 31.4 + targetP.y * 2.0) * 2.2,
@@ -58,17 +58,51 @@ vec3 role(int k, out vec3 col){
     );
     vec3 p = mix(targetP * 1.6 + scatterOffset, targetP, assemble);
     
-    float floatY = sin(t * 0.7 + aSeed.x * 6.28) * 0.06 * assemble;
-    float floatX = cos(t * 0.5 + aSeed.y * 6.28) * 0.04 * assemble;
-    p.x += floatX;
-    p.y += floatY;
+    float particleType = aHeroMeta.x;
 
-    p = rotY(sin(t * 0.22) * 0.15 + uTilt.x * 0.45) * rotX(cos(t * 0.18) * 0.08 + uTilt.y * 0.35) * p;
+    if (particleType < 0.5) {
+      // --- DCG LETTERING: Facing forward, crisp, 100% readable ---
+      float floatY = sin(t * 0.7 + aSeed.x * 6.28) * 0.06 * assemble;
+      float floatX = cos(t * 0.5 + aSeed.y * 6.28) * 0.04 * assemble;
+      p.x += floatX;
+      p.y += floatY;
 
-    float highlight = smoothstep(-1.8, 1.8, p.y * 0.8 + p.z * 1.2 + p.x * 0.3);
-    col = mix(violet, teal, highlight);
-    col = mix(col, pink, smoothstep(-0.5, 0.5, p.z));
-    return p;
+      p = rotY(sin(t * 0.18) * 0.12 + uTilt.x * 0.40) * rotX(cos(t * 0.15) * 0.06 + uTilt.y * 0.30) * p;
+
+      float highlight = smoothstep(-1.8, 1.8, p.y * 0.8 + p.z * 1.2 + p.x * 0.3);
+      col = mix(violet, teal, highlight);
+      col = mix(col, pink, smoothstep(-0.5, 0.5, p.z));
+      col *= 1.20;
+      return p;
+    } else if (particleType < 1.5) {
+      // --- 3D INFINITY SCULPTURE: Gentle oscillating drift motion, twist & flow ---
+      float infTime = t * 0.45;
+      float angleY = sin(infTime * 0.5) * 0.24 + cos(infTime * 0.3) * 0.08;
+      float angleX = sin(infTime * 0.4) * 0.12;
+      float twist = sin(p.x * 0.6 + infTime * 1.2) * 0.20;
+
+      p = rotY(angleY) * rotX(angleX + twist) * p;
+      p = rotY(uTilt.x * 0.45) * rotX(uTilt.y * 0.35) * p;
+      p.y += sin(t * 0.6 + aSeed.y * 6.28) * 0.04;
+
+      float highlight = smoothstep(-2.2, 2.2, p.y * 0.7 + p.z * 1.0);
+      col = mix(violet, teal, highlight);
+      col = mix(col, pink, smoothstep(-0.8, 0.8, p.z));
+      col *= 0.78;
+      return p;
+    } else {
+      // --- INTERCONNECTING PARTICLES: Flowing between DCG and Infinity ---
+      float travelT = sin(t * 0.8 + aSeed.y * 12.5) * 0.5 + 0.5;
+      float floatY = sin(t * 0.9 + aSeed.x * 6.28) * 0.08;
+      p.y += floatY;
+      p.z += sin(t * 1.2 + aSeed.y * 6.28) * 0.15 * travelT;
+
+      p = rotY(sin(t * 0.22) * 0.15 + uTilt.x * 0.45) * rotX(cos(t * 0.18) * 0.08 + uTilt.y * 0.35) * p;
+
+      col = mix(teal, pink, travelT);
+      col *= 0.92;
+      return p;
+    }
   }
   if (k == 1) {
     vec3 p = aGalaxy; float r = length(p.xz);
@@ -98,12 +132,15 @@ void main(){
   vec3 col = mix(ca, cb, local);
   vec4 wp = modelMatrix * vec4(p, 1.);
   vec3 d = wp.xyz - uPointer; float dist = length(d.xy);
-  float fall = exp(-dist * dist * 3.0) * uPower;
+  float fall = exp(-dist * dist * 3.2) * uPower;
   vec2 pushDir = normalize(d.xy + 1e-4);
   vec2 swirlDir = vec2(-pushDir.y, pushDir.x);
-  wp.xy += (pushDir * 0.35 + swirlDir * 0.20) * fall;
-  wp.z += fall * 0.32;
-  col = mix(col, teal, clamp(fall * 1.2, 0., 1.));
+  
+  float ripple = sin(dist * 9.0 - uTime * 7.0) * 0.15 * fall;
+
+  wp.xy += (pushDir * (0.38 + ripple) + swirlDir * 0.22) * fall;
+  wp.z += (fall * 0.40) + ripple * 0.5;
+  col = mix(col, teal, clamp(fall * 1.25, 0., 1.));
   vec4 mv = viewMatrix * wp;
   gl_Position = projectionMatrix * mv;
   float twinkle = .75 + .25 * sin(uTime * 2. + aSeed.y * 60.);
@@ -151,6 +188,16 @@ export default function ParticleDriftStage({ variant = "drift", set: custom, cla
     for (let i = 0; i < N * 2; i++) seed[i] = Math.random();
     const hero = build(set.hero);
     const stars = build(set.stars);
+    const heroMeta = new Float32Array(N * 2);
+    for (let i = 0; i < N; i++) {
+      const mod = i % 10;
+      let type = 0.0;
+      if (mod >= 4 && mod < 9) type = 1.0;
+      else if (mod === 9) type = 2.0;
+      heroMeta[i * 2] = type;
+      heroMeta[i * 2 + 1] = Math.random();
+    }
+
     const geo = new THREE.BufferGeometry();
     geo.setAttribute("position", new THREE.BufferAttribute(hero, 3));
     geo.setAttribute("aHero", new THREE.BufferAttribute(hero, 3));
@@ -159,6 +206,7 @@ export default function ParticleDriftStage({ variant = "drift", set: custom, cla
     geo.setAttribute("aModel", new THREE.BufferAttribute(build(set.model), 3));
     geo.setAttribute("aClose", new THREE.BufferAttribute(build(set.close), 3));
     geo.setAttribute("aSeed", new THREE.BufferAttribute(seed, 2));
+    geo.setAttribute("aHeroMeta", new THREE.BufferAttribute(heroMeta, 2));
     geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 20);
 
     const mat = new THREE.ShaderMaterial({
