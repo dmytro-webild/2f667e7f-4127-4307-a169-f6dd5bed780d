@@ -2,7 +2,6 @@ import HeroDrift from "@/components/sections/hero/HeroDrift";
 import AboutParticleShape from "@/components/sections/about/AboutParticleShape";
 import ServicesTiltCards from "@/components/sections/features/ServicesTiltCards";
 import AboutLitStatement from "@/components/sections/about/AboutLitStatement";
-import TestimonialPaperCarousel from "@/components/sections/testimonial/TestimonialPaperCarousel";
 import FaqPaperAccordion from "@/components/sections/faq/FaqPaperAccordion";
 import ConsultationForm from "@/components/sections/contact/ConsultationForm";
 import ParticleDriftStage from "@/components/kit/ParticleDriftStage";
@@ -47,7 +46,7 @@ export default function HomePage() {
           touchHint="Drag to inspect"
           primaryButton={{
             text: "Explore Capabilities",
-            href: "#services"
+            href: "/services"
           }}
         />
       </div>
@@ -208,13 +207,6 @@ export default function HomePage() {
           ]}
           imageSrc="https://img.b2bpic.net/free-photo/3d-rendering-business-meeting-working-room-office-building_105762-1972.jpg"
           imageAlt="3d rendering business meeting and working room on office building"
-        />
-      </div>
-
-      <div id="testimonials" data-webild-section="TestimonialPaperCarousel" data-webild-section-id="TestimonialPaperCarousel-1" data-section="testimonials">
-        <TestimonialPaperCarousel
-          tag="Client Partners"
-          title="Trusted by Growth Leaders"
         />
       </div>
 

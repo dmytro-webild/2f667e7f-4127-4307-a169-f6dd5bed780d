@@ -10,36 +10,32 @@ export default function Layout() {
           brand="The Dean Consulting Group"
           navItems={[
             {
-              name: "Overview",
-              href: "/#home"
+              name: "Home",
+              href: "/"
             },
             {
-              name: "Ecosystem",
-              href: "/#model"
-            },
-            {
-              name: "Capabilities",
-              href: "/#services"
-            },
-            {
-              name: "Philosophy",
-              href: "/#about"
+              name: "Services",
+              href: "/services"
             },
             {
               name: "Plans & Pricing",
               href: "/pricing"
             },
             {
-              name: "Let's Talk",
-              href: "/contact"
+              name: "Full Scale",
+              href: "/full-scale"
             },
             {
-              name: "FAQ",
-              href: "/#faq"
+              name: "About",
+              href: "/about"
+            },
+            {
+              name: "Let's Talk",
+              href: "/contact"
             }
           ]}
           primaryButton={{
-            text: "Private Consultation",
+            text: "Schedule a Private Consultation",
             href: "/contact"
           }}
         />
@@ -50,80 +46,93 @@ export default function Layout() {
       <footer data-webild-section="Footer" data-section="footer">
         <FooterDrift
           brand="The Dean Consulting Group"
-          note="Strategy | Operations | Growth. We Don't Just Advise. We Execute."
+          note="Strategy | Operations | Growth."
+          headline="Let's Build What's Next Together."
           columns={[
             {
-              title: "Capabilities",
+              title: "Navigation",
               links: [
                 {
-                  text: "Executive & Admin Support",
-                  href: "/#services"
+                  text: "Home",
+                  href: "/"
                 },
                 {
-                  text: "Operations & Systems",
-                  href: "/#services"
-                },
-                {
-                  text: "Project & Team Management",
-                  href: "/#services"
-                },
-                {
-                  text: "Marketing & Advertising",
-                  href: "/#services"
-                },
-                {
-                  text: "Social Media & Content",
-                  href: "/#services"
-                },
-                {
-                  text: "AI, Automation & Tech",
-                  href: "/#services"
-                },
-                {
-                  text: "Business Consulting",
-                  href: "/#services"
-                },
-                {
-                  text: "Specialized Support",
-                  href: "/#services"
-                }
-              ]
-            },
-            {
-              title: "Organization",
-              links: [
-                {
-                  text: "About DCG",
-                  href: "/#about"
+                  text: "Services",
+                  href: "/services"
                 },
                 {
                   text: "Plans & Pricing",
                   href: "/pricing"
                 },
                 {
-                  text: "Brand Pillars",
-                  href: "/#about"
+                  text: "Full Scale Partnership",
+                  href: "/full-scale"
                 },
                 {
-                  text: "Execution Methodology",
-                  href: "/contact#what-to-expect"
+                  text: "About DCG",
+                  href: "/about"
                 },
                 {
-                  text: "Key Questions",
-                  href: "/#faq"
+                  text: "Let's Talk",
+                  href: "/contact"
                 }
               ]
             },
             {
-              title: "Consultation",
+              title: "Primary Capabilities",
               links: [
                 {
-                  text: "Schedule Consultation",
+                  text: "Executive & Admin Support",
+                  href: "/services#capabilities"
+                },
+                {
+                  text: "Operations & Systems",
+                  href: "/services#capabilities"
+                },
+                {
+                  text: "Project & Team Management",
+                  href: "/services#capabilities"
+                },
+                {
+                  text: "Marketing & Advertising",
+                  href: "/services#capabilities"
+                },
+                {
+                  text: "Social Media & Content",
+                  href: "/services#capabilities"
+                },
+                {
+                  text: "AI, Automation & Tech",
+                  href: "/services#capabilities"
+                },
+                {
+                  text: "Business Consulting",
+                  href: "/services#capabilities"
+                },
+                {
+                  text: "Specialized Support",
+                  href: "/services#capabilities"
+                }
+              ]
+            },
+            {
+              title: "Consultation & Legal",
+              links: [
+                {
+                  text: "Schedule a Private Consultation",
                   href: "/contact"
                 },
                 {
                   text: "Client Inquiry Form",
                   href: "/contact"
+                },
+                {
+                  text: "Privacy Policy",
+                  href: "/privacy"
+                },
+                {
+                  text: "Terms of Use",
+                  href: "/terms"
                 }
               ]
             }
