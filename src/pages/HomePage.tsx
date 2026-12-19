@@ -104,8 +104,8 @@ export default function HomePage() {
                 "Events & logistics",
                 "Accountability"
               ],
-              imageSrc: "https://img.b2bpic.net/free-photo/side-view-business-people-office_23-2149348123.jpg",
-              imageAlt: "Side view business people in office",
+              imageSrc: "https://img.b2bpic.net/free-photo/multinational-business-colleagues-working-together_1163-5308.jpg",
+              imageAlt: "Multinational business colleagues working together",
               href: "/contact?plan=Custom Project: Team Buildout",
               linkText: "Request Consultation"
             },
@@ -121,8 +121,8 @@ export default function HomePage() {
                 "Lead funnels",
                 "Ad creative & analytics"
               ],
-              imageSrc: "https://img.b2bpic.net/free-photo/marketing-strategy-planning-strategy-concept_53876-124976.jpg",
-              imageAlt: "Marketing strategy planning concept",
+              imageSrc: "https://img.b2bpic.net/free-photo/medium-shot-colleagues-working-office_23-2149362922.jpg",
+              imageAlt: "Medium shot colleagues working at office",
               href: "/contact?plan=Marketing & Advertising (Custom Engagement)",
               linkText: "Request Consultation"
             },
@@ -137,8 +137,8 @@ export default function HomePage() {
                 "Community management",
                 "Performance reporting"
               ],
-              imageSrc: "https://img.b2bpic.net/free-photo/medium-shot-woman-recording-vlog_23-2149023773.jpg",
-              imageAlt: "Woman recording vlog",
+              imageSrc: "https://img.b2bpic.net/free-photo/portrait-young-woman-with-smartphone-headphones-waving-hand-mobile-phone-camera-live_1258-253566.jpg",
+              imageAlt: "Portrait of young woman with smartphone and headphones waving hand at mobile phone camera live",
               href: "/contact?plan=Social Media: Growth ($1,250+/month)",
               linkText: "Request Consultation"
             },
@@ -153,8 +153,8 @@ export default function HomePage() {
                 "AI assistants",
                 "AI phone solutions"
               ],
-              imageSrc: "https://img.b2bpic.net/free-photo/programming-background-with-person-working-with-codes-computer_23-2150010125.jpg",
-              imageAlt: "Programming background with person working with codes on computer",
+              imageSrc: "https://img.b2bpic.net/free-photo/black-technician-home-office-looks-ui-computer-monitor_482257-126283.jpg",
+              imageAlt: "Black technician in home office looks at UI on computer monitor",
               href: "/contact?plan=Systems & Automation: Advanced (Custom Pricing)",
               linkText: "Request Consultation"
             },
@@ -168,8 +168,8 @@ export default function HomePage() {
                 "Business development",
                 "Scaling strategies"
               ],
-              imageSrc: "https://img.b2bpic.net/free-photo/group-diverse-people-having-business-meeting_53876-25060.jpg",
-              imageAlt: "Group of diverse people having business meeting",
+              imageSrc: "https://img.b2bpic.net/free-photo/group-diverse-people-having-business-meeting_53876-25084.jpg",
+              imageAlt: "Group of diverse people having a business meeting",
               href: "/contact?plan=Custom Project: Business Process Audit",
               linkText: "Request Consultation"
             },
@@ -183,8 +183,8 @@ export default function HomePage() {
                 "Client intake & onboarding",
                 "Custom initiatives"
               ],
-              imageSrc: "https://img.b2bpic.net/free-photo/modern-real-estate-concept_23-2148866763.jpg",
-              imageAlt: "Modern real estate concept",
+              imageSrc: "https://img.b2bpic.net/free-photo/business-meeting-working-room-office-building_105762-1793.jpg",
+              imageAlt: "business meeting and working room on office building",
               href: "/contact?plan=FULL SCALE — Flagship Partnership",
               linkText: "Request Consultation"
             }
@@ -206,8 +206,8 @@ export default function HomePage() {
               description: "From executive administration and SOP playbooks to multi-channel marketing, CRM automation, and AI-driven tech, we build and run the operational engines that allow leadership to lead."
             }
           ]}
-          imageSrc="https://img.b2bpic.net/free-photo/modern-office-space-with-desks-chairs_23-2149309650.jpg"
-          imageAlt="Modern office space with desks and chairs"
+          imageSrc="https://img.b2bpic.net/free-photo/3d-rendering-business-meeting-working-room-office-building_105762-1972.jpg"
+          imageAlt="3d rendering business meeting and working room on office building"
         />
       </div>
 
