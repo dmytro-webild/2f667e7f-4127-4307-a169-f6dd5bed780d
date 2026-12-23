@@ -2,10 +2,18 @@ import BlurReveal from "@/components/kit/BlurReveal";
 import ParticleDriftStage from "@/components/kit/ParticleDriftStage";
 import ServicesTiltCards from "@/components/sections/features/ServicesTiltCards";
 import FaqPaperAccordion from "@/components/sections/faq/FaqPaperAccordion";
+import SEO from "@/components/SEO";
 
 export default function ServicesPage() {
   return (
     <>
+      <SEO
+        title="Comprehensive Business Solutions & Executive Services | The Dean Consulting Group"
+        description="Explore DCG's enterprise service categories: Executive Support, Business Operations, Project Management, Marketing, Social Media, AI & Automation, Consulting, and Specialized Real Estate Support."
+        keywords="business consulting services, executive virtual assistant, business operations architecture, digital marketing, AI business automation, CRM solutions, real estate operations"
+        canonicalPath="/services"
+      />
+
       <ParticleDriftStage variant="drift" />
 
       {/* Hero Section */}
@@ -56,8 +64,8 @@ export default function ServicesPage() {
               ],
               imageSrc: "https://img.b2bpic.net/free-photo/businesswoman-working-laptop-sitting-office-suit-waiting-client-preparing-documentation_1258-194476.jpg?_wi=2",
               imageAlt: "Businesswoman working on laptop sitting in office in suit waiting for client preparing documentation",
-              href: "/contact?plan=Dedicated Support: Foundation ($675+/month)",
-              linkText: "Request Consultation"
+              href: "/services/executive-support",
+              linkText: "Learn More & Request Consultation →"
             },
             {
               title: "Operations & Systems",
@@ -74,8 +82,8 @@ export default function ServicesPage() {
               ],
               imageSrc: "https://img.b2bpic.net/free-photo/businessperson-s-hand-holding-graph-workplace_23-2147838597.jpg?_wi=2",
               imageAlt: "Businesspersons hand holding graph at workplace",
-              href: "/contact?plan=Systems & Automation: Foundation (Custom Pricing)",
-              linkText: "Request Consultation"
+              href: "/services/operations-systems",
+              linkText: "Learn More & Request Consultation →"
             },
             {
               title: "Project & Team Management",
@@ -90,8 +98,8 @@ export default function ServicesPage() {
               ],
               imageSrc: "https://img.b2bpic.net/free-photo/multinational-business-colleagues-working-together_1163-5308.jpg?_wi=2",
               imageAlt: "Multinational business colleagues working together",
-              href: "/contact?plan=Custom Project: Team Buildout",
-              linkText: "Request Consultation"
+              href: "/services/project-management",
+              linkText: "Learn More & Request Consultation →"
             },
             {
               title: "Marketing & Advertising",
@@ -108,8 +116,8 @@ export default function ServicesPage() {
               ],
               imageSrc: "https://img.b2bpic.net/free-photo/medium-shot-colleagues-working-office_23-2149362922.jpg?_wi=2",
               imageAlt: "Medium shot colleagues working at office",
-              href: "/contact?plan=Marketing & Advertising (Custom Engagement)",
-              linkText: "Request Consultation"
+              href: "/services/marketing-advertising",
+              linkText: "Learn More & Request Consultation →"
             },
             {
               title: "Social Media & Content",
@@ -124,8 +132,8 @@ export default function ServicesPage() {
               ],
               imageSrc: "https://img.b2bpic.net/free-photo/portrait-young-woman-with-smartphone-headphones-waving-hand-mobile-phone-camera-live_1258-253566.jpg?_wi=2",
               imageAlt: "Portrait of young woman with smartphone and headphones waving hand at mobile phone camera live",
-              href: "/contact?plan=Social Media: Growth ($1,250+/month)",
-              linkText: "Request Consultation"
+              href: "/services/social-media-content",
+              linkText: "Learn More & Request Consultation →"
             },
             {
               title: "AI, Automation & Technology",
@@ -140,8 +148,8 @@ export default function ServicesPage() {
               ],
               imageSrc: "https://img.b2bpic.net/free-photo/black-technician-home-office-looks-ui-computer-monitor_482257-126283.jpg?_wi=2",
               imageAlt: "Black technician in home office looks at UI on computer monitor",
-              href: "/contact?plan=Systems & Automation: Advanced (Custom Pricing)",
-              linkText: "Request Consultation"
+              href: "/services/ai-automation-technology",
+              linkText: "Learn More & Request Consultation →"
             },
             {
               title: "Business Consulting & Growth",
@@ -155,8 +163,8 @@ export default function ServicesPage() {
               ],
               imageSrc: "https://img.b2bpic.net/free-photo/group-diverse-people-having-business-meeting_53876-25084.jpg?_wi=2",
               imageAlt: "Group of diverse people having a business meeting",
-              href: "/contact?plan=Custom Project: Business Process Audit",
-              linkText: "Request Consultation"
+              href: "/services/business-consulting",
+              linkText: "Learn More & Request Consultation →"
             },
             {
               title: "Specialized Support",
@@ -170,8 +178,8 @@ export default function ServicesPage() {
               ],
               imageSrc: "https://img.b2bpic.net/free-photo/business-meeting-working-room-office-building_105762-1793.jpg?_wi=2",
               imageAlt: "business meeting and working room on office building",
-              href: "/contact?plan=FULL SCALE — Flagship Partnership",
-              linkText: "Request Consultation"
+              href: "/services/specialized-support",
+              linkText: "Learn More & Request Consultation →"
             }
           ]}
         />

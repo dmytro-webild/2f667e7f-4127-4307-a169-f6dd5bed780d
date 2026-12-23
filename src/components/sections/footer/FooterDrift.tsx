@@ -63,7 +63,15 @@ export default function FooterDrift({
         {copyright && (
           <div className="col-span-2 border-t border-border pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 font-mono text-[length:var(--text-label)] text-muted-foreground lg:col-span-4">
             <p>{copyright}</p>
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-3 sm:gap-4 flex-wrap">
+              <button
+                type="button"
+                onClick={() => window.openDcgPrivacyChoices?.()}
+                className="hover:text-foreground underline transition-colors font-mono cursor-pointer"
+              >
+                Privacy choices
+              </button>
+              <span>·</span>
               <a href="/privacy" className="hover:text-foreground">Privacy Policy</a>
               <span>·</span>
               <a href="/terms" className="hover:text-foreground">Terms of Use</a>

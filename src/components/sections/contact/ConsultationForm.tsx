@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, type FormEvent } from "react";
 import BlurReveal from "@/components/kit/BlurReveal";
 import { useSiteForm } from "@/components/kit/submitForm";
+import { trackGenerateLead } from "@/utils/analytics";
 
 const AREAS_OF_INTEREST = [
   "Executive Assistance",
@@ -128,7 +129,10 @@ export default function ConsultationForm({
 
   const areasDropdownRef = useRef<HTMLDivElement>(null);
 
-  const form = useSiteForm(() => {});
+  // Form submission callback triggers generate_lead only after confirmed success
+  const form = useSiteForm(() => {
+    trackGenerateLead("interactive_custom_form");
+  });
 
   useEffect(() => {
     if (initialPlan) {
@@ -154,6 +158,33 @@ export default function ConsultationForm({
     };
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  // Listen for HighLevel iframe form submission success message
+  useEffect(() => {
+    const handleMessage = (event: MessageEvent) => {
+      try {
+        const data = typeof event.data === "string" ? JSON.parse(event.data) : event.data;
+        if (
+          data &&
+          (data.type === "form-submitted" ||
+            data.type === "HL_FORM_SUBMITTED" ||
+            data.event === "form_submit" ||
+            data.form_submit === true ||
+            data.formId === "BHlpQwrvtlnuMkmt95sj")
+        ) {
+          trackGenerateLead("highlevel_crm_iframe");
+        }
+      } catch {
+        // Safe catch for non-JSON string messages
+        if (typeof event.data === "string" && (event.data.includes("form-submitted") || event.data.includes("HL_FORM_SUBMITTED"))) {
+          trackGenerateLead("highlevel_crm_iframe");
+        }
+      }
+    };
+
+    window.addEventListener("message", handleMessage);
+    return () => window.removeEventListener("message", handleMessage);
   }, []);
 
   useEffect(() => {
@@ -480,11 +511,11 @@ export default function ConsultationForm({
 
             <p className="font-sans text-[11px] text-muted-foreground leading-normal pt-1">
               By submitting this form, you agree to our{" "}
-              <a href="#privacy" className="underline text-foreground hover:text-accent">
+              <a href="/privacy" className="underline text-foreground hover:text-accent">
                 Privacy Policy
               </a>{" "}
               and{" "}
-              <a href="#terms" className="underline text-foreground hover:text-accent">
+              <a href="/terms" className="underline text-foreground hover:text-accent">
                 Terms of Service
               </a>
               . All inquiries are securely processed through our integrated CRM workflows.

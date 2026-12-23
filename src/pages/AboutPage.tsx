@@ -2,10 +2,18 @@ import BlurReveal from "@/components/kit/BlurReveal";
 import ParticleDriftStage from "@/components/kit/ParticleDriftStage";
 import AboutParticleShape from "@/components/sections/about/AboutParticleShape";
 import AboutLitStatement from "@/components/sections/about/AboutLitStatement";
+import SEO from "@/components/SEO";
 
 export default function AboutPage() {
   return (
     <>
+      <SEO
+        title="About The Dean Consulting Group | Strategy, Operations & Business Growth"
+        description="Learn about The Dean Consulting Group (DCG) — a multidisciplinary business solutions organization bridging the gap between strategic vision and day-to-day operational execution."
+        keywords="about the dean consulting group, business consulting firm, strategy and operations, enterprise execution, U.S. executive support team"
+        canonicalPath="/about"
+      />
+
       <ParticleDriftStage variant="drift" />
 
       {/* Hero Section */}

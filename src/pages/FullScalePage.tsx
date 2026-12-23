@@ -3,10 +3,18 @@ import ParticleDriftStage from "@/components/kit/ParticleDriftStage";
 import UnifiedDepartmentSculpture from "@/components/sections/pricing/UnifiedDepartmentSculpture";
 import ConsultationForm from "@/components/sections/contact/ConsultationForm";
 import FaqPaperAccordion from "@/components/sections/faq/FaqPaperAccordion";
+import SEO from "@/components/SEO";
 
 export default function FullScalePage() {
   return (
     <>
+      <SEO
+        title="Full Scale Partnership | Turnkey Business Operations & Growth | The DCG Team"
+        description="Full Scale combines executive assistance, operations, project management, marketing, social media, CRM, AI, automation, and digital infrastructure into one integrated partnership."
+        keywords="full scale partnership, business operations, turnkey business solutions, executive assistance, CRM automation, digital marketing, business growth partner"
+        canonicalPath="/full-scale"
+      />
+
       <ParticleDriftStage variant="drift" />
 
       {/* Hero Section */}
