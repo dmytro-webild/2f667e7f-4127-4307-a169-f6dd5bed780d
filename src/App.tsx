@@ -5,7 +5,7 @@ import { routes } from './routes'
 import Layout from './components/Layout'
 import { reportRenderStatus } from './components/kit/renderStatus'
 
-const pages = import.meta.glob('./pages/*.tsx')
+const pages = import.meta.glob('./pages/**/*.tsx')
 
 function getPageComponent(pageFile: string) {
   const key = `./pages/${pageFile}.tsx`

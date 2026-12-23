@@ -2,10 +2,18 @@ import BlurReveal from "@/components/kit/BlurReveal";
 import ParticleDriftStage from "@/components/kit/ParticleDriftStage";
 import ConsultationForm from "@/components/sections/contact/ConsultationForm";
 import FaqPaperAccordion from "@/components/sections/faq/FaqPaperAccordion";
+import SEO from "@/components/SEO";
 
 export default function ContactPage() {
   return (
     <>
+      <SEO
+        title="Schedule a Private Consultation | The Dean Consulting Group"
+        description="Schedule a private strategy and operational consultation with The Dean Consulting Group. High-touch discovery for executive support, systems automation, and business growth."
+        keywords="schedule business consultation, contact the dcg team, executive support inquiry, business operations discovery call"
+        canonicalPath="/contact"
+      />
+
       <ParticleDriftStage variant="drift" />
 
       {/* Hero Section */}

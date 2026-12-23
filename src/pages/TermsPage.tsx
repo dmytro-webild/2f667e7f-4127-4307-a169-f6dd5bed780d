@@ -1,9 +1,17 @@
 import BlurReveal from "@/components/kit/BlurReveal";
 import ParticleDriftStage from "@/components/kit/ParticleDriftStage";
+import SEO from "@/components/SEO";
 
 export default function TermsPage() {
   return (
     <>
+      <SEO
+        title="Terms of Use | The Dean Consulting Group"
+        description="Read The Dean Consulting Group's Terms of Use governing site usage, services, user content standards, and legal rights."
+        keywords="terms of use, terms and conditions, legal terms, the dean consulting group"
+        canonicalPath="/terms"
+      />
+
       <ParticleDriftStage variant="drift" />
 
       <section id="terms-hero" data-drift="hero" className="relative py-[var(--section-space)] border-b border-border/40">
@@ -41,16 +49,12 @@ export default function TermsPage() {
               </p>
               <p className="font-medium text-foreground bg-foreground/5 p-4 border-l-2 border-accent">
                 IF YOU ARE UNDER THE AGE OF 18 (A MINOR), YOUR PARENT OR LEGAL GUARDIAN MUST READ AND CONSENT TO THE TERMS OF USE BEFORE YOU USE THE SITES. BY PERMITTING A MINOR TO USE THE SITES, THE MINOR'S PARENT OR GUARDIAN BECOMES SUBJECT TO THE TERMS OF USE AND AGREES TO BE RESPONSIBLE FOR THE MINOR'S ACTIVITIES ON THE SITES.
-              </p>
-              <p>
+              </p> <p>
                 We may now or in the future offer multiple platforms (the "The Dean Consulting Group Platforms") through our Sites for use in accessing our Services. To use the Platforms, you must adhere to any additional terms and conditions specific to each Platform, as identified below and/or presented to you at the time you use the Platforms. Certain offerings on the Sites may be free of charge or offered for a fee, and we reserve the right to change what Services are offered free of charge or for a fee, and the fees charged for any given Service.
-              </p>
-              <p className="font-medium text-foreground">
+              </p> <p className="font-medium text-foreground">
                 PLEASE READ THE TERMS OF USE CAREFULLY. BY ACCESSING ANY PAGES ON THE SITES; CREATING AN ACCOUNT; USING ANY SERVICES MADE AVAILABLE THROUGH THE SITES; POSTING, SUBMITTING, TRANSMITTING, OR UPLOADING ANY INFORMATION OR CONTENT THROUGH THE SITES; OR USING ANY PLATFORM, YOU EXPRESSLY AGREE THAT YOU HAVE READ, UNDERSTAND, AND AGREE TO THE TERMS OF USE AND ANY APPLICABLE POLICIES AND DISCLAIMERS REFERENCED HEREIN OR ON THE SITES. DO NOT USE THE SITES IF YOU DO NOT AGREE TO THE TERMS OF USE AND ALL APPLICABLE POLICIES AND DISCLAIMERS.
               </p>
-            </div>
-
-            <div className="border-t border-border/60 pt-8 space-y-6">
+            </div> <div className="border-t border-border/60 pt-8 space-y-6">
               <h2 className="text-[length:var(--text-h2)] font-heading font-light text-foreground">Changes to the Terms of Use</h2>
               <p>
                 As stated above, The Dean Consulting Group reserves the right to update or modify the Terms of Use at any time, with or without prior notice. Any such changes will become effective upon the earlier of (i) the first time you use the Sites or Services with actual notice of the change(s), or (ii) 30 days after the change(s) are publicly posted on the Sites. Disputes arising under these Terms will be resolved in accordance with the version of the Terms of Use in place at the time the dispute arose. We use reasonable efforts to ensure that the Terms of Use identify the last date of update.
@@ -58,9 +62,7 @@ export default function TermsPage() {
               <p>
                 In the case of material changes to the Terms, The Dean Consulting Group will make reasonable efforts to notify you of the change, such as by sending an email to any address we have on file, displaying a pop-up window on the Sites, or other similar mechanism. We encourage you to review the Terms of Use frequently to stay informed of any changes.
               </p>
-            </div>
-
-            <div className="border-t border-border/60 pt-8 space-y-6">
+            </div> <div className="border-t border-border/60 pt-8 space-y-6">
               <h2 className="text-[length:var(--text-h2)] font-heading font-light text-foreground">Account Access and Security</h2>
               <p>
                 You may be required to register and create an account to access some content and functionality on the Sites and/or Platforms. You may be required to provide personal information, such as an email and password, to create an account, as described in our Privacy Notice.
@@ -71,9 +73,7 @@ export default function TermsPage() {
               <p>
                 Any information you provide to The Dean Consulting Group must be correct, current, and complete. Our use of your information is governed by our Privacy Notice. By providing us with personal information, you consent to our use of such information as described in our Privacy Notice.
               </p>
-            </div>
-
-            <div className="border-t border-border/60 pt-8 space-y-6">
+            </div> <div className="border-t border-border/60 pt-8 space-y-6">
               <h2 className="text-[length:var(--text-h2)] font-heading font-light text-foreground">User Content</h2>
               <p>
                 The Sites may now or in the future contain Services that use information you have provided to The Dean Consulting Group and that allow you and others to post, submit, publish, display, or otherwise transmit ("post") various information and materials ("User Content"), which may include answers in response to questions, comments, documents, and other similar content. Other than personally identifiable information that you provide to us and except as expressly provided in these Terms of Use or the policies applicable to any The Dean Consulting Group Platform, User Content is and will be considered non-confidential and non-proprietary. You retain ownership rights in and to your User Content, and by posting User Content to the Sites, you hereby grant The Dean Consulting Group an unrestricted, non-exclusive, perpetual, royalty-free, worldwide, transferable, sublicensable, and irrevocable license and right, but not an obligation, to use, edit, alter, copy, reproduce, disclose, display, publish, prepare derivative works from, perform, market, distribute, exhibit, broadcast, or otherwise use such User Content and derivatives thereof, in whole or in part, and in any form, media, or technology now known or hereafter developed.
@@ -81,16 +81,12 @@ export default function TermsPage() {
               <p>
                 The Dean Consulting Group is under no obligation to use, return, review, or respond to User Content. You understand and acknowledge that you are responsible for any User Content you post. By providing User Content, you represent and warrant that: (a) you own or control all rights in and to such User Content, (b) you have the right to grant The Dean Consulting Group the license to such User Content that is described above, and (c) the User Content you provide does and will comply with these Terms of Use, including the Content Standards below.
               </p>
-            </div>
-
-            <div className="border-t border-border/60 pt-8 space-y-6">
+            </div> <div className="border-t border-border/60 pt-8 space-y-6">
               <h2 className="text-[length:var(--text-h2)] font-heading font-light text-foreground">Reliance on Posted Information</h2>
               <p>
                 The Sites may include content provided by persons or entities other than The Dean Consulting Group ("third parties"). Other than content provided by The Dean Consulting Group, all statements and/or opinions expressed, including all articles, responses to questions, and other content are solely the opinions and the responsibility of the party providing those materials. The Dean Consulting Group is not responsible for the content of any materials provided by third parties, and The Dean Consulting Group does not warrant the accuracy, completeness, or reliability of any such information. Information provided by The Dean Consulting Group on the Sites is informational only. The Dean Consulting Group does not guarantee the accuracy of information provided on the Sites.
               </p>
-            </div>
-
-            <div className="border-t border-border/60 pt-8 space-y-6">
+            </div> <div className="border-t border-border/60 pt-8 space-y-6">
               <h2 className="text-[length:var(--text-h2)] font-heading font-light text-foreground">Content Standards</h2>
               <p>
                 You agree that you will not post any User Content that (a) infringes on or violates any intellectual property rights, (b) fails to comply with applicable laws and regulations, or (c) contains any expressions of hate, abuse, offensive images or conduct, or any similar content. Without limiting the foregoing, User Content must not:

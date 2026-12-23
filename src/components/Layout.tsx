@@ -1,8 +1,15 @@
+import { useEffect } from "react";
 import { Outlet } from "react-router-dom";
 import NavbarDrift from "@/components/navbars/NavbarDrift";
 import FooterDrift from "@/components/sections/footer/FooterDrift";
+import ConsentBanner from "@/components/ConsentBanner";
+import { initGA4 } from "@/utils/analytics";
 
 export default function Layout() {
+  useEffect(() => {
+    initGA4();
+  }, []);
+
   return (
     <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="default" data-card="filled" data-pattern="none">
       <header data-webild-section="Header">
@@ -83,35 +90,35 @@ export default function Layout() {
               links: [
                 {
                   text: "Executive & Admin Support",
-                  href: "/services#capabilities"
+                  href: "/services/executive-support"
                 },
                 {
                   text: "Operations & Systems",
-                  href: "/services#capabilities"
+                  href: "/services/operations-systems"
                 },
                 {
                   text: "Project & Team Management",
-                  href: "/services#capabilities"
+                  href: "/services/project-management"
                 },
                 {
                   text: "Marketing & Advertising",
-                  href: "/services#capabilities"
+                  href: "/services/marketing-advertising"
                 },
                 {
                   text: "Social Media & Content",
-                  href: "/services#capabilities"
+                  href: "/services/social-media-content"
                 },
                 {
                   text: "AI, Automation & Tech",
-                  href: "/services#capabilities"
+                  href: "/services/ai-automation-technology"
                 },
                 {
                   text: "Business Consulting",
-                  href: "/services#capabilities"
+                  href: "/services/business-consulting"
                 },
                 {
                   text: "Specialized Support",
-                  href: "/services#capabilities"
+                  href: "/services/specialized-support"
                 }
               ]
             },
@@ -140,6 +147,7 @@ export default function Layout() {
           copyright="© 2026 The Dean Consulting Group. All rights reserved."
         />
       </footer>
+      <ConsentBanner />
     </div>
   );
 }
